@@ -1,0 +1,269 @@
+@if (erro(); as falha) {
+  <app-estado-vazio
+    variante="erro"
+    [falha]="falha"
+    compacto
+    titulo="Não conseguimos carregar o histórico"
+    [texto]="falha.resumo"
+    [codigo]="falha.requisicaoId"
+  >
+    <button appBotao type="button" variante="invertido" tamanho="sm" (click)="carregar()">
+      Tentar de novo
+    </button>
+  </app-estado-vazio>
+} @else if (carregando() && !resposta()) {
+  <div class="historico__carregando" aria-busy="true">
+    <p class="visualmente-oculto" role="status">Carregando…</p>
+    @for (linha of [1, 2, 3]; track linha) {
+      <app-esqueleto forma="bloco" altura="56px" />
+    }
+  </div>
+} @else if (!itens().length) {
+  @if (filtrado()) {
+    <app-estado-vazio
+      variante="busca"
+      compacto
+      titulo="Nenhum recebimento com esses filtros"
+      texto="Troque ou limpe os filtros para ver os outros recebimentos."
+    />
+  } @else {
+    <app-estado-vazio
+      compacto
+      titulo="Nenhum recebimento ainda"
+      texto="Quando uma ferramenta mandar o primeiro envio para o endereço de uma integração, ele aparece aqui em segundos. O histórico guarda 90 dias."
+    />
+  }
+} @else {
+  <ul class="historico__lista" [attr.aria-busy]="carregando() || null" aria-label="Recebimentos">
+    @for (recebimento of itens(); track recebimento.id) {
+      @let aberto_ = aberto() === recebimento.id;
+      <li class="historico__item" [class.historico__item--aberto]="aberto_">
+        <button
+          type="button"
+          class="historico__resumo"
+          [attr.aria-expanded]="aberto_"
+          [attr.aria-controls]="'recebimento-' + recebimento.id"
+          (click)="alternar(recebimento)"
+        >
+          <app-selo tamanho="sm" [variante]="seloStatus[recebimento.status]">
+            {{ rotuloStatus[recebimento.status] }}
+          </app-selo>
+          <span class="historico__texto">
+            @if (mostrarOrigem() && recebimento.integracao) {
+              <span class="historico__origem"
+                >{{ recebimento.integracao.nome }}
+                <span class="historico__app">· {{ recebimento.aplicativoNome }}</span></span
+              >
+            }
+            @if (evento(recebimento); as evento_) {
+              <span class="historico__evento" [title]="evento_.codigo ?? ''" data-teste="evento">{{
+                evento_.nome
+              }}</span>
+            }
+            {{ acao(recebimento) ?? 'Aguardando a fila processar este envio.' }}
+          </span>
+          <time
+            class="historico__meta"
+            [attr.datetime]="recebimento.recebidoEm"
+            [title]="dataHora(recebimento.recebidoEm)"
+            >{{ quando(recebimento.recebidoEm) }}</time
+          >
+          <svg lucideChevronDown class="historico__seta" [size]="18" />
+        </button>
+
+        @if (aberto_) {
+          <div class="historico__detalhe" [id]="'recebimento-' + recebimento.id">
+            <dl class="historico__dados">
+              <div>
+                <dt>Recebido em</dt>
+                <dd>{{ dataHora(recebimento.recebidoEm) }}</dd>
+              </div>
+              @if (evento(recebimento); as evento_) {
+                <div>
+                  <dt>Evento</dt>
+                  <dd data-teste="evento-detalhe">
+                    {{ evento_.nome }}
+                    @if (evento_.codigo) {
+                      <code class="historico__codigo">{{ evento_.codigo }}</code>
+                    }
+                  </dd>
+                </div>
+                @if (acao(recebimento); as aplicada) {
+                  <div>
+                    <dt>Ação aplicada</dt>
+                    <dd data-teste="acao-aplicada">{{ aplicada }}</dd>
+                  </div>
+                }
+              }
+              <div>
+                <dt>Processado em</dt>
+                <dd>{{ dataHora(recebimento.processadoEm) }}</dd>
+              </div>
+              <div>
+                <dt>Tentativas</dt>
+                <dd>{{ recebimento.tentativas }}</dd>
+              </div>
+              <div>
+                <dt>Formato</dt>
+                <dd>{{ recebimento.tipoConteudo ?? '—' }}</dd>
+              </div>
+              <div>
+                <dt>Origem (IP)</dt>
+                <dd>{{ ip(recebimento.ip) }}</dd>
+              </div>
+              @if (recebimento.contato; as contato) {
+                <div>
+                  <dt>Contato</dt>
+                  <dd>
+                    <a class="historico__link" [routerLink]="['/contatos', contato.id]">{{
+                      contato.nome
+                    }}</a>
+                  </dd>
+                </div>
+              }
+              @if (recebimento.negocio; as negocio) {
+                <div>
+                  <dt>Negócio</dt>
+                  <dd>
+                    @if (funilDe(recebimento); as funilId) {
+                      <a
+                        class="historico__link"
+                        [routerLink]="['/funis', funilId]"
+                        [queryParams]="{ negocio: negocio.id }"
+                        >{{ negocio.titulo }}</a
+                      >
+                    } @else {
+                      {{ negocio.titulo }}
+                    }
+                  </dd>
+                </div>
+              }
+            </dl>
+
+            @if (recebimento.avisos?.length) {
+              <ul class="historico__avisos" aria-label="Avisos do processamento">
+                @for (aviso of recebimento.avisos; track $index) {
+                  <li>{{ aviso }}</li>
+                }
+              </ul>
+            }
+            @if (recebimento.itens && recebimento.itens.length > 1) {
+              <ul class="historico__itens" aria-label="Resultado de cada lead do envio">
+                @for (item of recebimento.itens; track item.indice) {
+                  <li>
+                    <app-selo tamanho="sm" [variante]="seloStatus[item.status]">{{
+                      rotuloStatus[item.status]
+                    }}</app-selo>
+                    <span
+                      >{{ item.rotulo ?? 'lead ' + (item.indice + 1) }}: {{ item.mensagem }}</span
+                    >
+                  </li>
+                }
+              </ul>
+            }
+
+            @if (carregandoDetalhe() === recebimento.id) {
+              <div aria-busy="true">
+                <p class="visualmente-oculto" role="status">Carregando o corpo…</p>
+                <app-esqueleto forma="bloco" altura="7rem" />
+              </div>
+            } @else if (detalhes().get(recebimento.id); as detalhe) {
+              @if (detalhe.corpo !== null) {
+                <app-bloco-codigo
+                  rotulo="Corpo recebido (JSON)"
+                  oQue="JSON"
+                  [codigo]="json(detalhe.corpo)"
+                />
+              } @else {
+                <p class="historico__nota">
+                  O corpo não foi guardado (grande demais, formato não aceito ou apagado a pedido do
+                  contato, pela LGPD).
+                </p>
+              }
+              <app-bloco-codigo
+                compacto
+                rotulo="Cabeçalhos recebidos"
+                oQue="Cabeçalhos"
+                alturaMaxima="12rem"
+                [codigo]="json(detalhe.cabecalhos)"
+              />
+            } @else if (erroDetalhe(); as falhaDetalhe) {
+              <p class="historico__nota" role="alert">
+                {{ falhaDetalhe.mensagem }}
+                <button
+                  appBotao
+                  type="button"
+                  variante="contorno"
+                  tamanho="sm"
+                  (click)="carregarDetalhe(recebimento.id)"
+                >
+                  Tentar de novo
+                </button>
+              </p>
+            }
+
+            @if (simulacoes().get(recebimento.id); as simulacao) {
+              <div aria-live="polite">
+                <app-previa-mapeamento [resultado]="simulacao" />
+              </div>
+            }
+
+            <div class="historico__acoes">
+              @let motivo_ = motivo(recebimento);
+              <button
+                appBotao
+                type="button"
+                variante="invertido"
+                tamanho="sm"
+                [icone]="icones.atualizar"
+                [carregando]="reprocessando() === recebimento.id"
+                [disabled]="!!motivo_"
+                [attr.aria-describedby]="motivo_ ? 'motivo-' + recebimento.id : null"
+                (click)="reprocessar(recebimento)"
+              >
+                Reprocessar
+              </button>
+              @if (!recebimento.recusadoNaRecepcao) {
+                <button
+                  appBotao
+                  type="button"
+                  variante="contorno"
+                  tamanho="sm"
+                  [icone]="icones.simular"
+                  [carregando]="simulando() === recebimento.id"
+                  (click)="simular(recebimento)"
+                >
+                  Simular com a configuração atual
+                </button>
+              }
+              <button
+                appBotao
+                type="button"
+                variante="contorno"
+                tamanho="sm"
+                [icone]="icones.editar"
+                (click)="editarIntegracao.emit(recebimento.webhookId)"
+              >
+                Editar integração
+              </button>
+              @if (motivo_) {
+                <span class="historico__motivo" [id]="'motivo-' + recebimento.id">{{
+                  motivo_
+                }}</span>
+              }
+            </div>
+          </div>
+        }
+      </li>
+    }
+  </ul>
+  @if (total() > porPagina) {
+    <app-paginacao
+      rotulo="Paginação dos recebimentos"
+      [total]="total()"
+      [porPagina]="porPagina"
+      [pagina]="pagina()"
+      (paginaChange)="pagina.set($event)"
+    />
+  }
+}
