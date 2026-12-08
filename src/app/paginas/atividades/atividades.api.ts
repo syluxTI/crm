@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { parametros, urlApi, type Pagina } from '../../nucleo/api/api';
 import { fusoDoNavegador } from '../../nucleo/formatos';
+import type { DadosGoogleDaAtividade } from '../agenda-google/agenda-google.tipos';
 
 /**
  * Contrato das atividades com a API (crmbrl-api, `AtividadesController`; ARQUITETURA.md
@@ -29,7 +30,20 @@ export interface PessoaDaAtividade {
   readonly avatarUrl?: string | null;
 }
 
-export interface Atividade {
+/** R6.x (agenda) — reunião pendente do mesmo responsável que se sobrepõe a outra. */
+export interface ConflitoDeReuniao {
+  readonly id: string;
+  readonly titulo: string;
+  /**
+   * `OCUPADO_GOOGLE`: horário ocupado na agenda do Google do responsável (G11); o `id` começa
+   * com `google:` e o `titulo` só é o do evento para o dono da agenda.
+   */
+  readonly tipo?: 'REUNIAO' | 'OCUPADO_GOOGLE';
+  readonly inicioEm: string;
+  readonly fimEm: string;
+}
+
+export interface Atividade extends DadosGoogleDaAtividade {
   readonly id: string;
   readonly tipo: TipoAtividade;
   readonly titulo: string;
@@ -54,7 +68,12 @@ export interface Atividade {
   readonly concluidaEm: string | null;
   readonly concluidaPor: PessoaDaAtividade | null;
   readonly canceladaEm: string | null;
-  readonly contato: { readonly id: string; readonly nome: string } | null;
+  readonly contato: {
+    readonly id: string;
+    readonly nome: string;
+    /** E.164 só com dígitos; nulo = sem telefone (o botão de WhatsApp fica desabilitado). */
+    readonly telefone?: string | null;
+  } | null;
   readonly empresa: { readonly id: string; readonly nome: string } | null;
   readonly negocio: {
     readonly id: string;
@@ -66,6 +85,8 @@ export interface Atividade {
   readonly encaminhadaEm: string | null;
   readonly criadoEm: string;
   readonly atualizadoEm: string;
+  /** Só ao criar ou mudar o horário de uma reunião: as que se sobrepõem (não bloqueia). */
+  readonly conflitos?: readonly ConflitoDeReuniao[];
 }
 
 export interface GrupoDeAtividades {
@@ -127,6 +148,10 @@ export interface NovaAtividade {
   readonly contatoId?: string | null;
   readonly empresaId?: string | null;
   readonly negocioId?: string | null;
+  /** Reunião: gerar o link do Meet (`undefined` = o padrão da API). */
+  readonly gerarMeet?: boolean;
+  /** Reunião: o Google avisa o contato por e-mail. */
+  readonly convidarContato?: boolean;
 }
 
 /** `PATCH /atividades/:id`: só os campos enviados mudam; `null` limpa. */

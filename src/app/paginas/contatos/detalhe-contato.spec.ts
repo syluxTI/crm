@@ -148,6 +148,13 @@ describe('DetalheContato (/contatos/:id)', () => {
     expect(texto()).toContain('Webhook · Disparos BRL');
     expect(texto()).toContain('Negócios (3)');
     expect(document.title).toBe('Ana Beatriz Lopes · BRL CRM');
+    // WhatsApp integrado no lugar do botão "chega na Fase 2".
+    expect(texto()).not.toContain('Fase 2');
+    expect(
+      tela().querySelector(
+        'app-meios-de-contato button[aria-label^="Conversar pelo WhatsApp com"]',
+      ),
+    ).not.toBeNull();
   });
 
   it('a aba Negócios mostra a jornada com "Veio de" e "Gerou"', async () => {
@@ -271,6 +278,24 @@ describe('DetalheContato (/contatos/:id)', () => {
     expect(texto()).toContain('Só o Admin exporta.');
     expect(baixados.length).toBe(1);
     clique.mockRestore();
+  });
+
+  it('o líder vê "Prospectar com a IA" (R31.27); o membro não', async () => {
+    await abrir('LIDER_COMERCIAL');
+    responderContato();
+    await processar();
+    responderLinhaDoTempo();
+    await processar();
+    expect(botao('Prospectar com a IA')).toBeDefined();
+  });
+
+  it('o membro não vê "Prospectar com a IA"', async () => {
+    await abrir('COMERCIAL');
+    responderContato();
+    await processar();
+    responderLinhaDoTempo();
+    await processar();
+    expect(botao('Prospectar com a IA')).toBeUndefined();
   });
 
   it('quem não é Admin não vê "Exportar dados pessoais"', async () => {

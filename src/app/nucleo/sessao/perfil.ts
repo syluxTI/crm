@@ -90,6 +90,14 @@ export interface UsuarioDoPerfil {
   readonly ultimoAcessoEm: string | null;
   /** Verificação em duas etapas ativa na conta (R2.11). */
   readonly doisFatoresAtivo?: boolean;
+  /** Horário de trabalho em vigor (o padrão quando a pessoa não definiu). */
+  readonly horarioDeTrabalho?: {
+    readonly fusoHorario: string;
+    readonly dias: Readonly<
+      Record<string, readonly { readonly inicio: string; readonly fim: string }[]>
+    >;
+  } | null;
+  readonly horarioDeTrabalhoDefinido?: boolean;
 }
 
 /** Resposta de `POST /auth/entrar` quando a conta usa verificação em duas etapas (R2.11): ainda não há sessão. */
@@ -155,4 +163,13 @@ export function podeImportarContatos(permissoes: Permissoes, perfil: Perfil): bo
   return (
     permissoes.importarContatos ?? ['ADMIN', 'C_LEVEL', 'LIDER'].includes(perfil.usuario.papel)
   );
+}
+
+/**
+ * Prospecção pela IA (R31.27): criar, pausar, retomar e cancelar é do Admin e dos líderes (o
+ * C-level só vê; o membro nada). A API continua conferindo.
+ */
+export function podeProspectarComIa(_permissoes: Permissoes, perfil: Perfil): boolean {
+  const { papel } = perfil.usuario;
+  return papel === 'ADMIN' || papel === 'LIDER';
 }

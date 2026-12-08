@@ -197,6 +197,12 @@ export const routes: Routes = [
           import('./paginas/disparos/disparos.routes').then((m) => m.ROTAS_DISPAROS),
       },
       {
+        path: 'prospeccao',
+        title: titulo('prospeccao'),
+        loadChildren: () =>
+          import('./paginas/prospeccao/prospeccao.routes').then((m) => m.ROTAS_PROSPECCAO),
+      },
+      {
         path: 'chatbot',
         title: titulo('chatbot'),
         loadChildren: () => import('./paginas/chatbot/chatbot.routes').then((m) => m.ROTAS_CHATBOT),
@@ -224,6 +230,11 @@ export const routes: Routes = [
         title: titulo('atividades'),
         loadChildren: () =>
           import('./paginas/atividades/atividades.routes').then((m) => m.ROTAS_ATIVIDADES),
+      },
+      {
+        path: 'agenda',
+        title: titulo('agenda'),
+        loadChildren: () => import('./paginas/agenda/agenda.routes').then((m) => m.ROTAS_AGENDA),
       },
       {
         path: 'financeiro',

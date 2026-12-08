@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { LucideBot, LucideHand, LucideUndo2 } from '@lucide/angular';
+import { LucideBot, LucideHand, LucideRotateCcw, LucideUndo2 } from '@lucide/angular';
 
 import { Botao } from '../../ui/botao/botao';
 import { Selo } from '../../ui/selo/selo';
-import { ROTULO_SITUACAO, VARIANTE_SITUACAO } from './sdr.apresentacao';
+import { ROTULO_SITUACAO, textoDoFollowUp, VARIANTE_SITUACAO } from './sdr.apresentacao';
 import type { EstadoDoSdr } from './sdr.tipos';
 import { SeloTemperatura } from './selo-temperatura';
 
@@ -59,8 +59,26 @@ import { SeloTemperatura } from './selo-temperatura';
                   Devolver para a IA
                 </button>
               }
+              @if (e.acoes.reiniciar) {
+                <button
+                  appBotao
+                  type="button"
+                  tamanho="sm"
+                  variante="contorno"
+                  [icone]="icones.reiniciar"
+                  [carregando]="ocupado() === 'reiniciar'"
+                  [disabled]="!!ocupado()"
+                  title="Zera os tokens e as mensagens da IA nesta conversa e a IA volta a atender"
+                  (click)="reiniciar.emit()"
+                >
+                  Reiniciar a IA
+                </button>
+              }
             </div>
           </div>
+          @if (followUp(); as f) {
+            <p class="faixa-sdr__follow-up" data-teste="follow-up">{{ f }}</p>
+          }
           @if (e.qualificacao?.resumo; as resumo) {
             <details class="faixa-sdr__resumo">
               <summary>Resumo da IA para quem continua</summary>
@@ -81,13 +99,23 @@ export class FaixaSdr {
 
   readonly assumir = output<void>();
   readonly devolver = output<void>();
+  readonly reiniciar = output<void>();
 
-  protected readonly icones = { ia: LucideBot, assumir: LucideHand, devolver: LucideUndo2 };
+  protected readonly icones = {
+    ia: LucideBot,
+    assumir: LucideHand,
+    devolver: LucideUndo2,
+    reiniciar: LucideRotateCcw,
+  };
 
   protected readonly variante = computed(() => {
     const situacao = this.estado()?.situacao;
     return situacao ? VARIANTE_SITUACAO[situacao] : 'neutro';
   });
+
+  protected readonly followUp = computed(() =>
+    this.estado()?.situacao === 'ATIVA' ? textoDoFollowUp(this.estado()?.followUp) : null,
+  );
 
   protected readonly rotulo = computed(() => {
     const e = this.estado();

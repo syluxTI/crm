@@ -66,6 +66,10 @@ export interface ProtecoesDoNumero {
   readonly pausarAposFalhasSeguidas: number;
   /** O limite diário vale também para as respostas a conversas abertas pelo contato. */
   readonly limitarRespostas: boolean;
+  /** Recusa as ligações recebidas (o WhatsApp não oficial não transporta áudio). */
+  readonly recusarLigacoes: boolean;
+  /** Texto enviado ao recusar (até 1000 caracteres); `null` ou vazio = só registra o aviso. */
+  readonly mensagemLigacao: string | null;
 }
 
 export interface PausaDoNumero {
@@ -73,6 +77,23 @@ export interface PausaDoNumero {
   readonly motivo: string | null;
   /** Pausa do gateway (falhas seguidas, limite do WhatsApp, erro grave). */
   readonly automatica: boolean;
+}
+
+/** Estado do aparelho de ligações (segundo aparelho conectado do mesmo número, G14). */
+export type EstadoLigacoesDoNumero = 'DESCONECTADO' | 'PAREANDO' | 'CONECTADO';
+
+export interface LigacoesDoNumero {
+  /** "Fazer e atender ligações pelo CRM" está ligado (com ele, a recusa automática não vale). */
+  readonly ativas: boolean;
+  readonly estado: EstadoLigacoesDoNumero;
+  /** Data URL do QR enquanto `PAREANDO` (só no estado ao vivo, não no número). */
+  readonly qr?: string | null;
+  readonly qrExpiraEm?: string | null;
+  /** Número lido no pareamento (só dígitos). */
+  readonly telefone?: string | null;
+  readonly conectadoEm?: string | null;
+  /** Por que está desconectado, em português. */
+  readonly motivo: string | null;
 }
 
 export interface NumeroWhatsapp {
@@ -94,6 +115,8 @@ export interface NumeroWhatsapp {
   /** Envios de hoje. */
   readonly hoje: EnviosNoDia;
   readonly protecoes: ProtecoesDoNumero;
+  /** Ausente em respostas antigas = ligações pelo CRM desligadas. */
+  readonly ligacoes?: LigacoesDoNumero;
   readonly pausa: PausaDoNumero | null;
   readonly conectadoEm: string | null;
   readonly desconectadoEm: string | null;

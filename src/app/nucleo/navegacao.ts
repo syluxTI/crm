@@ -1,4 +1,6 @@
 import {
+  LucideBot,
+  LucideCalendar,
   LucideCalendarCheck,
   LucideChartPie,
   LucideContact,
@@ -69,8 +71,10 @@ const ICONES: Readonly<Record<string, LucideIcon>> = {
   'funil-cs': LucideHeartHandshake,
   contatos: LucideContact,
   atividades: LucideCalendarCheck,
+  agenda: LucideCalendar,
   chat: LucideMessageCircle,
   disparos: LucideSend,
+  prospeccao: LucideBot,
   chatbot: LucideMessageSquareText,
   bi: LucideChartPie,
   automacoes: LucideWorkflow,

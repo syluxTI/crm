@@ -184,6 +184,22 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
     ],
   },
   {
+    id: 'agenda',
+    rotulo: 'Agenda',
+    rota: '/agenda',
+    grupo: 'relacionamento',
+    papeis: TODOS,
+    status: 'pronto',
+    fase: null,
+    descricao: 'A agenda dos times: reuniões e compromissos de cada pessoa, lado a lado.',
+    funcionalidades: [
+      'Visões por dia, por semana e em lista',
+      'Agenda do time lado a lado',
+      'Aviso de conflito de horário',
+      'Horário de trabalho de cada pessoa',
+    ],
+  },
+  {
     id: 'chat',
     rotulo: 'Chat da equipe',
     rota: '/chat',
@@ -211,6 +227,24 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
       'Vários números conectados',
       'Relatório de entrega, leitura e resposta',
       'Respostas caem no Atendimento',
+    ],
+  },
+  {
+    id: 'prospeccao',
+    rotulo: 'Prospecção com IA',
+    rota: '/prospeccao',
+    grupo: 'relacionamento',
+    // R31.27: o Admin e os líderes criam e acompanham; o C-level só acompanha.
+    papeis: [...DIRECAO, 'LIDER'],
+    status: 'pronto',
+    fase: null,
+    descricao: 'O SDR com IA começa a conversa com contatos da base, um a um ou em lote.',
+    funcionalidades: [
+      'Público por lista de contatos ou por segmento',
+      'Abertura escrita pela IA ou por template aprovado',
+      'Limite por dia, intervalo entre envios e horário de envio',
+      'Pausar, retomar e cancelar a qualquer momento',
+      'Quem respondeu e quem foi qualificado',
     ],
   },
   {

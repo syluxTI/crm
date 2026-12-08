@@ -10,7 +10,10 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { BotaoLigar } from '../../layout/ligacao/botao-ligar';
+import { BotaoWhatsapp } from '../../layout/whatsapp/botao-whatsapp';
 import { BotaoLigarTresc } from '../../layout/tresc-plus/botao-ligar-tresc';
+import { BotaoProspectar } from '../prospeccao/botao-prospectar';
 import { Router, RouterLink } from '@angular/router';
 import { LucideWorkflow } from '@lucide/angular';
 
@@ -123,7 +126,10 @@ interface Vinculo {
 @Component({
   selector: 'app-detalhe-negocio',
   imports: [
+    BotaoLigar,
     BotaoLigarTresc,
+    BotaoProspectar,
+    BotaoWhatsapp,
     Abas,
     AreaTexto,
     AtividadesNegocio,
