@@ -18,9 +18,10 @@
   align-items: center;
   min-height: var(--casca-altura-topo);
   padding-block: var(--esp-4);
-  background: var(--cor-fundo);
+  background: color-mix(in srgb, var(--cor-fundo) 55%, transparent);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
 
-  // O conteúdo que rola some num degradê sob a barra, sem corte seco.
   &::after {
     content: '';
     position: absolute;
@@ -82,12 +83,12 @@
   width: max-content;
   max-width: min(26rem, calc(100vw - 32px));
   padding: 10px var(--esp-4);
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--vidro-borda);
   border-radius: var(--raio-lg);
   background: var(--cor-flutuante);
   color: var(--cor-texto-suave);
-  box-shadow: var(--sombra-flutuante);
-  font: var(--fonte-legenda-lg, 400 0.8125rem/1.35 var(--familia));
+  box-shadow: var(--vidro-brilho), var(--sombra-flutuante);
+  font: var(--fonte-legenda-lg);
   pointer-events: none;
   opacity: 0;
   transform: translateY(-4px);

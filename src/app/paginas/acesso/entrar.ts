@@ -22,6 +22,8 @@ import {
 import { Router, RouterLink } from '@angular/router';
 
 import { erroDaApi, type ErroApi } from '../../nucleo/api/erro-api';
+import { MODO_LOCAL } from '../../nucleo/local/interceptor-local';
+import { CONTAS_LOCAIS, SENHA_LOCAL, type ContaLocal } from '../../nucleo/local/semente-local';
 import { formatarEspera, formatarHora } from '../../nucleo/formatos';
 import { ehDesafioDoisFatores } from '../../nucleo/sessao/perfil';
 import { SessaoService } from '../../nucleo/sessao/sessao.service';
@@ -140,8 +142,18 @@ export class Entrar {
   /** Bloqueio pelo e-mail (e não pela rede inteira). */
   protected readonly bloqueioDoEmail = computed(() => this.bloqueioAtivo()?.email != null);
 
+  /** Contas de demonstração (uma por papel), só no modo local. */
+  protected readonly contasLocais: readonly ContaLocal[] = MODO_LOCAL ? CONTAS_LOCAIS : [];
+  protected readonly senhaLocal = SENHA_LOCAL;
+
   constructor() {
     inject(DestroyRef).onDestroy(() => this.pararRelogio());
+  }
+
+  /** Modo local: preenche a conta escolhida e entra. */
+  protected async entrarComo(conta: ContaLocal): Promise<void> {
+    this.formulario.setValue({ email: conta.email, senha: SENHA_LOCAL });
+    await this.entrar();
   }
 
   protected async entrar(): Promise<void> {

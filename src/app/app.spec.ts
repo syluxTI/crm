@@ -33,7 +33,7 @@ describe('App', () => {
     expect(document.documentElement.getAttribute('data-tema')).toMatch(/^(escuro|claro)$/);
   });
 
-  it('título da aba: "<página> · BRL CRM"', async () => {
+  it('título da aba: "<página> · amago"', async () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: 'x', title: 'Visão geral', component: PaginaFalsa }]),
@@ -42,7 +42,7 @@ describe('App', () => {
     });
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/x');
-    expect(document.title).toBe('Visão geral · BRL CRM');
+    expect(document.title).toBe('Visão geral · amago');
   });
 });
 
@@ -160,7 +160,7 @@ describe('app.routes', () => {
     it(`${url} abre ${seletor}`, async () => {
       const { raiz } = await abrir(url);
       expect(raiz.querySelector(seletor), url).not.toBeNull();
-      expect(document.title).toBe(`${titulo} · BRL CRM`);
+      expect(document.title).toBe(`${titulo} · amago`);
     });
   }
 

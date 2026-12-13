@@ -1,16 +1,36 @@
-# Design system — BRL CRM
+# Design system — amago
 
-Linguagem visual do front `crmbrl`. É a tradução, em tokens e componentes, da
-referência escolhida para o produto: o **Sugar CRM**, da RonDesignLab
-([shot no Dribbble](https://dribbble.com/shots/26629031-Sugar-CRM-SaaS-Dashboard-UX-UI-Design) ·
-[case completo](https://rondesignlab.com/cases/sugar-crm-saas-ux-ui-design)).
+> **ATENÇÃO — a identidade visual mudou (dezembro de 2026).**
+>
+> O CRM passou a seguir o **SYLUX Design System v1.0** (`sylux-design-system.pdf`, na raiz
+> do repositório). **O PDF é a fonte da verdade** para cor, tipografia, raios, superfícies,
+> componentes e movimento. Em caso de divergência, vale o PDF.
+>
+> O que mudou, em uma linha cada:
+>
+> | Assunto     | Antes (Sugar CRM)                                | Agora (SYLUX)                                                                                                       |
+> | ----------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+> | Cor         | ciano, menta, lima e coral como cores de produto | **monocromia**: Ink `#070708` e Paper `#F0EEE6`; hierarquia só por opacidade (100 / 62 / 30 / 13 / 6%)              |
+> | Acentos     | coral = ativo/selecionado, lima = marca          | OK `#1C7F4E`, Warn `#9A6B12`, Hot `#E8503A`, Cold `#6FB6FF` — **só estado**, em pontos pequenos                     |
+> | Tipografia  | Urbanist                                         | **Inter** (corpo e títulos), **Chakra Petch** (rótulos técnicos, caixa alta), **IBM Plex Mono** (dados, KPIs, logs) |
+> | Títulos     | peso 300/400                                     | peso **200/300**, tracking negativo forte, uma palavra em 600                                                       |
+> | Superfícies | preenchimento sólido                             | **vidro**: blur + saturação, brilho interno de 1px, sombra longa; grão e vinheta no fundo                           |
+> | Curva       | `cubic-bezier(.2, 0, 0, 1)`                      | `cubic-bezier(.16, 1, .3, 1)` (`--ease`), durações mais longas                                                      |
+> | Raios       | 12 / 16 / 24 / 28 / 36px                         | 9 / 15 / 22 / 28 / 44px e pílula                                                                                    |
+>
+> Os **nomes dos tokens continuam os mesmos** (`--cor-texto`, `--raio-cartao`, `--esp-4`…):
+> só os valores mudaram, em `src/styles/_tokens.scss`. Por isso as 123 folhas de estilo das
+> páginas herdaram a identidade nova sem edição. Os tokens canônicos do SYLUX
+> (`--ink`, `--paper`, `--line`, `--glass`, `--ease`, `--r`, `--ok`, `--warn`) também existem.
+>
+> As seções abaixo descrevem a **estrutura** dos componentes (anatomia, estados,
+> acessibilidade, quando usar), que continua valendo. Onde elas citam cores do sistema
+> antigo (ciano, menta, lima, coral, Urbanist), leia pela tabela acima.
 
-A referência é só escura. O tema claro foi derivado aqui, com os mesmos componentes e
-apenas os tokens trocados. Todo valor de cor, raio, espaço ou tipografia usado em tela
-**vem de um token** — nada de hex solto em componente.
+Todo valor de cor, raio, espaço ou tipografia usado em tela **vem de um token** — nada de
+hex solto em componente.
 
-> A marca é a da BRL (o produto se chama BRL CRM), não a do Sugar. Usamos a linguagem visual
-> da referência, nunca o logo nem o nome dela.
+> A marca é a da BRL (o produto se chama amago). O símbolo é monocromático (`--cor-logo`).
 
 ---
 
@@ -93,7 +113,7 @@ branco sobre essas cores é proibido.
 | `--cor-sobre-erro`                                | `#000000`                                                                        | `#FFFFFF`            | Conteúdo sobre `--cor-erro` (contagem do botão-ícone)               |
 | `--cor-contorno-dado`                             | `transparent`                                                                    | `rgba(0,0,0,.45)`    | Contorno interno de 1px nos preenchimentos de dado (só no claro)    |
 | `--cor-contorno-controle`                         | `transparent`                                                                    | `--cor-borda-forte`  | Contorno do botão-ícone neutro e da aba inativa (só no claro)       |
-| `--cor-logo`                                      | `#FFFFFF`                                                                        | `#000000`            | Logo BRL CRM, sempre monocromático (§9)                             |
+| `--cor-logo`                                      | `#FFFFFF`                                                                        | `#000000`            | Logo amago, sempre monocromático (§9)                             |
 | `--dado-1` · `--dado-2` · `--dado-3` · `--dado-4` | ciano · menta · lima · coral                                                     | iguais               | Séries de gráficos, nesta ordem                                     |
 | `--dado-2-gradiente`                              | `linear-gradient(90deg, #00E8B8 15%, #00F99B 55%, #46F86C 90%)`                  | igual                | Preenchimento da série 2 nas barras de funil (medido na referência) |
 | `--gradiente-dados`                               | `linear-gradient(90deg, #00BDF9, #00F99B 50%, #E5F900)`                          | igual                | Destaques de dado                                                   |
@@ -335,7 +355,7 @@ funcionam com os formulários reativos do Angular (o próprio componente é o
 | **Legenda** `app-legenda`                    | Bolinhas de 10px nas cores de dado (no claro, com o contorno `--cor-contorno-dado`), na ordem das séries, com o nome de cada uma. Acompanha todo gráfico com mais de uma série.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Legenda das séries                                       |
 | **Zona de soltar** `app-zona-soltar`         | Área com borda tracejada, círculo "+" contornado (36px) e legenda fraca ("Solte um campo aqui"). Enquanto um item passa por cima (arrastar nativo do HTML): borda coral, fundo levemente coral e círculo coral. Ao soltar emite o texto arrastado. Arrastar não funciona por teclado: ofereça sempre um botão para a mesma ação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | "Drop Field Here"                                        |
 | **Dica** `app-dica`                          | Botão "?" (`circle-question-mark`, 28px de desenho, 44px de alvo) que abre um balão com o texto (e um título opcional). Abre com clique, toque, Enter ou Espaço; fecha com Esc, clique fora, novo clique ou quando o foco vai para outro controle (Tab), para não cobrir o próximo (o balão não tem nada interativo). Usa a Popover API (camada superior: não é cortado por `overflow`), posiciona-se abaixo do botão ou acima quando falta espaço, acompanha a rolagem e cabe na largura do celular; sem a API cai para um balão absoluto com os mesmos atalhos. O botão tem `aria-describedby` apontando para o balão. `abrir()` abre o balão (e põe o foco no "?") para um gatilho maior, como as pílulas "Passagens" e "Rodízio" do quadro, que abrem a dica com um clique em qualquer lugar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Requisito do produto: telas autoexplicativas             |
-| **Modal** `app-modal`                        | `<dialog>` nativo com `showModal()` (foco preso, Esc e camada superior nativos; o foco volta para quem abriu), `--raio-2xl`, fundo `--cor-superficie`, véu `--cor-veu` com desfoque, título h2 em dois tons (§2.3), botão fechar (botão-ícone), corpo com rolagem e rodapé projetado com `modal-rodape`. Clique no véu fecha. Larguras `sm` 420 · `md` 560 · `lg` 720 · `xl` 1120 (altura de até 860px; **tela cheia no celular**, para assistentes em passos).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | —                                                        |
+| **Modal** `app-modal`                        | `<dialog>` nativo com `showModal()` (foco preso, Esc e camada superior nativos; o foco volta para quem abriu), `--raio-2xl`, fundo `--cor-superficie`, véu `--cor-veu` com desfoque, título h2 em dois tons (§2.3), botão fechar (botão-ícone), corpo com rolagem e rodapé projetado com `modal-rodape`. Clique no véu fecha. Larguras `sm` 420 · `md` 560 · `lg` 720 · `xl` 1120 (altura de até 860px; **tela cheia no celular**, para assistentes em passos).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | —                                                        |
 | **Campo de busca** `app-campo-busca`         | Pílula 44px com ícone `search`, superfície-2, placeholder em texto fraco, dentro de um `<form role="search">` nomeado pelo `rotulo` (que também é o rótulo do campo para leitores de tela: "Buscar no CRM"). Botão de limpar (32px de desenho, 44px de alvo) quando há texto; Esc limpa; Enter busca. O anel de foco fica na pílula inteira.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | —                                                        |
 | **Alternador de tema** `app-alternador-tema` | Botão-ícone ligado ao `TemaService`. O ícone e o `aria-label` mostram a **ação** (sol + "Ativar tema claro" no escuro; lua + "Ativar tema escuro" no claro).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | —                                                        |
 | **Logo** `app-logo`                          | Ver §9.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | —                                                        |
@@ -703,7 +723,7 @@ empilham); mudanças de ordem e erros vão para `aria-live`/`role="alert"`; nada
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ [⋰ BRL CRM]                     (🔍 Buscar…)   (☾) (🔔•) (avatar ▾)         │ barra superior (fundo)
+│ [⋰ amago]                     (🔍 Buscar…)   (☾) (🔔•) (avatar ▾)         │ barra superior (fundo)
 ├──────────────┬─────────────────────────────────────────────────────────────┤
 │ ┌──────────┐ │  Visão geral · outubro de 2026      [Compartilhar] [✦ IA] ◯◯◯+│
 │ │(●) Início│ │  [Jornada do cliente][Atendimento][Equipe]                  │
@@ -875,32 +895,30 @@ Inspirada no widget "Funnel Conversion" da referência:
 
 ---
 
-## 9. Marca — BRL CRM
+## 9. Marca — amago
 
-O produto se chama **BRL CRM** e usa o **símbolo da BRL**: o leque de quatro barras de mesma
-espessura — horizontal, ~31°, ~60,5° e vertical — que converge na base da barra vertical.
+O produto se chama **amago**. O símbolo é a **ave numa pílula**, em duas versões de arquivo:
+clara (pílula Paper, ave Ink) sobre fundo escuro e escura (pílula Ink, ave Paper) sobre fundo
+claro. A proporção é 327 × 665 px (largura ≈ 0,492 da altura).
 
-- **Sempre monocromático na interface**: o símbolo e o nome numa cor só, o token
-  `--cor-logo` — **preto puro (`#000000`) no tema claro e branco puro (`#FFFFFF`) no escuro**.
-  As quatro barras viram uma forma única, como nas versões oficiais em preto e em branco da
-  marca. A versão colorida não é usada no app.
-- **Nome**: "BRL" em Urbanist 800 e "CRM" em Urbanist 300, em maiúsculas.
-- **Proporções** (da assinatura oficial, em função da altura do símbolo _H_): maiúsculas com
-  0,79 _H_, centralizadas no símbolo; do símbolo ao texto, a espessura de uma barra (≈0,21 _H_
-  entre as tintas); de "BRL" a "CRM", ≈0,19 _H_ entre as tintas.
-- **Origem do desenho**: geometria medida na assinatura oficial colorida (`brl-labs-logo.png`,
-  1920 px, projeto `brllabs`) e redesenhada em vetor — o vetor coincide com a silhueta
-  original em 99,6% dos pixels.
+- **Duas versões, nunca recoloridas**: o símbolo não é monocromático por token; ele troca de
+  arquivo com o tema pelo token `--logo-imagem` (`public/marca/amago-claro.png` no escuro,
+  `public/marca/amago-escuro.png` no claro). Como é um token CSS, vale em qualquer contêiner
+  com `data-tema` — o catálogo mostra os dois lado a lado.
+- **Nome**: "amago" em Inter 500, caixa baixa, tracking −0,03em, na cor `--cor-logo` — Ink no
+  tema claro, Paper no escuro.
+- **Proporções** (em função da altura do símbolo _H_): símbolo com 0,492 _H_ de largura; do
+  símbolo ao nome, 0,28 _H_; nome com 0,72 _H_ de corpo, centrado no símbolo.
 
-Implementação: `app-logo` (`src/app/ui/logo/`) desenha o símbolo num `<path>` único
-(`viewBox="0 0 386 393"`, `fill: currentColor`, constante `CAMINHO_SIMBOLO_BRL`) e o nome
-em texto vivo; `tamanho` é a altura do símbolo (padrão 28px) e tudo escala com a variável
-`--logo-altura`; `somenteSimbolo` mostra só o leque (mobile, navegação recolhida). O nome
-visível e o símbolo são decorativos; um texto "BRL CRM" fica só para leitores de tela.
-`public/favicon.svg` repete o símbolo e troca preto/branco com `prefers-color-scheme` dentro
-do próprio SVG (numa `<img>`, a consulta segue o `color-scheme` do contêiner: dentro de um
-`data-tema` ele acompanha o tema). A seção 17 do catálogo mostra o logo completo, só o símbolo e
-o favicon nos dois temas, lado a lado, com o valor de `--cor-logo` lido do CSS de cada painel.
+Implementação: `app-logo` (`src/app/ui/logo/`) desenha o símbolo como `background-image` de um
+`<span>` (`var(--logo-imagem)`, `contain`) e o nome em texto vivo; `tamanho` é a altura do
+símbolo (padrão 28px) e tudo escala com `--logo-altura`; `somenteSimbolo` mostra só a ave
+(mobile, navegação recolhida). O nome visível e o símbolo são decorativos; um texto "amago"
+fica só para leitores de tela. `public/favicon.svg` é um quadrado de raio 13/64 com a ave
+recortada em máscara, trocando Ink e Paper com `prefers-color-scheme` dentro do próprio SVG
+(numa `<img>`, a consulta segue o `color-scheme` do contêiner: dentro de um `data-tema` ele
+acompanha o tema). Os ícones do PWA (`public/icones/`) repetem o mesmo quadrado. A seção 17 do
+catálogo mostra o logo completo, só o símbolo e o favicon nos dois temas, lado a lado.
 
 ---
 

@@ -3,9 +3,9 @@
 :host {
   --_circulo: 88px;
   --_barra: 22px;
-  --_cor-1: var(--dado-1);
-  --_cor-2: var(--dado-2);
-  --_cor-3: var(--dado-3);
+  --_cor-1: rgb(var(--tinta) / 0.3);
+  --_cor-2: rgb(var(--tinta) / 0.18);
+  --_cor-3: rgb(var(--tinta) / 0.1);
 
   display: grid;
   justify-items: center;
@@ -23,15 +23,15 @@
 
 // Erro: as barras em coral; sem acesso: barras neutras.
 :host(.estado--erro) {
-  --_cor-1: var(--dado-4);
-  --_cor-2: color-mix(in srgb, var(--dado-4) 70%, var(--cor-superficie));
-  --_cor-3: color-mix(in srgb, var(--dado-4) 40%, var(--cor-superficie));
+  --_cor-1: color-mix(in srgb, var(--hot) 55%, transparent);
+  --_cor-2: color-mix(in srgb, var(--hot) 32%, transparent);
+  --_cor-3: color-mix(in srgb, var(--hot) 16%, transparent);
 }
 
 :host(.estado--sem-acesso) {
-  --_cor-1: var(--cor-superficie-3);
-  --_cor-2: var(--cor-superficie-3);
-  --_cor-3: var(--cor-superficie-3);
+  --_cor-1: rgb(var(--tinta) / 0.13);
+  --_cor-2: rgb(var(--tinta) / 0.09);
+  --_cor-3: rgb(var(--tinta) / 0.06);
 }
 
 // Ilustração: três pílulas de dado encolhendo (um funil) e o círculo do ícone por cima.
@@ -77,18 +77,22 @@
   place-items: center;
   width: var(--_circulo);
   height: var(--_circulo);
-  border: 1px solid var(--cor-borda-forte);
+  border: 1px solid var(--vidro-borda);
   border-radius: 50%;
-  background: var(--cor-superficie-2);
+  background: var(--vidro-fundo);
+  backdrop-filter: var(--vidro-blur);
+  -webkit-backdrop-filter: var(--vidro-blur);
   color: var(--cor-texto);
-  box-shadow: 0 0 0 6px var(--estado-anel, var(--cor-superficie));
+  box-shadow:
+    var(--vidro-brilho),
+    0 0 0 6px var(--estado-anel, var(--cor-fundo));
   transform: translateY(-50%);
 }
 
 .estado__titulo {
   max-width: 36ch;
   font: var(--fonte-h3);
-  letter-spacing: var(--tracking-titulo);
+  letter-spacing: var(--tracking-h3);
 }
 
 .estado__texto {
@@ -98,8 +102,8 @@
 }
 
 .estado__codigo {
-  color: var(--cor-texto-suave);
-  font: var(--fonte-legenda);
+  color: var(--cor-texto-fraco);
+  font: var(--fonte-mono);
 }
 
 .estado__acoes {

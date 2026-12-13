@@ -1,59 +1,52 @@
-// Peças visuais comuns aos campos de formulário (DESIGN-SYSTEM.md §4.2). Não gera CSS:
-// `@use '../campo/campo' as c;` e `@include c.controle;` na regra do componente.
-//
-// O controle é uma pílula de 44px (raio grande, superfície-2, borda forte), como os chips e
-// as pílulas da referência; o anel de foco fica na pílula inteira (como no campo de busca).
-
-// Recuo do texto dentro da pílula; rótulo, ajuda e erro alinham com ele.
 $recuo: var(--esp-4);
 
 @mixin rotulo {
-  padding-inline-start: $recuo;
-  color: var(--cor-texto);
-  font: var(--fonte-rotulo);
+  color: var(--cor-texto-suave);
+  font: var(--fonte-legenda);
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 @mixin opcional {
-  color: var(--cor-texto-suave);
+  color: var(--cor-texto-fraco);
   font-weight: 400;
 }
 
-// Ajuda e erro: texto suave (vale também sobre vidro, ex. dentro do palco).
 @mixin dica {
-  padding-inline-start: $recuo;
-  color: var(--cor-texto-suave);
-  font: var(--fonte-legenda-lg);
+  color: var(--cor-texto-fraco);
+  font: var(--fonte-legenda);
 }
 
 @mixin erro {
-  padding-inline-start: $recuo;
   color: var(--cor-erro);
-  font: var(--fonte-legenda-lg);
+  font: var(--fonte-legenda);
   font-weight: 500;
 }
 
-// A pílula. Estados por classe: --invalido, --desabilitado.
 @mixin controle {
   position: relative;
   display: flex;
   align-items: center;
   gap: var(--esp-2);
   min-width: 0;
-  min-height: var(--altura-md);
+  min-height: 50px;
   padding: 0 $recuo;
-  border: 1px solid var(--cor-borda-forte);
-  border-radius: var(--raio-pilula);
-  background: var(--cor-superficie-2);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  background: var(--cor-vidro);
   color: var(--cor-texto);
   transition:
-    border-color var(--duracao) var(--curva),
-    background-color var(--duracao) var(--curva);
+    border-color var(--duracao) var(--ease),
+    background-color var(--duracao) var(--ease);
 
   &:hover {
-    border-color: color-mix(in srgb, var(--cor-texto) 36%, transparent);
+    border-color: var(--cor-borda-forte);
+    background: var(--cor-vidro-forte);
   }
 
   &:focus-within {
+    border-color: var(--cor-texto);
+    background: var(--cor-vidro-forte);
     outline: 2px solid var(--cor-foco);
     outline-offset: 2px;
   }
@@ -67,11 +60,11 @@ $recuo: var(--esp-4);
     cursor: not-allowed;
 
     &:hover {
-      border-color: var(--cor-borda-forte);
+      border-color: var(--cor-borda);
+      background: var(--cor-vidro);
     }
   }
 
-  // Alto contraste: a borda some com as cores do sistema; o erro ganha borda mais grossa.
   @media (forced-colors: active) {
     &.controle--invalido {
       border-width: 2px;
@@ -79,11 +72,10 @@ $recuo: var(--esp-4);
   }
 }
 
-// O <input>/<select>/<textarea> dentro da pílula: transparente, sem borda nem anel próprio.
 @mixin nativo {
   flex: 1;
   min-width: 0;
-  min-height: calc(var(--altura-md) - 2px);
+  min-height: 24px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -103,10 +95,9 @@ $recuo: var(--esp-4);
   }
 }
 
-// Texto curto ao lado do valor ("R$", "%", "dias").
 @mixin afixo {
   flex: none;
-  color: var(--cor-texto-suave);
-  font: var(--fonte-corpo);
+  color: var(--cor-texto-fraco);
+  font: var(--fonte-mono);
   font-variant-numeric: tabular-nums;
 }

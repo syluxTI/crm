@@ -86,7 +86,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "providersFile": "src/provedores-teste.ts"
+            "providersFile": "src/provedores-teste.ts",
+            "runnerConfig": "vitest-base.config.mts"
           }
         }
       }

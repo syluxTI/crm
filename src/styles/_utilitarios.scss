@@ -1,12 +1,8 @@
-// Utilitários globais pequenos, usados por páginas e componentes.
 @use '@angular/cdk' as cdk;
+@use 'mixins' as m;
 
-// `.cdk-visually-hidden`: a região viva do `LiveAnnouncer` do CDK (avisos, notificações,
-// kanban) usa esta classe. O CDK 22 não a injeta sozinho; sem ela, o texto anunciado aparece
-// no pé da página.
 @include cdk.a11y-visually-hidden();
 
-// Esconde da tela mas mantém para leitores de tela.
 .visualmente-oculto {
   position: absolute !important;
   width: 1px;
@@ -20,7 +16,6 @@
   border: 0;
 }
 
-// Quantos filtros estão ligados, no botão "Filtros" do celular (quadro, auditoria, logs).
 .contador-filtros {
   display: inline-grid;
   place-items: center;
@@ -35,10 +30,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-// Escala tipográfica (§2.3) aplicada como classe.
 .texto-display {
   font: var(--fonte-display);
   letter-spacing: var(--tracking-display);
+  animation: revelar-titulo var(--duracao-revelar) var(--ease) both;
+}
+
+@keyframes revelar-titulo {
+  from {
+    clip-path: inset(104% -5% -8% -2%);
+    translate: 0 0.1em;
+  }
+  to {
+    clip-path: inset(-20% -5% -8% -2%);
+    translate: 0 0;
+  }
 }
 
 .texto-h1 {
@@ -48,18 +54,28 @@
 
 .texto-h2 {
   font: var(--fonte-h2);
+  letter-spacing: var(--tracking-h2);
 }
 
 .texto-h3 {
   font: var(--fonte-h3);
+  letter-spacing: var(--tracking-h3);
+}
+
+.texto-lead {
+  font: var(--fonte-lead);
+  color: var(--cor-texto-suave);
+  max-width: 52ch;
 }
 
 .texto-corpo {
   font: var(--fonte-corpo);
+  max-width: 46ch;
 }
 
 .texto-rotulo {
   font: var(--fonte-rotulo);
+  letter-spacing: var(--tracking-botao);
 }
 
 .texto-legenda {
@@ -67,7 +83,21 @@
 }
 
 .texto-micro {
-  font: var(--fonte-micro);
+  @include m.micro;
+}
+
+.eyebrow {
+  @include m.eyebrow;
+  display: block;
+}
+
+.texto-mono {
+  font-family: var(--familia-mono);
+  @include m.numero-tabular;
+}
+
+.destaque-palavra {
+  font-weight: 600;
 }
 
 .texto-suave {
@@ -78,30 +108,26 @@
   color: var(--cor-texto-fraco);
 }
 
-// Segundo tom dos títulos (DESIGN-SYSTEM.md §2.3). O "·" fica no fim da primeira linha e o
-// complemento desce inteiro:
-// `Visão geral&nbsp;<span class="tom-fraco">·</span> <span class="tom-fraco sem-quebra">outubro de 2026</span>`.
 .tom-fraco {
   color: var(--cor-texto-fraco);
 }
 
-// Trecho que nunca quebra no meio (o complemento de um título em dois tons, um valor com
-// unidade): desce inteiro para a linha de baixo.
 .sem-quebra {
   white-space: nowrap;
 }
 
 .numeros {
-  font-variant-numeric: tabular-nums;
+  @include m.numero-tabular;
 }
 
-// Anel da cor do fundo em volta de um círculo que "recorta" o que está atrás
-// (o botão "»" entre os painéis da referência).
+.vidro {
+  @include m.vidro;
+}
+
 .recorte {
   box-shadow: 0 0 0 var(--recorte-largura, 4px) var(--recorte-cor, var(--cor-fundo));
 }
 
-// Linha de pílulas/abas que rola na horizontal no mobile, sem barra de rolagem.
 .rolagem-horizontal {
   display: flex;
   gap: var(--esp-2);
@@ -116,4 +142,8 @@
   > * {
     flex: none;
   }
+}
+
+.revelar {
+  @include m.revelar-linha;
 }

@@ -117,6 +117,32 @@
         >
           Entrar
         </button>
+        @if (contasLocais.length) {
+          <div class="acesso-contas">
+            <p class="acesso-contas__titulo">Modo local · entrar como</p>
+            <ul class="acesso-contas__lista">
+              @for (conta of contasLocais; track conta.email) {
+                <li>
+                  <button
+                    type="button"
+                    class="acesso-conta"
+                    [disabled]="enviando() || !!bloqueioAtivo()"
+                    (click)="entrarComo(conta)"
+                  >
+                    <span class="acesso-conta__papel">{{ conta.rotuloPapel }}</span>
+                    <span class="acesso-conta__nome">{{ conta.nome }}</span>
+                    <span class="acesso-conta__email">{{ conta.email }}</span>
+                  </button>
+                </li>
+              }
+            </ul>
+            <p class="acesso-nota">
+              A senha de todas é <strong>{{ senhaLocal }}</strong
+              >.
+            </p>
+          </div>
+        }
+
         <div class="acesso-links">
           @if (estado.envioPorEmail() === 'indisponivel') {
             <p class="acesso-nota">Esqueceu a senha? Peça ao administrador uma senha temporária.</p>

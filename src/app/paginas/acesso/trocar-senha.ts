@@ -83,7 +83,7 @@ export class TrocarSenha {
   protected readonly primeiroNome = (this.sessao.usuario()?.nome ?? '').split(/\s+/)[0];
   protected readonly frase = this.obrigatoria
     ? `Olá, ${this.primeiroNome}! Antes de começar, troque a senha temporária por uma senha só sua.`
-    : 'Escolha uma senha nova para entrar no BRL CRM.';
+    : 'Escolha uma senha nova para entrar no amago.';
 
   /** A senha temporária com que a pessoa acabou de entrar (só na troca obrigatória). */
   private readonly senhaLembrada = signal(
@@ -158,7 +158,7 @@ export class TrocarSenha {
       await this.sessao.trocarSenha(this.senhaAtual() ?? '', nova.value);
       this.avisos.sucesso(
         this.obrigatoria
-          ? 'Senha criada. Boas-vindas ao BRL CRM!'
+          ? 'Senha criada. Boas-vindas ao amago!'
           : 'Senha trocada. As suas outras sessões foram encerradas.',
       );
       this.senhaLembrada.set(null);

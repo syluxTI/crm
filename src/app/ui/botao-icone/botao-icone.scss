@@ -2,12 +2,14 @@
 
 :host {
   --_tamanho: var(--altura-md);
-  --_fundo: var(--cor-superficie-3);
-  --_fundo-hover: color-mix(in srgb, var(--cor-texto) 9%, var(--_fundo));
-  --_icone: var(--cor-texto);
-  // Neutro: no tema claro ganha o contorno de controle (superfície-3 sobre o fundo claro dá
-  // 1,07:1); no escuro o token é transparente.
-  --_borda: var(--cor-contorno-controle);
+  --_fundo: transparent;
+  --_fundo-hover: var(--cor-inverso);
+  --_icone: var(--cor-texto-suave);
+  --_icone-hover: var(--cor-sobre-inverso);
+  --_borda: var(--cor-borda);
+  --_borda-hover: transparent;
+  --_giro: 90deg;
+  --_sombra: none;
 
   position: relative;
   display: inline-grid;
@@ -25,18 +27,31 @@
   cursor: pointer;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--_sombra);
   transition:
-    background-color var(--duracao) var(--curva),
-    color var(--duracao) var(--curva),
-    transform var(--duracao-rapida) var(--curva);
+    background-color var(--duracao) var(--ease),
+    border-color var(--duracao) var(--ease),
+    color var(--duracao) var(--ease),
+    transform var(--duracao-lenta) var(--ease);
+}
+
+:host > svg {
+  transition: rotate var(--duracao-lenta) var(--ease);
 }
 
 :host(:hover:not(:disabled):not([aria-disabled='true'])) {
   background: var(--_fundo-hover);
+  border-color: var(--_borda-hover);
+  color: var(--_icone-hover);
+}
+
+:host(:hover:not(:disabled):not([aria-disabled='true'])) > svg {
+  rotate: var(--_giro);
 }
 
 :host(:active:not(:disabled):not([aria-disabled='true'])) {
   transform: scale(0.94);
+  transition-duration: var(--duracao-rapida);
 }
 
 :host(:disabled),
@@ -45,11 +60,19 @@
   cursor: not-allowed;
 }
 
+@include m.sem-ponteiro {
+  :host(:hover) > svg {
+    rotate: 0deg;
+  }
+}
+
 :host(.botao-icone--invertido) {
   --_fundo: var(--cor-inverso);
-  --_fundo-hover: color-mix(in srgb, var(--cor-sobre-inverso) 12%, var(--cor-inverso));
+  --_fundo-hover: var(--cor-inverso);
   --_icone: var(--cor-sobre-inverso);
+  --_icone-hover: var(--cor-sobre-inverso);
   --_borda: transparent;
+  --_sombra: 0 2px 8px rgb(0 0 0 / 0.2);
 }
 
 :host(.botao-icone--contorno) {
@@ -57,50 +80,49 @@
   --_borda: var(--cor-borda-forte);
 }
 
-:host(.botao-icone--destaque) {
-  --_fundo: var(--cor-destaque);
-  --_fundo-hover: color-mix(in srgb, var(--cor-sobre-destaque) 10%, var(--cor-destaque));
-  --_icone: var(--cor-sobre-destaque);
-  --_borda: transparent;
-}
-
-// Marca (lima): ações de IA, como a varinha ao lado de "Compartilhar". No claro, o lima sobre
-// o branco dá 1,17:1: a borda de 1px vira o contorno de dado (`--cor-contorno-dado`, ~#7E8900
-// sobre o lima, ≥ 3:1 — WCAG 1.4.11); no escuro o token é transparente.
+:host(.botao-icone--destaque),
 :host(.botao-icone--marca) {
-  --_fundo: var(--cor-marca);
-  --_fundo-hover: color-mix(in srgb, var(--cor-sobre-marca) 10%, var(--cor-marca));
-  --_icone: var(--cor-sobre-marca);
-  --_borda: var(--cor-contorno-dado);
+  --_fundo: var(--cor-vidro-forte);
+  --_fundo-hover: var(--cor-inverso);
+  --_icone: var(--cor-texto);
+  --_borda: var(--vidro-borda);
 }
 
-// Estado ligado (aria-pressed="true"): vence a variante e fica invertido.
 :host([aria-pressed='true']) {
   --_fundo: var(--cor-inverso);
-  --_fundo-hover: color-mix(in srgb, var(--cor-sobre-inverso) 12%, var(--cor-inverso));
+  --_fundo-hover: var(--cor-inverso);
   --_icone: var(--cor-sobre-inverso);
+  --_icone-hover: var(--cor-sobre-inverso);
   --_borda: transparent;
+  --_giro: 0deg;
 }
 
 :host(.botao-icone--sm) {
-  --_tamanho: var(--altura-sm);
+  --_tamanho: 32px;
 
-  @include m.area-toque(4px, 4px);
+  @include m.area-toque(6px, 6px);
 }
 
 :host(.botao-icone--lg) {
-  --_tamanho: var(--altura-lg);
+  --_tamanho: 52px;
+  --_giro: 45deg;
+  --_sombra: 0 16px 40px rgb(0 0 0 / 0.4);
+
+  transition-duration: var(--duracao-lenta);
 }
 
-// Ponto de notificação: 8px, sobre o canto do ícone, com anel da cor do fundo.
+:host(.botao-icone--lg:hover:not(:disabled):not([aria-disabled='true'])) {
+  transform: scale(1.08);
+}
+
 .botao-icone__ponto {
   position: absolute;
-  top: 24%;
-  right: 24%;
-  width: 8px;
-  height: 8px;
+  top: 22%;
+  right: 22%;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--cor-erro);
+  background: var(--hot);
   box-shadow: 0 0 0 2px var(--botao-icone-anel, var(--cor-fundo));
 }
 
@@ -114,9 +136,10 @@
   height: 18px;
   padding: 0 5px;
   border-radius: var(--raio-pilula);
-  background: var(--cor-erro);
-  color: var(--cor-sobre-erro);
+  background: var(--hot);
+  color: var(--paper);
   font: var(--fonte-micro);
-  font-weight: 700;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   box-shadow: 0 0 0 2px var(--botao-icone-anel, var(--cor-fundo));
 }

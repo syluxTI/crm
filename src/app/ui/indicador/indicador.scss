@@ -46,8 +46,9 @@
   flex-wrap: wrap;
   align-items: baseline;
   font: var(--fonte-numero);
-  letter-spacing: var(--tracking-display);
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
   white-space: nowrap;
 }
 
@@ -55,7 +56,7 @@
 // a célula ficar mais estreita que o par; daí em diante, o tamanho que faz o par ocupar a
 // célula inteira (100cqi ÷ largura do par em em). O peso continua o do token (300).
 .indicador__par {
-  letter-spacing: var(--tracking-display);
+  letter-spacing: -0.02em;
 }
 
 :host(:not(.indicador--lado)) .indicador__par {
@@ -68,8 +69,10 @@
 }
 
 :host(.indicador--sm) .indicador__numero {
-  font: var(--fonte-h1);
+  font: var(--fonte-numero-pequeno);
+  font-size: 2rem;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
 }
 
 // Unidade a 0,7 do número, com um vão de 0,3em (medido na referência: 0,66–0,88 da altura
@@ -125,11 +128,13 @@
 }
 
 .indicador__legenda {
-  max-inline-size: 13em;
+  max-inline-size: 22em;
   color: var(--cor-texto-fraco);
-  font: var(--fonte-legenda);
+  font: var(--fonte-eyebrow);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
 }
 
 :host(.indicador--lado) .indicador__legenda {
-  max-inline-size: 9em;
+  max-inline-size: 14em;
 }

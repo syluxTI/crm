@@ -5,26 +5,29 @@
 }
 
 .modal__dialogo {
-  width: min(560px, calc(100vw - 32px));
+  position: relative;
+  isolation: isolate;
+  width: min(560px, calc(100vw - 2 * var(--esp-5)));
   max-width: none;
-  max-height: calc(100dvh - 48px);
+  max-height: 88svh;
   margin: auto;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-2xl);
-  background: var(--cor-superficie);
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--raio-xl);
+  background: var(--cor-flutuante);
   color: var(--cor-texto);
-  box-shadow: var(--sombra-flutuante);
+  box-shadow: var(--vidro-brilho), var(--sombra-flutuante);
   transition:
     opacity var(--duracao-opacidade) ease-out,
-    transform var(--duracao) var(--curva),
+    transform var(--duracao) var(--ease-pe),
     display var(--duracao) allow-discrete,
     overlay var(--duracao) allow-discrete;
 
   &::backdrop {
     background: var(--cor-veu);
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
     transition:
       opacity var(--duracao-opacidade) ease-out,
       display var(--duracao) allow-discrete,
@@ -33,14 +36,37 @@
 
   &:not([open]) {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
+    transform: translateY(12px) scale(0.97);
   }
+}
+
+.modal__dialogo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--vidro-fundo);
+}
+
+.modal__dialogo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 1px -1px 1px -1px rgb(255 255 255 / 0.45),
+    inset -1px 1px 1px -1px rgb(255 255 255 / 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05);
 }
 
 @starting-style {
   .modal__dialogo[open] {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
+    transform: translateY(12px) scale(0.97);
   }
 
   .modal__dialogo[open]::backdrop {
@@ -49,28 +75,27 @@
 }
 
 .modal__dialogo--sm {
-  width: min(420px, calc(100vw - 32px));
+  width: min(420px, calc(100vw - 2 * var(--esp-5)));
 }
 
 .modal__dialogo--lg {
-  width: min(720px, calc(100vw - 32px));
+  width: min(720px, calc(100vw - 2 * var(--esp-5)));
 }
 
 .modal__dialogo--xl {
-  width: min(1120px, calc(100vw - 48px));
-  height: min(860px, calc(100dvh - 48px));
+  width: min(1120px, calc(100vw - 2 * var(--esp-6)));
+  height: min(860px, 88svh);
 }
 
 @include m.abaixo(m.$sm) {
   .modal__dialogo,
   .modal__dialogo--sm,
   .modal__dialogo--lg {
-    width: calc(100vw - 24px);
-    max-height: calc(100dvh - 24px);
+    width: calc(100vw - 2 * var(--esp-3));
+    max-height: calc(100dvh - 2 * var(--esp-3));
     border-radius: var(--raio-lg);
   }
 
-  // Grande: tela cheia no celular.
   .modal__dialogo--xl {
     width: 100vw;
     height: 100dvh;
@@ -81,6 +106,8 @@
 }
 
 .modal__caixa {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   max-height: inherit;
@@ -95,22 +122,23 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--esp-4);
-  padding: var(--esp-8) var(--esp-8) var(--esp-5);
+  padding: var(--esp-modal) var(--esp-modal) var(--esp-5);
 }
 
 .modal__titulo {
-  font: var(--fonte-h2);
-  letter-spacing: var(--tracking-titulo);
+  font: var(--fonte-h3);
+  letter-spacing: var(--tracking-h3);
+  max-width: 30ch;
 }
 
 .modal__fechar {
-  margin: -6px -6px 0 0;
+  margin: -4px -4px 0 0;
 }
 
 .modal__corpo {
   flex: 1;
   min-height: 0;
-  padding: 0 var(--esp-8) var(--esp-8);
+  padding: 0 var(--esp-modal) var(--esp-modal);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -121,7 +149,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: var(--esp-3);
-  padding: var(--esp-5) var(--esp-8);
+  padding: var(--esp-5) var(--esp-modal);
   border-top: 1px solid var(--cor-borda);
 
   &:empty {

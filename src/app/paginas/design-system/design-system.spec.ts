@@ -46,7 +46,7 @@ describe('DesignSystem (catálogo)', () => {
       '#marca',
     ) as HTMLElement;
     expect(secao.textContent).not.toMatch(/provis[óo]ri|monograma/i);
-    expect(secao.querySelector('h2')?.textContent).toContain('BRL CRM');
+    expect(secao.querySelector('h2')?.textContent).toContain('amago');
 
     const paineis = [...secao.querySelectorAll<HTMLElement>('.marca__painel')];
     expect(paineis.map((painel) => painel.getAttribute('data-tema'))).toEqual(['claro', 'escuro']);

@@ -147,7 +147,7 @@ describe('DetalheContato (/contatos/:id)', () => {
     expect(texto()).toContain('reconvertido (WEBHOOK: Disparos BRL)');
     expect(texto()).toContain('Webhook · Disparos BRL');
     expect(texto()).toContain('Negócios (3)');
-    expect(document.title).toBe('Ana Beatriz Lopes · BRL CRM');
+    expect(document.title).toBe('Ana Beatriz Lopes · amago');
     // WhatsApp integrado no lugar do botão "chega na Fase 2".
     expect(texto()).not.toContain('Fase 2');
     expect(

@@ -1,4 +1,4 @@
-// Service worker do BRL CRM: o do Angular (cache do app shell; /api nunca entra no cache) mais o
+// Service worker do amago: o do Angular (cache do app shell; /api nunca entra no cache) mais o
 // push. A carga do push é {titulo, corpo, url, tag, notificacaoId, acoes?, persistente?}; o clique
 // (no corpo ou num botão de `acoes`) abre a `url` (o ngsw cuida do clique pelo
 // `data.onActionClick`). `persistente` mantém a notificação na tela até a pessoa agir: é o caso da

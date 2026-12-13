@@ -23,11 +23,11 @@
 }
 
 .menu__grupo {
-  padding: var(--esp-1) var(--esp-3) 2px;
+  padding: var(--esp-3) var(--esp-3) var(--esp-1);
   color: var(--cor-texto-fraco);
-  font: var(--fonte-legenda);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font: var(--fonte-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
 }
 
 .menu__lista {
@@ -37,7 +37,7 @@
 }
 
 .menu__item {
-  --_circulo: var(--cor-superficie-3);
+  --_circulo: var(--cor-vidro-forte);
   --_circulo-icone: var(--cor-texto-suave);
 
   display: flex;
@@ -70,9 +70,10 @@
   --_circulo: var(--cor-inverso);
   --_circulo-icone: var(--cor-sobre-inverso);
 
-  border-color: var(--cor-borda);
-  background: var(--cor-superficie-2);
+  border-color: transparent;
+  background: rgb(var(--tinta) / 0.1);
   color: var(--cor-texto);
+  font-weight: 600;
 }
 
 .menu__circulo {
@@ -115,10 +116,10 @@
   height: 20px;
   padding: 0 6px;
   border-radius: var(--raio-pilula);
-  background: var(--cor-erro);
-  color: var(--cor-sobre-erro);
+  background: var(--hot);
+  color: var(--paper);
   font: var(--fonte-micro);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -129,7 +130,7 @@
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  box-shadow: 0 0 0 2px var(--cor-superficie);
+  box-shadow: 0 0 0 2px var(--cor-fundo);
 }
 
 // Recolhida: só os círculos; os grupos viram um fio.
@@ -164,12 +165,13 @@
   position: fixed;
   z-index: var(--z-flutuante);
   padding: 6px var(--esp-3);
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--vidro-borda);
   border-radius: var(--raio-sm);
   background: var(--cor-flutuante);
   color: var(--cor-texto);
-  box-shadow: var(--sombra-flutuante);
-  font: var(--fonte-rotulo);
+  box-shadow: var(--vidro-brilho), var(--sombra-flutuante);
+  font: var(--fonte-legenda);
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   pointer-events: none;

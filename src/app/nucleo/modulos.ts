@@ -390,7 +390,7 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
     papeis: ['ADMIN'],
     status: 'pronto',
     fase: null,
-    descricao: 'Cores, tipografia e componentes do BRL CRM, nos dois temas.',
+    descricao: 'Cores, tipografia e componentes do amago, nos dois temas.',
     funcionalidades: [],
   },
 ];

@@ -212,7 +212,7 @@ app-moldura-acesso {
 
 .acesso__icone--sucesso,
 .acesso__icone--atencao {
-  --_sobre: var(--pb-preto);
+  --_sobre: var(--sobre-dado);
 
   box-shadow: inset 0 0 0 1px var(--cor-contorno-dado);
 }

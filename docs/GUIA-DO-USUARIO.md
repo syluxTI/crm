@@ -1,4 +1,4 @@
-# Guia do usuário do BRL CRM
+# Guia do usuário do amago
 
 Este guia mostra, por área e por tarefa, como usar o CRM no dia a dia. Ele resume a base de conhecimento do
 botão **Ajuda** (`crmbrl-api/docs/ajuda/*.md`, um artigo por tarefa): se algo aqui parecer diferente do que

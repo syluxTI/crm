@@ -70,7 +70,7 @@ describe('BarraSuperior', () => {
     expect(raiz.querySelector('header')).not.toBeNull();
     const marca = raiz.querySelector('a.topo__marca') as HTMLAnchorElement;
     expect(marca.getAttribute('href')).toBe('/inicio');
-    expect(marca.getAttribute('aria-label')).toBe('BRL CRM: ir para a visão geral');
+    expect(marca.getAttribute('aria-label')).toBe('amago: ir para a visão geral');
     expect(raiz.querySelector(`label[for="${campo.id}"]`)?.textContent).toBe('Buscar no CRM');
     // O campo diz o que a busca encontra.
     expect(campo.getAttribute('placeholder')).toBe('Buscar contatos ou módulos…');

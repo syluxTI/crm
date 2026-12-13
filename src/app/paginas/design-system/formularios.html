@@ -199,5 +199,29 @@
         {{ passagem() ? 'ativa' : 'inativa' }}
       </p>
     </app-ds-exemplo>
+
+    <app-ds-exemplo
+      titulo="Deslizante"
+      seletor="app-deslizante"
+      quando="Um número dentro de um intervalo conhecido, com retorno imediato (peso de etapa, prazo, volume do disparo)."
+    >
+      <app-deslizante
+        rotulo="Peso da etapa no funil"
+        dica="Vale no cálculo da previsão de fechamento."
+        unidade="%"
+        [min]="0"
+        [max]="100"
+        [(valor)]="peso"
+      />
+      <app-deslizante
+        rotulo="Prazo-alvo da etapa"
+        unidade=" dias"
+        [min]="1"
+        [max]="30"
+        [(valor)]="prazo"
+      />
+      <app-deslizante rotulo="Desabilitado" desabilitado unidade="%" [valor]="40" />
+      <p class="ds-nota" aria-live="polite">Peso {{ peso() }}% · prazo de {{ prazo() }} dias</p>
+    </app-ds-exemplo>
   </div>
 </app-ds-secao>

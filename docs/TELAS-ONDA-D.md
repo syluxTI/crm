@@ -120,7 +120,7 @@ Canais, Atendimento, Disparos, Assistente de ajuda, Meu perfil.
 
 ### 4.1 Instalação, sem conexão e nova versão
 
-- **Instalável:** manifesto "BRL CRM" (ícones do símbolo, cores do tema). Em **Meu perfil → No
+- **Instalável:** manifesto "amago" (ícones do símbolo, cores do tema). Em **Meu perfil → No
   celular** há a dica de instalação: no Android o botão **Instalar o app** (quando o navegador oferece) ou o
   menu do navegador; no iPhone/iPad, **Compartilhar → Adicionar à Tela de Início**. Nada é pedido ao
   abrir o CRM.

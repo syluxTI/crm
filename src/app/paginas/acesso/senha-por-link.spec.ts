@@ -55,7 +55,7 @@ describe('Senha pelo link (definir e redefinir)', () => {
 
     await responderConsulta(CONVITE);
     expect(texto(raiz.querySelector('h1'))).toBe('Crie a sua senha');
-    expect(texto(raiz)).toContain('Olá, Rodrigo! Você foi convidado para o BRL CRM.');
+    expect(texto(raiz)).toContain('Olá, Rodrigo! Você foi convidado para o amago.');
     expect(texto(raiz)).toContain('Conta: convidado@demo.local');
     expect(texto(raiz)).toContain('Este convite vale até 22/10/2026');
     expect(raiz.querySelector<HTMLInputElement>('input[autocomplete=username]')?.value).toBe(
@@ -83,7 +83,7 @@ describe('Senha pelo link (definir e redefinir)', () => {
     await assentar(fixture);
     expect(TestBed.inject(Router).url).toBe('/inicio');
     expect(TestBed.inject(AvisosService).lista()[0]?.mensagem).toBe(
-      'Senha criada. Boas-vindas ao BRL CRM!',
+      'Senha criada. Boas-vindas ao amago!',
     );
   });
 

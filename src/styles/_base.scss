@@ -1,5 +1,4 @@
-// Estilos de base: reset enxuto, tipografia padrão, foco visível, movimento reduzido e o
-// link "Pular para o conteúdo" (DESIGN-SYSTEM.md §1, §2.8 e §8).
+@use 'mixins' as m;
 
 *,
 *::before,
@@ -10,16 +9,16 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  background: var(--cor-fundo);
   scrollbar-color: var(--cor-superficie-3) transparent;
-  // A barra superior é fixa: ao rolar até um elemento focado (Tab, Shift+Tab) ou até uma
-  // âncora, o navegador desconta a altura dela e o degradê de 16px (WCAG 2.4.11).
   scroll-padding-top: calc(var(--casca-altura-topo) + var(--esp-4));
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100dvh;
-  background: var(--cor-fundo);
+  background: transparent;
   color: var(--cor-texto);
   font: var(--fonte-corpo);
   -webkit-font-smoothing: antialiased;
@@ -27,7 +26,48 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-// Com um modal aberto, a página atrás não rola.
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--vinheta);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: -3%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grao-opacidade);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  animation: grao-tremor 1.1s steps(3) infinite;
+}
+
+@keyframes grao-tremor {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(-2%, 1.5%);
+  }
+  66% {
+    transform: translate(1.5%, -2%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes revelar-subir {
+  to {
+    translate: 0 0;
+  }
+}
+
 body:has(dialog[open]) {
   overflow: hidden;
 }
@@ -53,16 +93,23 @@ h1 {
 
 h2 {
   font: var(--fonte-h2);
+  letter-spacing: var(--tracking-h2);
 }
 
 h3 {
   font: var(--fonte-h3);
+  letter-spacing: var(--tracking-h3);
 }
 
 h4,
 h5,
 h6 {
-  font: var(--fonte-rotulo);
+  font: var(--fonte-h4);
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 ul[role='list'],
@@ -101,7 +148,6 @@ a {
   color: inherit;
 }
 
-// Links dentro de texto corrido: sublinhado discreto, mais forte no hover.
 p a:not([class]),
 li a:not([class]) {
   text-decoration: underline;
@@ -114,16 +160,23 @@ li a:not([class]) {
   }
 }
 
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--familia-mono);
+  font-size: 0.8125rem;
+}
+
 [hidden] {
   display: none !important;
 }
 
 ::selection {
-  background: var(--cor-marca);
-  color: var(--cor-sobre-marca);
+  background: var(--cor-inverso);
+  color: var(--cor-sobre-inverso);
 }
 
-// Foco sempre visível no teclado (§8): 2px na cor de foco, afastado 2px.
 :focus-visible {
   outline: 2px solid var(--cor-foco);
   outline-offset: 2px;
@@ -133,22 +186,17 @@ li a:not([class]) {
   outline: none;
 }
 
-// Movimento reduzido: as transições já usam os tokens de duração (que zeram); aqui
-// paramos animações e rolagens suaves que não dependem deles.
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
 
-// Link "Pular para o conteúdo": primeiro elemento focável da casca, fora da tela até
-// receber foco. Aponta para o <main id="conteudo" tabindex="-1">.
-// Escondido, ele fica sem sombra e totalmente transparente: a sombra flutuante (40px de
-// desfoque) vazava para dentro da tela e aparecia como uma mancha atrás do logo.
 .link-pular {
   position: fixed;
   top: var(--esp-3);
@@ -157,17 +205,18 @@ li a:not([class]) {
   display: inline-flex;
   align-items: center;
   min-height: var(--altura-md);
-  padding: 0 var(--esp-5);
+  padding: 0 var(--esp-6);
   border-radius: var(--raio-pilula);
   background: var(--cor-inverso);
   color: var(--cor-sobre-inverso);
   font: var(--fonte-rotulo);
+  letter-spacing: var(--tracking-botao);
   text-decoration: none;
   opacity: 0;
   pointer-events: none;
   transform: translateY(calc(-100% - var(--esp-16)));
   transition:
-    transform var(--duracao) var(--curva),
+    transform var(--duracao) var(--ease),
     opacity var(--duracao-opacidade) ease-out;
 
   &:focus,
@@ -179,22 +228,19 @@ li a:not([class]) {
   }
 }
 
-// O alvo do link de pular (<main id="conteudo" tabindex="-1">) recebe foco por script;
-// não precisa de anel.
 #conteudo:focus {
   outline: none;
 }
 
-// Partida: texto de carregamento dentro do <app-root> (index.html), visível até o Angular
-// montar a casca. O CSS global carrega antes do JS, então já vem no tema certo. Se o app
-// não montar em 15 s, o script do index.html troca o texto por um aviso.
 .partida {
   display: grid;
   place-items: center;
   min-height: 100dvh;
   margin: 0;
   padding: var(--esp-6);
-  color: var(--cor-texto-suave);
-  font: var(--fonte-rotulo);
+  color: var(--cor-texto-fraco);
+  font: var(--fonte-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
   text-align: center;
 }

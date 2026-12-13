@@ -1,60 +1,55 @@
-// Tokens do design system (DESIGN-SYSTEM.md §2). Todo valor de cor, raio, espaço ou
-// tipografia usado em tela sai daqui: nada de hex solto em componente.
-//
-// Os tokens semânticos mudam com `data-tema` ("escuro" | "claro"), que pode estar no <html>
-// ou em qualquer contêiner (o catálogo usa isso para mostrar os dois temas lado a lado).
-// Sem `data-tema` (JavaScript desligado), vale a preferência do sistema.
-
 @use 'mixins' as m;
 
-// ---------------------------------------------------------------------------------------
-// Valores que não mudam com o tema
-// ---------------------------------------------------------------------------------------
 :root {
-  // 2.1 Paleta base (oficial da referência)
-  --pb-preto: #000000;
-  --pb-branco: #ffffff;
-  --pb-ciano: #00bdf9;
-  --pb-menta: #00f99b;
-  --pb-lima: #e5f900;
-  --pb-coral: #f46f51;
+  --ink: #070708;
+  --ink-2: #0d0d0c;
+  --paper: #f0eee6;
+  --paper-2: #e7e4da;
 
-  // Séries de dados, sempre nesta ordem
-  --dado-1: var(--pb-ciano);
-  --dado-2: var(--pb-menta);
-  --dado-3: var(--pb-lima);
-  --dado-4: var(--pb-coral);
-  // Preenchimento da série 2 dentro das barras (medido na referência: verde-água → verde)
-  --dado-2-gradiente: linear-gradient(90deg, #00e8b8 15%, #00f99b 55%, #46f86c 90%);
-  --gradiente-dados: linear-gradient(90deg, #00bdf9, #00f99b 50%, #e5f900);
-  // Listras diagonais do cartão destaque (coral)
-  --listras-destaque: repeating-linear-gradient(
-    135deg,
-    rgba(0, 0, 0, 0.07) 0 2px,
-    transparent 2px 10px
-  );
+  --ok: #1c7f4e;
+  --warn: #9a6b12;
+  --hot: #e8503a;
+  --cold: #6fb6ff;
 
-  // 2.3 Tipografia — tokens no formato do atalho `font` (use `font: var(--fonte-h2)`)
-  --familia: 'Urbanist', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
-  // Código e seletores (catálogo, migrations no status do sistema).
-  --familia-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --fonte-display: 300 3.5rem/1.05 var(--familia);
-  --fonte-numero: 300 3.5rem/1 var(--familia);
-  --fonte-numero-pequeno: 300 1.25rem/1.2 var(--familia);
-  --fonte-h1: 300 2.5rem/1.1 var(--familia);
-  --fonte-h2: 400 1.75rem/1.2 var(--familia);
-  --fonte-h3: 500 1.25rem/1.3 var(--familia);
-  --fonte-lead: 400 1.0625rem/1.5 var(--familia); // frase de topo das páginas (17px)
-  --fonte-corpo: 400 0.9375rem/1.5 var(--familia);
-  --fonte-corpo-sm: 400 0.875rem/1.5 var(--familia); // balões, "quando usar" (14px)
-  --fonte-rotulo: 500 0.875rem/1.2 var(--familia);
-  --fonte-legenda-lg: 400 0.8125rem/1.35 var(--familia); // notas e metadados maiores (13px)
-  --fonte-legenda: 400 0.75rem/1.35 var(--familia);
-  --fonte-micro: 500 0.6875rem/1.2 var(--familia);
-  --tracking-display: -0.02em;
-  --tracking-titulo: -0.01em;
+  --pb-preto: var(--ink);
+  --pb-branco: var(--paper);
+  --pb-ciano: var(--cold);
+  --pb-menta: var(--ok);
+  --pb-lima: var(--warn);
+  --pb-coral: var(--hot);
 
-  // 2.4 Espaçamento (base 4px)
+  --familia: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --familia-rotulo: 'Chakra Petch', 'Inter', system-ui, sans-serif;
+  --familia-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --fonte-display: 200 clamp(2.5rem, 6.4vw, 5.5rem) / 0.9 var(--familia);
+  --fonte-h1: 200 clamp(2.125rem, 3.4vw, 3rem) / 0.98 var(--familia);
+  --fonte-h2: 300 clamp(1.75rem, 2.6vw, 2.25rem) / 1.02 var(--familia);
+  --fonte-h3: 300 clamp(1.25rem, 1.8vw, 1.5rem) / 1.08 var(--familia);
+  --fonte-titulo-3: var(--fonte-h3);
+  --fonte-h4: 500 0.9375rem / 1.3 var(--familia);
+  --fonte-lead: 400 clamp(0.9375rem, 1.1vw, 1.125rem) / 1.68 var(--familia);
+  --fonte-corpo: 400 0.875rem / 1.64 var(--familia);
+  --fonte-corpo-sm: 400 0.8125rem / 1.6 var(--familia);
+  --fonte-corpo-pequeno: var(--fonte-corpo-sm);
+  --fonte-corpo-forte: 600 0.875rem / 1.64 var(--familia);
+  --fonte-rotulo: 500 0.875rem / 1.2 var(--familia);
+  --fonte-legenda-lg: 400 0.8125rem / 1.45 var(--familia);
+  --fonte-legenda: 400 0.75rem / 1.4 var(--familia);
+  --fonte-micro: 400 0.6875rem / 1.3 var(--familia);
+  --fonte-eyebrow: 600 0.65rem / 1 var(--familia-rotulo);
+  --fonte-mono: 400 0.75rem / 1.5 var(--familia-mono);
+  --fonte-numero: 400 clamp(2.25rem, 4vw, 3.25rem) / 1 var(--familia-mono);
+  --fonte-numero-pequeno: 500 1.125rem / 1.2 var(--familia-mono);
+
+  --tracking-display: -0.055em;
+  --tracking-titulo: -0.045em;
+  --tracking-h2: -0.04em;
+  --tracking-h3: -0.03em;
+  --tracking-botao: 0.01em;
+  --tracking-eyebrow: 0.28em;
+  --tracking-micro: 0.12em;
+
   --esp-1: 4px;
   --esp-2: 8px;
   --esp-3: 12px;
@@ -65,59 +60,55 @@
   --esp-10: 40px;
   --esp-12: 48px;
   --esp-16: 64px;
-  --esp-cartao: var(--esp-6);
+  --esp-cartao: 26px;
+  --esp-modal: 35px;
   --esp-entre-cartoes: var(--esp-4);
+  --esp-secao: clamp(80px, 12vw, 150px);
+  --gutter: clamp(20px, 5vw, 48px);
 
-  // 2.5 Raios
-  --raio-sm: 12px;
-  --raio-md: 16px;
-  --raio-lg: 24px;
+  --raio-sm: 9px;
+  --raio-md: 15px;
+  --raio-lg: 22px;
   --raio-xl: 28px;
-  --raio-2xl: 36px;
+  --raio-2xl: 44px;
   --raio-pilula: 999px;
-  --raio-cartao: var(--raio-xl);
-  --raio-palco: var(--raio-2xl);
+  --r: var(--raio-lg);
+  --raio-cartao: var(--raio-lg);
+  --raio-palco: var(--raio-xl);
 
-  // 2.6 Alturas de controle
-  --altura-sm: 36px;
+  --altura-sm: 34px;
   --altura-md: 44px;
-  --altura-lg: 52px;
+  --altura-lg: 56px;
 
-  // Página: largura máxima do conteúdo e altura da barra superior fixa (a casca usa os
-  // mesmos valores). O `scroll-padding-top` do <html> desconta a barra (§8: o foco nunca
-  // fica sob ela).
   --largura-pagina: 1600px;
-  --casca-altura-topo: 76px;
+  --casca-altura-topo: 72px;
 
-  // 2.8 Movimento
-  --duracao-rapida: 120ms;
-  --duracao: 200ms;
-  --duracao-lenta: 320ms;
-  --duracao-opacidade: 120ms; // não zera com movimento reduzido
-  --curva: cubic-bezier(0.2, 0, 0, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pe: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva: var(--ease);
+  --curva-pe: var(--ease-pe);
+  --duracao-rapida: 180ms;
+  --duracao: 360ms;
+  --duracao-lenta: 550ms;
+  --duracao-opacidade: 300ms;
+  --duracao-pilula: 750ms;
+  --duracao-revelar: 1000ms;
 
-  // Camadas
   --z-cabecalho: 20;
   --z-gaveta: 40;
   --z-flutuante: 60;
+
+  --grao-opacidade: 0.2;
 }
 
 @include m.abaixo(m.$md) {
   :root {
-    --casca-altura-topo: 68px;
-    --fonte-display: 300 2.25rem/1.05 var(--familia);
-    --raio-cartao: var(--raio-lg);
-    --raio-palco: var(--raio-xl);
-    --esp-entre-cartoes: var(--esp-3);
-  }
-}
-
-@include m.abaixo(m.$sm) {
-  :root {
-    --fonte-numero: 300 2.75rem/1 var(--familia);
-    --fonte-h1: 300 1.875rem/1.1 var(--familia);
-    --fonte-h2: 400 1.5rem/1.2 var(--familia);
+    --casca-altura-topo: 64px;
     --esp-cartao: var(--esp-5);
+    --esp-modal: var(--esp-6);
+    --raio-cartao: var(--raio-md);
+    --raio-palco: var(--raio-lg);
+    --esp-entre-cartoes: var(--esp-3);
   }
 }
 
@@ -126,106 +117,195 @@
     --duracao-rapida: 0ms;
     --duracao: 0ms;
     --duracao-lenta: 0ms;
+    --duracao-pilula: 0ms;
+    --duracao-revelar: 0ms;
+    --grao-opacidade: 0;
   }
 }
 
-// ---------------------------------------------------------------------------------------
-// Temas
-// ---------------------------------------------------------------------------------------
-@mixin tema-escuro {
+@mixin tema-ink {
   color-scheme: dark;
-  color: var(--cor-texto); // contêineres com data-tema próprio herdam a cor certa
-  --cor-fundo: #000000;
-  --cor-superficie: #161616;
-  --cor-superficie-2: #1e1e1e;
-  --cor-superficie-3: #2a2a2a;
-  --cor-flutuante: #232323;
-  --cor-borda: rgba(255, 255, 255, 0.08);
-  --cor-borda-forte: rgba(255, 255, 255, 0.16);
-  --cor-texto: #ffffff;
-  --cor-logo: #ffffff; // logo BRL CRM: sempre monocromático (DESIGN-SYSTEM §9)
-  --cor-texto-suave: #b3b3b3;
-  --cor-texto-fraco: #969696;
-  --cor-inverso: #ffffff;
-  --cor-sobre-inverso: #000000;
-  --cor-destaque: #f46f51;
-  --cor-sobre-destaque: #000000;
-  --cor-destaque-texto: #f46f51;
-  --cor-marca: #e5f900;
-  --cor-sobre-marca: #000000;
-  --cor-foco: #e5f900;
-  --cor-sucesso: #00f99b;
-  --cor-info: #00bdf9;
-  --cor-aviso: #e5f900;
-  --cor-erro: #ff5a5f;
-  --cor-sobre-erro: #000000;
-  --cor-veu: rgba(0, 0, 0, 0.72);
-  --cor-vidro: rgba(255, 255, 255, 0.07);
-  --cor-vidro-forte: rgba(255, 255, 255, 0.12);
-  // Contornos que só existem no claro (no escuro o contraste já vem do fundo preto):
-  // preenchimentos de dado (WCAG 1.4.11) e controles neutros sobre o fundo.
+  color: var(--cor-texto);
+
+  --tinta: 240 238 230;
+  --tinta-rgb: 240, 238, 230;
+  --tinta-inversa: 7 7 8;
+
+  --a-corpo: 0.62;
+  --a-rotulo: 0.3;
+  --a-linha: 0.13;
+  --a-vidro: 0.06;
+
+  --cor-fundo: var(--ink);
+  --cor-superficie: rgba(var(--tinta-rgb), 0.04);
+  --cor-superficie-2: rgba(var(--tinta-rgb), 0.07);
+  --cor-superficie-3: rgba(var(--tinta-rgb), 0.11);
+  --cor-superficie-hover: rgba(var(--tinta-rgb), 0.09);
+  --cor-superficie-realce: rgba(var(--tinta-rgb), 0.13);
+  --cor-flutuante: #121213;
+  --tabela-fundo: var(--cor-fundo);
+
+  --cor-borda: rgba(var(--tinta-rgb), var(--a-linha));
+  --cor-borda-forte: rgba(var(--tinta-rgb), 0.3);
+
+  --cor-texto: rgb(var(--tinta-rgb));
+  --cor-texto-suave: rgba(var(--tinta-rgb), var(--a-corpo));
+  --cor-texto-fraco: rgba(var(--tinta-rgb), var(--a-rotulo));
+  --cor-link: rgb(var(--tinta-rgb));
+  --cor-logo: var(--paper);
+  --logo-imagem: url('/marca/amago-claro.png');
+
+  --cor-inverso: var(--paper);
+  --cor-sobre-inverso: var(--ink);
+  --cor-destaque: var(--paper);
+  --cor-sobre-destaque: var(--ink);
+  --cor-texto-sobre-destaque: var(--ink);
+  --cor-destaque-texto: rgb(var(--tinta-rgb));
+  --cor-marca: var(--paper);
+  --cor-sobre-marca: var(--ink);
+  --cor-foco: rgb(var(--tinta-rgb));
+
+  --cor-sucesso: #3fbf82;
+  --cor-info: var(--cold);
+  --cor-aviso: #d9a033;
+  --cor-erro: var(--hot);
+  --cor-sobre-erro: var(--ink);
+  --cor-erro-fundo: rgb(232 80 58 / 0.14);
+
+  --cor-veu: rgb(7 7 8 / 0.72);
+  --cor-vidro: rgba(var(--tinta-rgb), var(--a-vidro));
+  --cor-vidro-forte: rgba(var(--tinta-rgb), 0.12);
+
+  --vidro-fundo: linear-gradient(
+    170deg,
+    rgb(var(--tinta) / 0.075) 0%,
+    rgb(var(--tinta) / 0.018) 100%
+  );
+  --vidro-borda: rgb(var(--tinta) / 0.12);
+  --vidro-blur: blur(20px) saturate(180%);
+  --vidro-brilho: inset 0 1px 0 rgb(var(--tinta) / 0.16);
+
   --cor-contorno-dado: transparent;
   --cor-contorno-controle: transparent;
-  --sombra-cartao: none;
-  --sombra-flutuante: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+  --sombra-cartao: 0 30px 90px rgb(0 0 0 / 0.6);
+  --sombra-2: 0 16px 40px rgb(0 0 0 / 0.45);
+  --sombra-flutuante: 0 40px 120px rgb(0 0 0 / 0.78);
+  --brilho-botao: 0 0 40px rgb(var(--tinta) / 0.28);
+
   --gradiente-palco:
-    radial-gradient(90% 70% at 0% 0%, rgba(0, 200, 170, 0.14), transparent 60%),
-    radial-gradient(80% 70% at 100% 100%, rgba(190, 70, 160, 0.14), transparent 65%), #161616;
+    radial-gradient(120% 90% at 50% -10%, rgb(var(--tinta) / 0.07), transparent 60%), var(--ink-2);
+  --vinheta: radial-gradient(135% 100% at 50% 45%, transparent 35%, rgb(0 0 0 / 0.62) 100%);
+
+  --sobre-dado: var(--cor-sobre-inverso);
+  --dado-1: #f0eee6;
+  --dado-2: #afada8;
+  --dado-3: #777673;
+  --dado-4: #3fbf82;
+  --dado-2-gradiente: linear-gradient(90deg, #8a8884, #c9c7c1 100%);
+  --gradiente-dados: linear-gradient(90deg, rgb(var(--tinta) / 0.25), rgb(var(--tinta)));
+  --listras-destaque: repeating-linear-gradient(
+    135deg,
+    rgb(var(--tinta) / 0.07) 0 2px,
+    transparent 2px 10px
+  );
 }
 
-@mixin tema-claro {
+@mixin tema-paper {
   color-scheme: light;
   color: var(--cor-texto);
-  --cor-fundo: #efefec;
-  --cor-superficie: #ffffff;
-  --cor-superficie-2: #f4f4f1;
-  --cor-superficie-3: #e8e8e4;
-  --cor-flutuante: #ffffff;
-  --cor-borda: rgba(0, 0, 0, 0.08);
-  --cor-borda-forte: rgba(0, 0, 0, 0.16);
-  --cor-texto: #0a0a0a;
-  --cor-logo: #000000;
-  --cor-texto-suave: #4d4d4d;
-  --cor-texto-fraco: #666666;
-  --cor-inverso: #0a0a0a;
-  --cor-sobre-inverso: #ffffff;
-  --cor-destaque: #f46f51;
-  --cor-sobre-destaque: #000000;
-  --cor-destaque-texto: #b93a1f;
-  --cor-marca: #e5f900;
-  --cor-sobre-marca: #000000;
-  --cor-foco: #0a0a0a;
-  --cor-sucesso: #00804f;
-  --cor-info: #0072a3;
-  --cor-aviso: #7a6a00;
-  --cor-erro: #c8102e;
-  --cor-sobre-erro: #ffffff;
-  --cor-veu: rgba(10, 10, 10, 0.42);
-  --cor-vidro: rgba(0, 0, 0, 0.04);
-  --cor-vidro-forte: rgba(0, 0, 0, 0.08);
-  // Lima, menta e ciano somem sobre branco (1,17:1 a 2,18:1): um contorno interno de 1px
-  // dá ao preenchimento ≥ 3:1 (o do lima fica em ~#7E8900, 3,8:1 sobre branco).
-  --cor-contorno-dado: rgba(0, 0, 0, 0.45);
-  // Botão-ícone neutro e aba inativa (superfície 2/3) quase não se destacam do fundo claro.
+
+  --tinta: 13 13 12;
+  --tinta-rgb: 13, 13, 12;
+  --tinta-inversa: 240 238 230;
+
+  --a-corpo: 0.62;
+  --a-rotulo: 0.34;
+  --a-linha: 0.12;
+  --a-vidro: 0.06;
+
+  --cor-fundo: var(--paper);
+  --cor-superficie: rgb(255 255 255 / 0.5);
+  --cor-superficie-2: var(--paper-2);
+  --cor-superficie-3: rgba(var(--tinta-rgb), 0.1);
+  --cor-superficie-hover: rgba(var(--tinta-rgb), 0.05);
+  --cor-superficie-realce: rgb(255 255 255 / 0.8);
+  --cor-flutuante: #faf9f4;
+  --tabela-fundo: var(--cor-fundo);
+
+  --cor-borda: rgba(var(--tinta-rgb), var(--a-linha));
+  --cor-borda-forte: rgba(var(--tinta-rgb), 0.3);
+
+  --cor-texto: rgb(var(--tinta-rgb));
+  --cor-texto-suave: rgba(var(--tinta-rgb), var(--a-corpo));
+  --cor-texto-fraco: rgba(var(--tinta-rgb), var(--a-rotulo));
+  --cor-link: rgb(var(--tinta-rgb));
+  --cor-logo: var(--ink);
+  --logo-imagem: url('/marca/amago-escuro.png');
+
+  --cor-inverso: var(--ink);
+  --cor-sobre-inverso: var(--paper);
+  --cor-destaque: var(--ink);
+  --cor-sobre-destaque: var(--paper);
+  --cor-texto-sobre-destaque: var(--paper);
+  --cor-destaque-texto: rgb(var(--tinta-rgb));
+  --cor-marca: var(--ink);
+  --cor-sobre-marca: var(--paper);
+  --cor-foco: rgb(var(--tinta-rgb));
+
+  --cor-sucesso: #176b41;
+  --cor-info: #1f6a9c;
+  --cor-aviso: #7d5600;
+  --cor-erro: #b8341f;
+  --cor-sobre-erro: var(--paper);
+  --cor-erro-fundo: rgb(232 80 58 / 0.12);
+
+  --cor-veu: rgb(7 7 8 / 0.42);
+  --cor-vidro: rgba(var(--tinta-rgb), var(--a-vidro));
+  --cor-vidro-forte: rgba(var(--tinta-rgb), 0.1);
+
+  --vidro-fundo: linear-gradient(170deg, rgb(255 255 255 / 0.62) 0%, rgb(255 255 255 / 0.32) 100%);
+  --vidro-borda: rgb(255 255 255 / 0.7);
+  --vidro-blur: blur(20px) saturate(170%);
+  --vidro-brilho: inset 0 1px 0 rgb(255 255 255 / 0.9);
+
+  --cor-contorno-dado: rgba(var(--tinta-rgb), 0.45);
   --cor-contorno-controle: var(--cor-borda-forte);
-  --sombra-cartao: 0 1px 2px rgba(16, 16, 16, 0.04), 0 8px 24px rgba(16, 16, 16, 0.06);
-  --sombra-flutuante: 0 16px 40px rgba(16, 16, 16, 0.14);
+
+  --sombra-cartao: 0 24px 60px rgb(7 7 8 / 0.09);
+  --sombra-2: 0 16px 40px rgb(7 7 8 / 0.14);
+  --sombra-flutuante: 0 24px 60px rgb(7 7 8 / 0.16);
+  --brilho-botao: 0 0 40px rgb(var(--tinta) / 0.22);
+
   --gradiente-palco:
-    radial-gradient(90% 70% at 0% 0%, rgba(0, 189, 249, 0.1), transparent 60%),
-    radial-gradient(80% 70% at 100% 100%, rgba(229, 249, 0, 0.2), transparent 65%), #ffffff;
+    radial-gradient(120% 90% at 50% -10%, rgb(255 255 255 / 0.7), transparent 60%), var(--paper-2);
+  --vinheta: radial-gradient(135% 100% at 50% 45%, transparent 40%, rgb(7 7 8 / 0.1) 100%);
+
+  --sobre-dado: var(--cor-sobre-inverso);
+  --dado-1: #0d0d0c;
+  --dado-2: #4d4c49;
+  --dado-3: #83827d;
+  --dado-4: #1c7f4e;
+  --dado-2-gradiente: linear-gradient(90deg, #6a6965, #2b2b28 100%);
+  --gradiente-dados: linear-gradient(90deg, rgb(var(--tinta) / 0.25), rgb(var(--tinta)));
+  --listras-destaque: repeating-linear-gradient(
+    135deg,
+    rgb(var(--tinta) / 0.07) 0 2px,
+    transparent 2px 10px
+  );
 }
 
 :root,
 [data-tema='escuro'] {
-  @include tema-escuro;
+  @include tema-ink;
 }
 
 [data-tema='claro'] {
-  @include tema-claro;
+  @include tema-paper;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-tema]) {
-    @include tema-claro;
+    @include tema-paper;
   }
 }

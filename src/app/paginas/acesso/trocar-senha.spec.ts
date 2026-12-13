@@ -92,7 +92,7 @@ describe('TrocarSenha', () => {
       expect(TestBed.inject(SessaoService).deveTrocarSenha()).toBe(false);
       expect(TestBed.inject(Router).url).toBe('/funis/cs');
       expect(TestBed.inject(AvisosService).lista()[0]?.mensagem).toBe(
-        'Senha criada. Boas-vindas ao BRL CRM!',
+        'Senha criada. Boas-vindas ao amago!',
       );
     });
 
@@ -138,7 +138,7 @@ describe('TrocarSenha', () => {
       entrarComo('COMERCIAL');
       await criar();
       expect(rotulos()).toEqual(['Senha atual', 'Nova senha', 'Confirmar nova senha']);
-      expect(texto(raiz)).toContain('Escolha uma senha nova para entrar no BRL CRM.');
+      expect(texto(raiz)).toContain('Escolha uma senha nova para entrar no amago.');
       expect(texto(raiz)).not.toContain('Por que trocar agora?');
       expect(raiz.querySelector('a[href="/inicio"]')?.textContent).toContain('Cancelar');
       expect(texto(raiz)).toContain('as suas outras sessões abertas');

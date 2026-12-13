@@ -11,7 +11,7 @@
 .casca {
   // Altura da barra superior (lida também pela barra e pelos painéis suspensos). O mesmo
   // valor do token global; fica aqui para a casca não depender da ordem dos estilos.
-  --casca-altura-topo: 76px;
+  --casca-altura-topo: 72px;
   // Recuo lateral da página (24px; 16px no celular). Público: as páginas o leem para levar
   // uma linha que rola até a borda da tela (as abas do palco no celular).
   --casca-margem: var(--esp-6);
@@ -68,15 +68,37 @@
 
 // O cartão não rola: a lista rola dentro dele.
 .casca__cartao {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--esp-2);
   height: 100%;
   padding-bottom: var(--esp-3);
   overflow: hidden;
+  border: 1px solid var(--vidro-borda);
   border-radius: var(--raio-cartao);
-  background: var(--cor-superficie);
-  box-shadow: var(--sombra-cartao);
+  background: var(--vidro-fundo);
+  backdrop-filter: var(--vidro-blur);
+  -webkit-backdrop-filter: var(--vidro-blur);
+  box-shadow: var(--vidro-brilho), var(--sombra-cartao);
+}
+
+// Vidro líquido: o filtro `#vidro-liquido` (definido no topo da casca) desloca o que está atrás
+// do cartão pelo mapa de normais de `public/vidro/mapa-vidro.png` — a borda refrata como vidro
+// de verdade. O desfoque e a saturação do vidro vão dentro do próprio filtro. Onde o navegador
+// não aceita um filtro SVG em `backdrop-filter`, fica valendo o `--vidro-blur` de cima.
+@supports (backdrop-filter: url('#vidro-liquido')) {
+  .casca__cartao {
+    backdrop-filter: url('#vidro-liquido');
+    -webkit-backdrop-filter: url('#vidro-liquido');
+  }
+}
+
+.casca__filtros {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
 // À direita, 8px: com barra de rolagem clássica (Windows, Linux), "Contatos e empresas" ainda
@@ -156,13 +178,13 @@
   &::before {
     top: 0;
     margin-bottom: calc(-1 * var(--_degrade));
-    background: linear-gradient(var(--cor-superficie), transparent);
+    background: linear-gradient(var(--cor-fundo), transparent);
   }
 
   &::after {
     bottom: 0;
     margin-top: calc(-1 * var(--_degrade));
-    background: linear-gradient(transparent, var(--cor-superficie));
+    background: linear-gradient(transparent, var(--cor-fundo));
   }
 }
 
@@ -191,7 +213,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-flutuante);
-  height: 2px;
+  height: 1px;
   overflow: hidden;
   pointer-events: none;
 
@@ -202,8 +224,8 @@
     left: 0;
     width: 40%;
     border-radius: var(--raio-pilula);
-    background: var(--cor-foco);
-    animation: progresso 1.2s var(--curva) infinite;
+    background: var(--cor-texto);
+    animation: progresso 1.6s var(--ease) infinite;
   }
 }
 
@@ -227,7 +249,7 @@
 // Mobile: sem coluna lateral (a navegação abre na gaveta).
 @include m.abaixo(m.$md) {
   .casca {
-    --casca-altura-topo: 68px;
+    --casca-altura-topo: 64px;
     --casca-margem: var(--esp-4);
 
     grid-template-columns: var(--casca-margem) minmax(0, 1fr) var(--casca-margem);
@@ -265,10 +287,11 @@
   padding: 0;
   overflow: hidden;
   border: 0;
+  border-right: 1px solid var(--vidro-borda);
   border-radius: 0 var(--raio-2xl) var(--raio-2xl) 0;
-  background: var(--cor-superficie);
+  background: var(--cor-flutuante);
   color: var(--cor-texto);
-  box-shadow: var(--sombra-flutuante);
+  box-shadow: var(--vidro-brilho), var(--sombra-flutuante);
   transition:
     transform var(--duracao-lenta) var(--curva),
     display var(--duracao-lenta) allow-discrete,
@@ -276,7 +299,7 @@
 
   &::backdrop {
     background: var(--cor-veu);
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(18px) saturate(140%);
     transition:
       opacity var(--duracao-lenta) ease-out,
       display var(--duracao-lenta) allow-discrete,
@@ -376,7 +399,7 @@
   width: calc(var(--altura-md) - 8px);
   height: calc(var(--altura-md) - 8px);
   border-radius: 50%;
-  background: var(--cor-superficie-3);
+  background: var(--cor-vidro-forte);
   color: var(--cor-texto);
 }
 

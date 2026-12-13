@@ -1,66 +1,75 @@
 :host {
+  --_cor: var(--cor-texto-suave);
+  --_fundo: transparent;
+  --_borda: var(--cor-borda);
+
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: var(--esp-1);
-  min-height: 24px;
-  padding: 0 10px;
-  border: 1px solid transparent;
+  gap: 5px;
+  min-height: 20px;
+  padding: 4px 9px;
+  border: 1px solid var(--_borda);
   border-radius: var(--raio-pilula);
-  background: var(--cor-vidro-forte);
-  color: var(--cor-texto-suave);
-  font: var(--fonte-legenda);
-  font-weight: 500;
+  background: var(--_fundo);
+  color: var(--_cor);
+  font:
+    600 0.625rem/1 var(--familia-rotulo),
+    sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-  line-height: 1;
   white-space: nowrap;
   vertical-align: middle;
+  transition:
+    border-color var(--duracao) var(--ease),
+    color var(--duracao) var(--ease);
 }
 
-// Cores de dado: texto preto e, no claro, a borda de 1px vira o contorno de dado (lima,
-// menta e ciano somem sobre o branco — WCAG 1.4.11); no escuro o token é transparente.
-:host(.selo--ciano),
-:host(.selo--menta),
-:host(.selo--lima),
-:host(.selo--coral) {
-  border-color: var(--cor-contorno-dado);
-  color: var(--pb-preto);
+:host(:hover) {
+  --_borda: var(--cor-borda-forte);
+  --_cor: var(--cor-texto);
 }
 
 :host(.selo--ciano) {
-  background: var(--dado-1);
+  --_cor: var(--cor-info);
+  --_borda: color-mix(in srgb, var(--cor-info) 40%, transparent);
+  --_fundo: color-mix(in srgb, var(--cor-info) 10%, transparent);
 }
 
 :host(.selo--menta) {
-  background: var(--dado-2);
+  --_cor: var(--cor-sucesso);
+  --_borda: color-mix(in srgb, var(--cor-sucesso) 40%, transparent);
+  --_fundo: color-mix(in srgb, var(--cor-sucesso) 10%, transparent);
 }
 
 :host(.selo--lima) {
-  background: var(--dado-3);
+  --_cor: var(--cor-aviso);
+  --_borda: color-mix(in srgb, var(--cor-aviso) 40%, transparent);
+  --_fundo: color-mix(in srgb, var(--cor-aviso) 10%, transparent);
 }
 
 :host(.selo--coral) {
-  background: var(--dado-4);
+  --_cor: var(--cor-erro);
+  --_borda: color-mix(in srgb, var(--cor-erro) 40%, transparent);
+  --_fundo: color-mix(in srgb, var(--cor-erro) 10%, transparent);
 }
 
 :host(.selo--contorno) {
-  border-color: var(--cor-borda-forte);
-  background: transparent;
+  --_borda: var(--cor-borda-forte);
+  --_fundo: transparent;
 }
 
-// Pequeno: listas densas, como o "em breve" ao lado de cada módulo da navegação.
 :host(.selo--sm) {
-  min-height: 20px;
-  padding-inline: 6px;
-  font: var(--fonte-micro);
-  line-height: 1;
+  min-height: 18px;
+  padding: 3px 7px;
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
 }
 
-// Ponto "ao vivo": a cor vem do contexto (`--selo-ponto`, ex.: --cor-sucesso com a API no
-// ar). Pulsa três vezes (~5 s) e para: animação automática que não para fere o WCAG 2.2.2.
 .selo__ponto {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--selo-ponto, currentColor);
   animation: pulsar 1.6s ease-in-out 3;

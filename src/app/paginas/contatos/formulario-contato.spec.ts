@@ -38,7 +38,12 @@ describe('FormularioContato', () => {
     fixture = TestBed.createComponent(Hospedeiro);
   });
 
-  afterEach(() => http.verify({ ignoreCancelled: true }));
+  afterEach(() => {
+    http
+      .match((pedido) => pedido.url.startsWith('/api/v1/contatos') && pedido.params.has('busca'))
+      .forEach((pedido) => pedido.flush({ itens: [], total: 0, pagina: 1, porPagina: 4 }));
+    http.verify({ ignoreCancelled: true });
+  });
 
   async function abrir(contato: Contato | null = null) {
     fixture.componentInstance.contato.set(contato);

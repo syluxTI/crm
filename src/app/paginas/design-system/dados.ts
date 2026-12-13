@@ -10,12 +10,14 @@ export interface CorBase {
 }
 
 export const PALETA_BASE: readonly CorBase[] = [
-  { token: '--pb-preto', papel: 'Fundo do tema escuro' },
-  { token: '--pb-branco', papel: 'Texto no escuro; superfície no claro' },
-  { token: '--pb-ciano', papel: 'Dado 1 · informação' },
-  { token: '--pb-menta', papel: 'Dado 2 · sucesso' },
-  { token: '--pb-lima', papel: 'Dado 3 · marca · foco (escuro)' },
-  { token: '--pb-coral', papel: 'Ativo/selecionado · arrastar · destaque' },
+  { token: '--ink', papel: 'Fundo do tema escuro' },
+  { token: '--ink-2', papel: 'Texto e fundos no tema claro' },
+  { token: '--paper', papel: 'Texto no escuro; fundo do tema claro' },
+  { token: '--paper-2', papel: 'Segundo plano no tema claro' },
+  { token: '--ok', papel: 'Online, sucesso, ponto pulsante' },
+  { token: '--warn', papel: 'Atenção em dados e logs' },
+  { token: '--hot', papel: 'Erro, falha de rota' },
+  { token: '--cold', papel: 'Sinal frio, diagnóstico' },
 ];
 
 /** Como a amostra mostra o token: bloco de cor, texto "Aa", contorno ou o símbolo da marca. */
@@ -131,7 +133,7 @@ export const TOKENS_COR: readonly GrupoTokens[] = [
       },
       {
         token: '--cor-logo',
-        uso: 'Logo BRL CRM, sempre numa cor só: preto no claro, branco no escuro (§9)',
+        uso: 'Nome do amago no logo: preto no claro, branco no escuro (§9)',
         forma: 'logo',
       },
     ],

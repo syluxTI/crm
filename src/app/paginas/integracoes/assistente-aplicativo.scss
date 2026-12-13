@@ -87,9 +87,9 @@ button.assistente__passo-botao {
 }
 
 .assistente__passo--feito .assistente__numero {
-  background: var(--pb-menta);
+  background: var(--cor-sucesso);
   box-shadow: inset 0 0 0 1px var(--cor-contorno-dado);
-  color: var(--pb-preto);
+  color: var(--sobre-dado);
 }
 
 .assistente__form,

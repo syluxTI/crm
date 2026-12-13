@@ -4,25 +4,25 @@
 
 <app-ds-secao ancora="cores" numero="01" titulo="Cores" complemento="· paleta e tokens">
   <p frase>
-    Neutros estruturam a tela. Ciano, menta e lima são cores de dado; coral marca o que está ativo.
-    Sobre ciano, menta, lima e coral o texto é sempre preto. Nada de hex solto em componente: use o
-    token.
+    Monocromia: tudo vive entre Ink e Paper, e a hierarquia é feita com a mesma cor em opacidade
+    (100 / 62 / 30 / 13 / 6%), nunca com um cinza novo. Verde, âmbar, vermelho e azul são só estado,
+    em pontos pequenos. Nada de hex solto em componente: use o token.
   </p>
 
   <div class="paleta" aria-hidden="true">
     <!-- A faixa é sempre preta: o símbolo usa os tokens do tema escuro. -->
     <div class="paleta__faixa paleta__faixa--preto" data-tema="escuro">
       <app-logo somenteSimbolo [tamanho]="28" />
-      <span>{{ valor('--pb-preto') }}</span>
+      <span>{{ valor('--ink') }}</span>
     </div>
     <div class="paleta__faixa paleta__faixa--dados">
-      <span class="paleta__seg paleta__seg--ciano">{{ valor('--pb-ciano') }}</span>
-      <span class="paleta__seg paleta__seg--menta">{{ valor('--pb-menta') }}</span>
-      <span class="paleta__seg paleta__seg--lima">{{ valor('--pb-lima') }}</span>
+      <span class="paleta__seg paleta__seg--ciano">{{ valor('--dado-1') }}</span>
+      <span class="paleta__seg paleta__seg--menta">{{ valor('--dado-2') }}</span>
+      <span class="paleta__seg paleta__seg--lima">{{ valor('--dado-3') }}</span>
     </div>
     <div class="paleta__faixa paleta__faixa--claros">
-      <span class="paleta__seg paleta__seg--branco">{{ valor('--pb-branco') }}</span>
-      <span class="paleta__seg paleta__seg--coral">{{ valor('--pb-coral') }}</span>
+      <span class="paleta__seg paleta__seg--branco">{{ valor('--paper') }}</span>
+      <span class="paleta__seg paleta__seg--coral">{{ valor('--ok') }}</span>
     </div>
   </div>
 
@@ -79,13 +79,13 @@
       </span>
       <code class="ds-token">--dado-1 … --dado-4</code>
       <span class="token__uso"
-        >Séries de gráficos, sempre nesta ordem: ciano, menta, lima, coral.</span
+        >Séries de gráficos, na escada de tinta: 100%, 72%, 48% e o acento OK.</span
       >
     </li>
     <li class="token">
       <span class="token__amostra token__amostra--gradiente-dados" aria-hidden="true"></span>
       <code class="ds-token">--gradiente-dados</code>
-      <span class="token__uso">Destaques de dado (ciano → menta → lima).</span>
+      <span class="token__uso">Preenchimento das barras de funil, na própria cor em alfa.</span>
     </li>
     <li class="token">
       <span class="token__amostra token__amostra--menta" aria-hidden="true"></span>
@@ -100,15 +100,21 @@
     <li class="token">
       <span class="token__amostra token__amostra--listras" aria-hidden="true"></span>
       <code class="ds-token">--listras-destaque</code>
-      <span class="token__uso">Listras diagonais do cartão destaque, sobre o coral.</span>
+      <span class="token__uso">Listras diagonais do cartão destaque, sobre a cor invertida.</span>
     </li>
   </ul>
 </app-ds-secao>
 
-<app-ds-secao ancora="tipografia" numero="02" titulo="Tipografia" complemento="· Urbanist">
+<app-ds-secao
+  ancora="tipografia"
+  numero="02"
+  titulo="Tipografia"
+  complemento="· Inter, Chakra Petch e IBM Plex Mono"
+>
   <p frase>
-    Urbanist variável (100–900), auto-hospedada. Números grandes e leves, em peso 300, com
-    algarismos tabulares e formato pt-BR. Os tokens estão no formato do atalho
+    Inter variável (200–800) no corpo e nos títulos, Chakra Petch nos rótulos técnicos em caixa alta
+    e IBM Plex Mono nos dados — as três auto-hospedadas. Títulos em peso 200 ou 300, com tracking
+    negativo; números tabulares em mono. Os tokens estão no formato do atalho
     <code class="ds-token">font</code>: <code class="ds-token">font: var(--fonte-h2)</code>.
   </p>
 

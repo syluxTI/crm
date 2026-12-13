@@ -149,7 +149,7 @@ export class SenhaPorLink {
         return {
           titulo: convite ? 'Crie a sua senha' : 'Redefinir senha',
           frase: convite
-            ? `${ola}Você foi convidado para o BRL CRM. Crie uma senha para começar.`
+            ? `${ola}Você foi convidado para o amago. Crie uma senha para começar.`
             : `${ola}Escolha uma senha nova para a sua conta.`,
           icone: null,
           tom: 'neutro' as const,
@@ -268,7 +268,7 @@ export class SenhaPorLink {
       }
       this.avisos.sucesso(
         convite
-          ? 'Senha criada. Boas-vindas ao BRL CRM!'
+          ? 'Senha criada. Boas-vindas ao amago!'
           : 'Senha redefinida. Você já entrou no CRM.',
       );
       await this.router.navigateByUrl(this.sessao.rotaAposEntrar(null));

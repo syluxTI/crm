@@ -17,11 +17,11 @@
   margin: 0;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-2xl);
-  background: var(--cor-superficie);
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--raio-xl);
+  background: var(--cor-flutuante);
   color: var(--cor-texto);
-  box-shadow: var(--sombra-flutuante);
+  box-shadow: var(--vidro-brilho), var(--sombra-flutuante);
   transition:
     opacity var(--duracao-opacidade) ease-out,
     transform var(--duracao-lenta) var(--curva),
@@ -30,7 +30,7 @@
 
   &::backdrop {
     background: var(--cor-veu);
-    backdrop-filter: blur(2px);
+    backdrop-filter: blur(18px) saturate(140%);
     transition:
       opacity var(--duracao-opacidade) ease-out,
       display var(--duracao-lenta) allow-discrete,

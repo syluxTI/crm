@@ -34,7 +34,7 @@ import { SetoresService } from './nucleo/setores/setores.service';
  *   e Atendimento (`/configuracoes/atendimento…`), que moram em subpastas próprias e entram
  *   como filhas da página de Configurações (`rotasDeConfiguracoes`).
  *
- * O `title` de cada rota vira "<título> · BRL CRM" (nucleo/titulo-pagina.ts).
+ * O `title` de cada rota vira "<título> · amago" (nucleo/titulo-pagina.ts).
  */
 
 const paginaEmBreve = () => import('./paginas/em-breve/em-breve').then((m) => m.EmBreve);

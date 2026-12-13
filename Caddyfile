@@ -1,6 +1,6 @@
-# Caddy do front do CRM BRL: serve o build do Angular (em /srv) e repassa /api para a API.
-# Variáveis de ambiente: PORT (padrão 8080) e API_UPSTREAM (host:porta da API, padrão
-# api:3000 — o nome do serviço no docker-compose.yml do crmbrl-api).
+# Caddy do front do CRM BRL: serve o build do Angular (em /srv).
+# Variável de ambiente: PORT (padrão 8080). O repasse de /api para a API está comentado
+# (modo local: os dados ficam em localStorage).
 {
 	admin off
 	auto_https off
@@ -61,16 +61,18 @@
 		path *.js *.mjs *.css *.map *.woff2 *.svg *.png *.ico *.webmanifest /media/* /fonts/*
 	}
 
-	# API: repassada com o prefixo /api (as rotas da API começam por /api), inclusive o /api
-	# sem barra.
-	@api path /api /api/*
-	handle @api {
-		# A API enxerga um único IP no X-Forwarded-For: o do cliente (R2.5). Sem isto, um valor
-		# forjado pelo cliente iria junto e o limite por IP / bloqueio de força bruta seria burlado.
-		reverse_proxy {$API_UPSTREAM:api:3000} {
-			header_up X-Forwarded-For {client_ip}
-		}
-	}
+	# MODO LOCAL: não há API para repassar. O front responde /api/v1 dentro do navegador
+	# (src/app/nucleo/local), com os dados em localStorage. Para voltar a falar com a
+	# `crmbrl-api`, descomente o bloco abaixo.
+	#
+	# @api path /api /api/*
+	# handle @api {
+	# 	# A API enxerga um único IP no X-Forwarded-For: o do cliente (R2.5). Sem isto, um valor
+	# 	# forjado pelo cliente iria junto e o limite por IP / bloqueio de força bruta seria burlado.
+	# 	reverse_proxy {$API_UPSTREAM:api:3000} {
+	# 		header_up X-Forwarded-For {client_ip}
+	# 	}
+	# }
 
 	# Front (SPA): rota de navegação que não é arquivo cai no index.html, e o roteador do
 	# Angular resolve.

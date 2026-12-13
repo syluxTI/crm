@@ -97,7 +97,7 @@ export class Indicador {
   private readonly locale = inject(LOCALE_ID);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly par = viewChild.required<ElementRef<HTMLElement>>('par');
-  /** Vira `true` quando as fontes terminam de carregar: a medida é refeita com a Urbanist. */
+  /** Vira `true` quando as fontes terminam de carregar: a medida é refeita com a fonte final. */
   private readonly fontesProntas = signal(false);
 
   readonly valor = input.required<number | string>();

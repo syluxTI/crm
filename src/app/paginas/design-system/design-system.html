@@ -1,10 +1,10 @@
 <header class="ds-topo">
   <div class="ds-topo__selos">
-    <app-selo variante="lima">Fundação</app-selo>
+    <app-selo variante="contorno">Fundação</app-selo>
   </div>
   <h1 class="texto-display">
     Design system&nbsp;<span class="tom-fraco">· </span
-    ><span class="tom-fraco sem-quebra">BRL CRM</span>
+    ><span class="tom-fraco sem-quebra">amago</span>
   </h1>
   <p class="ds-topo__frase">
     Cores, tipografia e componentes do CRM, vivos: tudo o que aparece aqui é o componente real.
@@ -44,7 +44,7 @@
   <app-ds-exemplo
     titulo="Botão pílula"
     seletor="button[appBotao] · a[appBotao]"
-    quando="Toda ação com texto. Uma ação principal por tela (invertido); marca (pílula neutra com o círculo lima, sempre com ícone) só para IA; destaque (coral) para o que está ativo."
+    quando="Toda ação com texto. Uma ação principal por tela (invertido); neutro é a pílula de vidro; contorno é a ação secundária (linha de 1px, texto a 62%)."
   >
     <div class="ds-demo">
       <p class="ds-demo__rotulo">Variantes</p>
@@ -103,7 +103,7 @@
   <app-ds-exemplo
     titulo="Botão-ícone"
     seletor="button[appBotaoIcone]"
-    quando="Ações curtas e repetidas (voltar, desfazer, notificações, filtros). O rótulo é obrigatório e vira o aria-label: diga a ação. Marca (lima) só para IA; destaque (coral) para o que está selecionado."
+    quando="Ações curtas e repetidas (voltar, desfazer, notificações, filtros). O rótulo é obrigatório e vira o aria-label: diga a ação. No hover o círculo preenche e o ícone gira 90°; no tamanho lg (FAB) ele gira 45° e cresce."
   >
     <div class="ds-demo">
       <p class="ds-demo__rotulo">Variantes · neutro, contorno, invertido, destaque e marca</p>
@@ -310,8 +310,7 @@
 <app-ds-secao ancora="cartoes" numero="07" titulo="Cartões" complemento="· três variantes">
   <p frase>
     O palco é o cartão principal de cada tela. Dentro dele, pílulas e botões neutros viram vidro;
-    dentro do destaque coral, textos e linhas viram tons de preto — os componentes se adaptam
-    sozinhos.
+    dentro do cartão destaque a tinta inverte: textos, linhas e vidros se adaptam sozinhos.
   </p>
 
   <div class="cartoes">
@@ -385,7 +384,8 @@
 
 <app-ds-secao ancora="dados" numero="08" titulo="Dados" complemento="· números e barras">
   <p frase>
-    Séries sempre na ordem ciano, menta, lima, coral. Todo gráfico tem alternativa em texto.
+    Séries na escada de tinta (100%, 72%, 48%) e, na quarta, o acento OK. Todo gráfico tem
+    alternativa em texto.
   </p>
 
   <app-ds-exemplo
@@ -817,17 +817,19 @@
 
 <app-ds-automacao />
 
-<app-ds-secao ancora="marca" numero="17" titulo="Tema e marca" complemento="· BRL CRM">
+<app-ds-secao ancora="marca" numero="17" titulo="Tema e marca" complemento="· amago">
   <p frase>
-    O tema inicial segue o sistema operacional; a escolha do usuário fica salva. A marca é o símbolo
-    da BRL com o nome BRL CRM, sempre numa cor só:
-    <code class="ds-token">--cor-logo</code>, preto no tema claro e branco no escuro.
+    O tema inicial segue o sistema operacional; a escolha do usuário fica salva. A marca é a ave na
+    pílula com o nome amago ao lado. O símbolo troca de arquivo com o tema (<code class="ds-token"
+      >--logo-imagem</code
+    >) e o nome usa <code class="ds-token">--cor-logo</code>, preto no tema claro e branco no
+    escuro.
   </p>
 
   <app-ds-exemplo
     titulo="Logo"
     seletor="app-logo"
-    quando="Canto da barra superior, ligando à visão geral; só o símbolo (somenteSimbolo) no mobile e na navegação recolhida. Sempre monocromático: a versão colorida da marca não é usada no app."
+    quando="Canto da barra superior, ligando à visão geral; só o símbolo (somenteSimbolo) no mobile e na navegação recolhida. O símbolo tem versão clara e escura; o nome ao lado segue --cor-logo."
   >
     <div class="marca">
       @for (painel of paineisMarca(); track painel.tema) {
@@ -868,7 +870,7 @@
         @for (nome of temasMarca; track nome) {
           <span class="marca__aba" [attr.data-tema]="nome">
             <img src="favicon.svg" width="16" height="16" alt="" />
-            Visão geral · BRL CRM
+            Visão geral · amago
           </span>
         }
       </div>

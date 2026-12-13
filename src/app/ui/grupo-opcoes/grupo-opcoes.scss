@@ -68,9 +68,9 @@
   height: 22px;
   margin: 0;
   // Borda em texto fraco: ≥ 3:1 com a superfície nos dois temas (WCAG 1.4.11).
-  border: 1.5px solid var(--cor-texto-fraco);
+  border: 1px solid var(--cor-borda-forte);
   border-radius: 50%;
-  background: var(--cor-superficie-2);
+  background: var(--cor-vidro);
   cursor: inherit;
   appearance: none;
   transition:
@@ -121,7 +121,7 @@
     padding: 0 var(--esp-5);
     border: 1px solid var(--cor-borda-forte);
     border-radius: var(--raio-pilula);
-    background: var(--cor-superficie-2);
+    background: var(--cor-vidro);
     font: var(--fonte-rotulo);
 
     &:hover:not(.opcao--desabilitada) {
@@ -143,7 +143,7 @@
     width: calc(var(--altura-md) - 10px);
     height: calc(var(--altura-md) - 10px);
     border-radius: 50%;
-    background: var(--cor-superficie-3);
+    background: var(--cor-vidro-forte);
   }
 
   .opcao__rotulo {

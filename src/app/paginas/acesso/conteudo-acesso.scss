@@ -57,6 +57,78 @@ app-moldura-acesso {
     text-wrap: balance;
   }
 
+  // Modo local: as contas de demonstração, uma por papel. Some junto com o modo local.
+  .acesso-contas {
+    display: grid;
+    gap: var(--esp-3);
+    padding-top: var(--esp-4);
+    border-top: 1px solid var(--cor-borda);
+  }
+
+  .acesso-contas__titulo {
+    margin: 0;
+    color: var(--cor-texto-fraco);
+    font: var(--fonte-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .acesso-contas__lista {
+    display: grid;
+    gap: var(--esp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .acesso-conta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--esp-3);
+    width: 100%;
+    min-height: var(--altura-md);
+    padding: var(--esp-2) var(--esp-4);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-superficie-2);
+    color: var(--cor-texto);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color var(--duracao) var(--curva),
+      border-color var(--duracao) var(--curva);
+
+    &:hover:not(:disabled) {
+      border-color: var(--cor-borda-forte);
+      background: var(--cor-superficie-3);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .acesso-conta__papel {
+    font: var(--fonte-corpo-forte);
+  }
+
+  // Cabe na linha do papel: vai para a direita; não cabe: desce sozinho.
+  .acesso-conta__nome {
+    margin-left: auto;
+    color: var(--cor-texto-suave);
+    font: var(--fonte-legenda);
+  }
+
+  .acesso-conta__email {
+    flex-basis: 100%;
+    color: var(--cor-texto-fraco);
+    font: var(--fonte-mono);
+    overflow-wrap: anywhere;
+  }
+
   // E-mail da conta (definir/redefinir senha): pílula neutra, quebra onde precisar.
   .acesso-email {
     display: flex;

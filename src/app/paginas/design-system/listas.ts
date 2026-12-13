@@ -107,7 +107,7 @@ const CONTATOS: readonly ContatoExemplo[] = [
   },
 ];
 
-const SELO_ORIGEM = { Site: 'ciano', WhatsApp: 'menta', Indicação: 'lima' } as const;
+const SELO_ORIGEM = { Site: 'contorno', WhatsApp: 'contorno', Indicação: 'contorno' } as const;
 
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 

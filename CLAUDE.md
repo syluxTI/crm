@@ -26,7 +26,7 @@ agentes em 3200). Usuários e dados de demonstração em `TRABALHO/ambiente-dev.
 - Interface simples para qualquer usuário: dicas curtas nas telas, estados de carregando, vazio, erro,
   sem acesso e reconectando; funciona no celular (390 px) sem rolagem horizontal; navegação por teclado.
 - Nunca `innerHTML` com conteúdo externo. Textos em português do Brasil.
-- Marca: "BRL CRM" (símbolo monocromático `--cor-logo`, preto no claro e branco no escuro).
+- Marca: "amago" (símbolo em `--logo-imagem`, versão clara/escura por tema; nome em `--cor-logo`).
 
 ## Documentos (leia por seção)
 - `docs/DESIGN-SYSTEM.md` — §1 Princípios, §2 Tokens, §3 Tema, §4 Componentes (§4.6 Conversas), §5 Layout,

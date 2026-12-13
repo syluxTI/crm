@@ -1,11 +1,9 @@
 # syntax=docker/dockerfile:1
 
-# Imagem do front do CRM BRL: o Node 24 compila o Angular e o Caddy serve o resultado,
-# repassando /api para a API. Para subir tudo (banco, API e front), use o
-# docker-compose.yml do repositório crmbrl-api.
+# Imagem do front do CRM BRL: o Node 24 compila o Angular e o Caddy serve o resultado.
 #
-# Variáveis do container: PORT (padrão 8080) e API_UPSTREAM (host:porta da API, padrão
-# api:3000, o nome do serviço no compose). O Caddy roda sem root (uid 1000).
+# MODO LOCAL: a imagem não depende de API nem de banco — o CRM guarda tudo em localStorage.
+# Variável do container: PORT (padrão 8080). O Caddy roda sem root (uid 1000).
 
 # 1. Build do Angular (configuração de produção, com hash nos nomes dos arquivos).
 FROM node:24-alpine AS build
@@ -49,8 +47,9 @@ RUN node -e ' \
 
 # 2. Servidor: Caddy com o build em /srv (configuração no Caddyfile) e a CSP gerada acima.
 FROM caddy:2.10-alpine
-ENV PORT=8080 \
-    API_UPSTREAM=api:3000
+ENV PORT=8080
+# MODO LOCAL: sem API para apontar.
+# ENV API_UPSTREAM=api:3000
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /app/dist/csp.caddy /etc/caddy/csp.caddy
 COPY --from=build /app/dist/crmbrl/browser /srv

@@ -11,8 +11,6 @@
   --_lado: 32px;
 }
 
-// Anel da cor do fundo por fora e, no tema claro, o contorno de dado por dentro (esta regra
-// substitui o box-shadow do próprio avatar).
 .pilha__avatar {
   box-shadow:
     0 0 0 2px var(--_anel),

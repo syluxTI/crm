@@ -22,6 +22,7 @@ import { provideServiceWorker } from '@angular/service-worker';
 
 import { routes } from './app.routes';
 import { interceptarErros } from './nucleo/api/interceptor-erros';
+import { interceptarLocal } from './nucleo/local/interceptor-local';
 import { PreloadDoQueAcessa } from './nucleo/preload';
 import { provideLimpezaDaRecarga, recarregarSeFalhouCarregamento } from './nucleo/recarga';
 import { TituloPagina } from './nucleo/titulo-pagina';
@@ -46,8 +47,11 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     provideLimpezaDaRecarga(),
-    // Falhas de /api/v1 viram ErroApi; 401 leva a /entrar e a troca pendente a /trocar-senha.
-    provideHttpClient(withFetch(), withInterceptors([interceptarErros])),
+    // MODO LOCAL: nenhuma requisição sai do navegador. `interceptarLocal` responde todo
+    // /api/v1 com o banco em localStorage (nucleo/local). Para voltar a falar com a
+    // `crmbrl-api`, troque a linha abaixo pela que está comentada em seguida.
+    provideHttpClient(withFetch(), withInterceptors([interceptarErros, interceptarLocal])),
+    // provideHttpClient(withFetch(), withInterceptors([interceptarErros])),
     // Service worker (só no build de produção): app shell em cache; /api e o socket nunca (ngsw-config.json).
     // `sw-crm.js` = ngsw-worker.js + o tratamento do push (public/sw-crm.js).
     provideServiceWorker('sw-crm.js', {

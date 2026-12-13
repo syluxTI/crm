@@ -21,10 +21,21 @@ export type OpcoesSocket = Partial<ManagerOptions & SocketOptions>;
  */
 export type FabricaSocket = (namespace: string, opcoes: OpcoesSocket) => Promise<SocketTempoReal>;
 
+// MODO LOCAL: o Socket.IO não é carregado nem conectado. A fábrica devolve um socket do
+// navegador (nucleo/local/socket-local.ts) que conecta na hora e não recebe eventos de fora.
+// Para voltar ao tempo real da `crmbrl-api`, troque a fábrica abaixo pela que está comentada.
 export const FABRICA_SOCKET = new InjectionToken<FabricaSocket>('FABRICA_SOCKET', {
   providedIn: 'root',
-  factory: () => async (namespace, opcoes) => {
-    const { io } = await import('socket.io-client');
-    return io(namespace, opcoes);
+  factory: () => async () => {
+    const { criarSocketLocal } = await import('../local/socket-local');
+    return criarSocketLocal();
   },
 });
+
+// export const FABRICA_SOCKET = new InjectionToken<FabricaSocket>('FABRICA_SOCKET', {
+//   providedIn: 'root',
+//   factory: () => async (namespace, opcoes) => {
+//     const { io } = await import('socket.io-client');
+//     return io(namespace, opcoes);
+//   },
+// });

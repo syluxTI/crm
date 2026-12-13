@@ -47,9 +47,9 @@
   height: var(--_tamanho);
   margin: 0;
   // A borda em texto fraco dá ≥ 3:1 com a superfície nos dois temas (WCAG 1.4.11).
-  border: 1.5px solid var(--cor-texto-fraco);
-  border-radius: 30%;
-  background: var(--cor-superficie-2);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 6px;
+  background: var(--cor-vidro);
   cursor: pointer;
   appearance: none;
   transition:

@@ -58,26 +58,22 @@
   min-height: var(--_altura);
   margin: 0;
   padding: 0 var(--esp-5);
-  border: 0;
+  border: 1px solid var(--cor-borda);
   border-radius: var(--raio-pilula);
-  background: var(--cor-superficie-2);
+  background: transparent;
   color: var(--cor-texto-suave);
   font: var(--fonte-rotulo);
+  letter-spacing: var(--tracking-botao);
   white-space: nowrap;
   transition:
-    background-color var(--duracao) var(--curva),
-    color var(--duracao) var(--curva);
+    background-color var(--duracao) var(--ease),
+    border-color var(--duracao) var(--ease),
+    color var(--duracao) var(--ease);
 
   &:hover {
-    background: color-mix(in srgb, var(--cor-texto) 7%, var(--cor-superficie-2));
+    border-color: var(--cor-borda-forte);
     color: var(--cor-texto);
   }
-}
-
-// Aba inativa: no tema claro ganha o contorno de controle (superfície-2 sobre o fundo claro
-// dá 1,05:1). Não muda o tamanho; a aba ativa fica sem contorno.
-:host(:not(.abas--opcoes)) .abas__aba:not(.abas__aba--ativa) {
-  box-shadow: inset 0 0 0 1px var(--cor-contorno-controle);
 }
 
 :host(.abas--sm) .abas__aba {
@@ -86,8 +82,11 @@
 
 .abas__aba--ativa,
 .abas__aba--ativa:hover {
+  border-color: transparent;
   background: var(--cor-inverso);
   color: var(--cor-sobre-inverso);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
 }
 
 .abas__painel {
@@ -107,13 +106,17 @@
     margin: 0;
     padding: 3px;
     overflow: visible;
-    border: 1px solid var(--cor-borda);
+    border: 1px solid var(--vidro-borda);
     border-radius: calc(var(--_altura) / 2 + 3px);
-    background: var(--cor-superficie-2);
+    background: var(--vidro-fundo);
+    backdrop-filter: var(--vidro-blur);
+    -webkit-backdrop-filter: var(--vidro-blur);
+    box-shadow: var(--vidro-brilho);
   }
 
   .abas__aba {
     min-height: calc(var(--_altura) - 8px);
+    border-color: transparent;
     background: transparent;
 
     &:hover {
@@ -142,8 +145,8 @@
 
 // Entalhe: o painel tem a cor do conjunto em qualquer largura.
 :host(.abas--entalhe) {
-  --_entalhe: var(--abas-entalhe-fundo, var(--cor-superficie));
-  --_raio: 20px;
+  --_entalhe: var(--abas-entalhe-fundo, var(--cor-flutuante));
+  --_raio: var(--raio-lg);
 
   .abas__painel {
     padding: var(--esp-cartao);

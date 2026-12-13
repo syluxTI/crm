@@ -1,4 +1,4 @@
-# BRL CRM — front
+# amago — front
 
 Front do CRM da BRL, que reúne **Marketing, Comercial e Customer Success** num só lugar:
 o lead chega por webhook, é trabalhado por Marketing e Comercial, e o negócio ganho entra
@@ -262,7 +262,7 @@ marcados como "Dados de exemplo".
 ## Design system
 
 A especificação está em [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md): a linguagem visual
-do Sugar CRM (RonDesignLab) traduzida em tokens e componentes, com a marca do BRL CRM. O
+do Sugar CRM (RonDesignLab) traduzida em tokens e componentes, com a marca do amago. O
 catálogo vivo, com cada componente em todas as variantes e nos dois temas, fica em
 `/design-system`.
 

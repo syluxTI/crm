@@ -8,6 +8,7 @@ import {
 } from '@lucide/angular';
 
 import { Alternador } from '../../ui/alternador/alternador';
+import { Deslizante } from '../../ui/deslizante/deslizante';
 import { AreaTexto } from '../../ui/area-texto/area-texto';
 import { Botao } from '../../ui/botao/botao';
 import { CaixaSelecao } from '../../ui/caixa-selecao/caixa-selecao';
@@ -31,6 +32,7 @@ import { Secao } from './secao';
     Exemplo,
     Secao,
     Alternador,
+    Deslizante,
     AreaTexto,
     Botao,
     CaixaSelecao,
@@ -93,6 +95,8 @@ export class Formularios {
   protected readonly senha = signal('');
   protected readonly rodizio = signal(true);
   protected readonly passagem = signal(false);
+  protected readonly peso = signal(65);
+  protected readonly prazo = signal(7);
   protected readonly modelo = signal<string | null>('generico');
   protected readonly todos = signal(false);
   protected readonly alguns = signal(true);

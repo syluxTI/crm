@@ -52,9 +52,9 @@
   height: var(--_altura);
   margin: 0;
   // Desligado: superfície com a borda em texto fraco (≥ 3:1 nos dois temas).
-  border: 1.5px solid var(--cor-texto-fraco);
+  border: 1px solid var(--cor-borda-forte);
   border-radius: var(--raio-pilula);
-  background: var(--cor-superficie-3);
+  background: var(--cor-vidro-forte);
   cursor: pointer;
   appearance: none;
   transition:

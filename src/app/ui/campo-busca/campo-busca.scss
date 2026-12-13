@@ -10,10 +10,13 @@
   display: flex;
   align-items: center;
   min-height: var(--altura-md);
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--vidro-borda);
   border-radius: var(--raio-pilula);
-  background: var(--cor-superficie-2);
+  background: var(--vidro-fundo);
+  backdrop-filter: var(--vidro-blur);
+  -webkit-backdrop-filter: var(--vidro-blur);
   color: var(--cor-texto);
+  box-shadow: var(--vidro-brilho);
   transition:
     border-color var(--duracao) var(--curva),
     background-color var(--duracao) var(--curva);
@@ -24,7 +27,7 @@
 
   // O anel de foco fica na pílula inteira, não só no <input>.
   &:focus-within {
-    border-color: var(--cor-borda-forte);
+    border-color: var(--cor-texto);
     outline: 2px solid var(--cor-foco);
     outline-offset: 2px;
   }
@@ -33,7 +36,7 @@
 .campo-busca__lupa {
   position: absolute;
   left: 16px;
-  color: var(--cor-texto-suave);
+  color: var(--cor-texto-fraco);
   pointer-events: none;
 }
 

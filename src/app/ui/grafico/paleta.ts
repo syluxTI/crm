@@ -27,19 +27,19 @@ export function lerPaleta(raiz: HTMLElement): PaletaGrafico {
   const estilo = getComputedStyle(raiz);
   return {
     dados: [
-      token(estilo, '--dado-1', '#00BDF9'),
-      token(estilo, '--dado-2', '#00F99B'),
-      token(estilo, '--dado-3', '#E5F900'),
-      token(estilo, '--dado-4', '#F46F51'),
+      token(estilo, '--dado-1', '#f0eee6'),
+      token(estilo, '--dado-2', '#afada8'),
+      token(estilo, '--dado-3', '#777673'),
+      token(estilo, '--dado-4', '#3fbf82'),
     ],
-    texto: token(estilo, '--cor-texto', '#ffffff'),
-    textoSuave: token(estilo, '--cor-texto-suave', '#b3b3b3'),
-    textoFraco: token(estilo, '--cor-texto-fraco', '#969696'),
-    borda: token(estilo, '--cor-borda', 'rgba(255,255,255,.08)'),
-    superficie: token(estilo, '--cor-superficie', '#161616'),
-    flutuante: token(estilo, '--cor-flutuante', '#232323'),
+    texto: token(estilo, '--cor-texto', '#f0eee6'),
+    textoSuave: token(estilo, '--cor-texto-suave', 'rgba(240,238,230,.62)'),
+    textoFraco: token(estilo, '--cor-texto-fraco', 'rgba(240,238,230,.3)'),
+    borda: token(estilo, '--cor-borda', 'rgba(240,238,230,.13)'),
+    superficie: token(estilo, '--cor-superficie', 'rgba(240,238,230,.04)'),
+    flutuante: token(estilo, '--cor-flutuante', '#121213'),
     contornoDado: token(estilo, '--cor-contorno-dado', 'transparent'),
-    erro: token(estilo, '--cor-erro', '#ff5a5f'),
+    erro: token(estilo, '--cor-erro', '#e8503a'),
     familia: token(estilo, '--familia', 'sans-serif'),
   };
 }

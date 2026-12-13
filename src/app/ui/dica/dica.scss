@@ -42,11 +42,11 @@
   margin: 0;
   padding: var(--esp-3) var(--esp-4);
   overflow: visible;
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--vidro-borda);
   border-radius: var(--raio-sm);
   background: var(--cor-flutuante);
   color: var(--cor-texto);
-  box-shadow: var(--sombra-flutuante);
+  box-shadow: var(--vidro-brilho), var(--sombra-flutuante);
   font: var(--fonte-corpo-sm);
   text-align: left;
   white-space: normal;
