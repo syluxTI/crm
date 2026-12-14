@@ -110,6 +110,8 @@ const FOLGA = 8;
     }
   `,
   styles: `
+    @use 'mixins' as m;
+
     :host {
       position: absolute;
       inset: 0;
@@ -124,7 +126,11 @@ const FOLGA = 8;
       padding: 4px;
       border: 1px solid var(--cor-borda);
       border-radius: var(--raio-pilula);
-      background: var(--cor-flutuante);
+      background: var(--vidro-flutuante);
+      backdrop-filter: var(--vidro-blur-forte);
+      -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+      @include m.distorcao;
       box-shadow: var(--sombra-flutuante);
       pointer-events: auto;
     }

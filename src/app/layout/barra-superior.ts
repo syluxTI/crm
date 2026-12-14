@@ -23,6 +23,7 @@ import { BotaoIcone } from '../ui/botao-icone/botao-icone';
 import { CampoBusca } from '../ui/campo-busca/campo-busca';
 import { Logo } from '../ui/logo/logo';
 import { Ajuda } from './ajuda/ajuda';
+import { ChatTopo } from './chat-topo';
 import { EstadoCasca } from './estado-casca';
 import { IndicadorConexao } from './indicador-conexao';
 import { MenuConta } from './menu-conta';
@@ -87,6 +88,7 @@ export function buscarModulo<T extends ModuloBase>(
     AlternadorTema,
     Ajuda,
     IndicadorConexao,
+    ChatTopo,
     Notificacoes,
     MenuConta,
     PainelAgente,
@@ -122,6 +124,7 @@ export class BarraSuperior {
     { initialValue: this.router.url },
   );
   private readonly areas = computed(() => this.sessao.permissoes()?.areasVisiveis ?? []);
+  protected readonly podeChat = computed(() => this.sessao.pode('chat'));
   /** Título da seção no mobile (o nome do módulo da página atual). */
   protected readonly secao = computed(() => {
     const url = this.url();

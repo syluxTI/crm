@@ -59,6 +59,19 @@ export const SECOES_CONFIGURACOES: readonly SecaoConfiguracoes[] = [
     rotulo: 'SDR com IA',
     permite: (_p, perfil) => perfil.usuario.papel === 'ADMIN',
   },
+  // Administração: as telas de auditoria e saúde moram em `paginas/administracao/`.
+  { caminho: 'auditoria', rotulo: 'Auditoria', permite: (p) => p.verAuditoria },
+  { caminho: 'logs', rotulo: 'Logs técnicos', permite: (p) => p.verLogsTecnicos },
+  {
+    caminho: 'duvidas',
+    rotulo: 'Dúvidas à IA',
+    permite: (_p, perfil) => perfil.usuario.papel === 'ADMIN',
+  },
+  {
+    caminho: 'saude',
+    rotulo: 'Saúde do sistema',
+    permite: (_p, perfil) => perfil.usuario.papel === 'ADMIN',
+  },
   { caminho: 'perfil', rotulo: 'Meu perfil', permite: () => true },
 ];
 

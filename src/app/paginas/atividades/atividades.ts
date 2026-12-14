@@ -27,7 +27,8 @@ import { BotaoIcone } from '../../ui/botao-icone/botao-icone';
 import { Cartao } from '../../ui/cartao/cartao';
 import { EstadoVazio } from '../../ui/estado-vazio/estado-vazio';
 import { Esqueleto } from '../../ui/esqueleto/esqueleto';
-import { FiltrosPilula, type OpcaoFiltro } from '../../ui/filtros-pilula/filtros-pilula';
+import { FiltroSuspenso } from '../../ui/filtro-suspenso/filtro-suspenso';
+import { type OpcaoFiltro } from '../../ui/filtros-pilula/filtros-pilula';
 import { Paginacao } from '../../ui/paginacao/paginacao';
 import { Selo } from '../../ui/selo/selo';
 import { GRUPOS_PENDENTES, ROTULO_GRUPO, TIPOS, TIPOS_DA_AGENDA } from './apresentacao';
@@ -84,7 +85,7 @@ const ROTULO_ESCOPO: Readonly<Record<EscopoAtividades, string>> = {
     DetalheAtividade,
     EstadoVazio,
     Esqueleto,
-    FiltrosPilula,
+    FiltroSuspenso,
     ItemAtividade,
     LucideBell,
     Paginacao,

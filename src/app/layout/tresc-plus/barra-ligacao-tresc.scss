@@ -16,7 +16,11 @@
   padding: var(--esp-2) var(--esp-3);
   border: 1px solid var(--cor-borda-forte);
   border-radius: var(--raio-xl);
-  background: var(--cor-flutuante);
+  background: var(--vidro-flutuante);
+  backdrop-filter: var(--vidro-blur-forte);
+  -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+  @include m.distorcao;
   color: var(--cor-texto);
   box-shadow: var(--sombra-flutuante);
 

@@ -108,10 +108,18 @@
   gap: var(--esp-3) var(--esp-6);
   min-width: 0;
 
-  > app-filtros-pilula {
+  > app-filtro-suspenso {
     min-width: 0;
     max-width: 100%;
   }
+}
+
+.filtros__grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  min-width: 0;
 }
 
 // Lista -----------------------------------------------------------------------------------

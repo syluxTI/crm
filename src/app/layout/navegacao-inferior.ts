@@ -23,9 +23,9 @@ import { moduloPorId, modulosDaNavegacao, type Modulo } from '../nucleo/navegaca
 import { NotificacoesService } from '../nucleo/notificacoes.service';
 import { SessaoService } from '../nucleo/sessao/sessao.service';
 import { TempoRealService } from '../nucleo/tempo-real/tempo-real.service';
+import { fecharAoTocarFora } from '../ui/suspenso';
 import { descreverNaoLidas } from './menu-lateral';
 import { EstadoCasca } from './estado-casca';
-import { fecharAoTocarFora } from './suspenso';
 
 interface ItemInferior {
   readonly id: string;

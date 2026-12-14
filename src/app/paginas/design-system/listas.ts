@@ -12,10 +12,12 @@ import { Avatar } from '../../ui/avatar/avatar';
 import { Botao } from '../../ui/botao/botao';
 import { Esqueleto } from '../../ui/esqueleto/esqueleto';
 import { EstadoVazio } from '../../ui/estado-vazio/estado-vazio';
+import { FiltroSuspenso } from '../../ui/filtro-suspenso/filtro-suspenso';
 import { FiltrosPilula, type OpcaoFiltro } from '../../ui/filtros-pilula/filtros-pilula';
 import { MenuAcoes, type ItemMenuAcoes } from '../../ui/menu-acoes/menu-acoes';
 import { PainelLateral } from '../../ui/painel-lateral/painel-lateral';
 import { Paginacao } from '../../ui/paginacao/paginacao';
+import { PilulasRota, type ItemPilulaRota } from '../../ui/pilulas-rota/pilulas-rota';
 import { Selo } from '../../ui/selo/selo';
 import { CelulaTabela } from '../../ui/tabela/celula-tabela';
 import { Tabela, type ColunaTabela, type Ordenacao } from '../../ui/tabela/tabela';
@@ -127,10 +129,12 @@ const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
     CelulaTabela,
     Esqueleto,
     EstadoVazio,
+    FiltroSuspenso,
     FiltrosPilula,
     MenuAcoes,
     PainelLateral,
     Paginacao,
+    PilulasRota,
     Selo,
     Tabela,
   ],
@@ -156,6 +160,18 @@ export class Listas {
   ];
   protected readonly escopo = signal<string | null>('equipe');
   protected readonly etiquetasMarcadas = signal<readonly string[]>([]);
+  protected readonly paginasDoChatbot: readonly ItemPilulaRota[] = [
+    { rota: '/chatbot', rotulo: 'Fluxos', exato: true },
+    { rota: '/chatbot/prospeccao', rotulo: 'Prospecção com IA' },
+    { rota: '/chatbot/automacoes', rotulo: 'Automações' },
+  ];
+  protected readonly escopoSuspenso = signal<string | null>('meus');
+  protected readonly etiquetasSuspensas = signal<readonly string[]>(['quente']);
+  protected readonly resumoSuspenso = computed(() => {
+    const etiquetas = this.etiquetasSuspensas();
+    const escolhidas = etiquetas.length ? etiquetas.join(', ') : 'nenhuma';
+    return `Escopo: ${this.escopoSuspenso() ?? 'nenhum'} · etiquetas: ${escolhidas}`;
+  });
 
   protected readonly estados: readonly ItemAba[] = [
     { id: 'dados', rotulo: 'Dados' },

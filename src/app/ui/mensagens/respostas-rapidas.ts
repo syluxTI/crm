@@ -78,6 +78,8 @@ export function filtrarRespostas(
     }
   `,
   styles: `
+    @use 'mixins' as m;
+
     :host {
       display: grid;
       gap: var(--esp-1);
@@ -87,7 +89,11 @@ export function filtrarRespostas(
       overscroll-behavior: contain;
       border: 1px solid var(--cor-borda);
       border-radius: var(--raio-lg);
-      background: var(--cor-flutuante);
+      background: var(--vidro-flutuante);
+      backdrop-filter: var(--vidro-blur-forte);
+      -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+      @include m.distorcao;
       color: var(--cor-texto);
       box-shadow: var(--sombra-flutuante);
     }

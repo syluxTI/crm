@@ -18,6 +18,8 @@
   letter-spacing: var(--tracking-botao);
   white-space: nowrap;
   vertical-align: middle;
+  backdrop-filter: var(--vidro-blur-leve);
+  -webkit-backdrop-filter: var(--vidro-blur-leve);
   transition:
     background-color var(--duracao) var(--ease),
     border-color var(--duracao) var(--ease),

@@ -12,7 +12,8 @@ import {
 } from '@angular/router';
 
 import { entrarComo, type PapelDeTeste } from '../../nucleo/sessao/sessao-de-teste';
-import { Configuracoes, trazerPilulaParaVista } from './configuracoes';
+import { trazerPilulaParaVista } from '../../ui/pilulas-rota/pilulas-rota';
+import { Configuracoes } from './configuracoes';
 import { ROTAS_CONFIGURACOES } from './configuracoes.routes';
 import { formatarTelefone, gerarSenha } from './textos';
 
@@ -37,12 +38,12 @@ describe('Configuracoes (moldura e seções por papel)', () => {
     entrarComo(papel);
     const fixture = TestBed.createComponent(Configuracoes);
     fixture.detectChanges();
-    return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('nav a')).map(
-      (link) => link.textContent?.trim() ?? '',
-    );
+    return Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('app-pilulas-rota a'),
+    ).map((link) => link.textContent?.trim() ?? '');
   }
 
-  it('Admin: usuários, distribuição, passagens, canais, atendimento, assistente, SDR com IA e perfil', () => {
+  it('Admin: das configurações do CRM à administração (auditoria, logs, dúvidas e saúde)', () => {
     expect(secoesDe('ADMIN')).toEqual([
       'Usuários',
       'Distribuição de leads',
@@ -55,6 +56,10 @@ describe('Configuracoes (moldura e seções por papel)', () => {
       'Disparos',
       'Assistente de ajuda',
       'SDR com IA',
+      'Auditoria',
+      'Logs técnicos',
+      'Dúvidas à IA',
+      'Saúde do sistema',
       'Meu perfil',
     ]);
   });
@@ -66,7 +71,7 @@ describe('Configuracoes (moldura e seções por papel)', () => {
     expect(
       (admin.nativeElement as HTMLElement).querySelector('.configuracoes__frase')?.textContent,
     ).toBe(
-      'Quem usa o CRM, a distribuição dos leads, os funis e quem os vê, os setores e quem os vê, as passagens entre funis, os canais de atendimento, as filas e os horários do atendimento, os apps de login, os limites dos disparos, o assistente de ajuda, o SDR com IA e o seu perfil.',
+      'Quem usa o CRM, a distribuição dos leads, os funis e quem os vê, os setores e quem os vê, as passagens entre funis, os canais de atendimento, as filas e os horários do atendimento, os apps de login, os limites dos disparos, o assistente de ajuda, o SDR com IA, quem fez o quê no CRM, os registros técnicos, as dúvidas feitas à IA, a saúde do sistema e o seu perfil.',
     );
     entrarComo('MARKETING');
     const membro = TestBed.createComponent(Configuracoes);
@@ -76,7 +81,7 @@ describe('Configuracoes (moldura e seções por papel)', () => {
     ).toBe('Os funis e quem os vê e o seu perfil.');
   });
 
-  it('C-level: equipe, distribuição, funis, setores, passagens, atendimento e perfil', () => {
+  it('C-level: equipe, distribuição, funis, setores, passagens, atendimento, auditoria e perfil', () => {
     expect(secoesDe('C_LEVEL')).toEqual([
       'Minha equipe',
       'Distribuição de leads',
@@ -85,6 +90,7 @@ describe('Configuracoes (moldura e seções por papel)', () => {
       'Passagens entre funis',
       'Atendimento',
       'Disparos',
+      'Auditoria',
       'Meu perfil',
     ]);
   });

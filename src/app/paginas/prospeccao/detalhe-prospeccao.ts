@@ -76,7 +76,7 @@ const COLUNAS: readonly ColunaTabela[] = [
     Tabela,
   ],
   template: `
-    <a class="voltar" routerLink="/prospeccao">
+    <a class="voltar" routerLink="/chatbot/prospeccao">
       <svg lucideArrowLeft [size]="16" aria-hidden="true"></svg>
       Prospecção com IA
     </a>

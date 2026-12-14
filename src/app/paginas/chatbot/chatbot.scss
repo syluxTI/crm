@@ -12,16 +12,8 @@
   gap: var(--esp-4);
 }
 
-.cabecalho__textos {
-  display: grid;
-  gap: var(--esp-3);
-}
-
-.cabecalho__frase {
-  max-width: 60ch;
-  margin: 0;
-  color: var(--cor-texto-suave);
-  font: var(--fonte-lead);
+.cabecalho__titulo {
+  font: var(--fonte-h2);
 }
 
 .filtros {

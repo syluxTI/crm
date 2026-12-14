@@ -126,7 +126,7 @@ const OPCOES_RESULTADO: readonly OpcaoGrupo<ResultadoLigacao>[] = [
                 <p>
                   Parcela
                   <a
-                    [routerLink]="['/financeiro/parcelas']"
+                    [routerLink]="['/bi/financeiro/parcelas']"
                     [queryParams]="{ parcela: l.parcela.id }"
                   >
                     {{ l.parcela.numero }}

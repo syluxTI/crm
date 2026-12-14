@@ -277,7 +277,7 @@ export class ModelosProntos {
       });
       this.modalAberto.set(false);
       this.avisos.sucesso('Automação criada, ainda desligada. Confira e ative quando quiser.');
-      await this.router.navigate(['/automacoes', criada.id]);
+      await this.router.navigate(['/chatbot/automacoes', criada.id]);
     } catch (falha) {
       this.erroCriar.set(erroDaApi(falha).mensagem);
     } finally {

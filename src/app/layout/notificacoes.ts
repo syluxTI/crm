@@ -40,9 +40,9 @@ import {
 } from '../nucleo/notificacoes.service';
 import { Botao } from '../ui/botao/botao';
 import { BotaoIcone } from '../ui/botao-icone/botao-icone';
+import { fecharAoTocarFora, focoSaiuDe } from '../ui/suspenso';
 import { gerarId } from '../ui/tipos';
 import { EstadoCasca } from './estado-casca';
-import { fecharAoTocarFora, focoSaiuDe } from './suspenso';
 
 /** Ícone de cada tipo de notificação (os mesmos dos módulos, para reconhecer de relance). */
 const ICONE_DO_TIPO: Readonly<Record<string, LucideIcon>> = {

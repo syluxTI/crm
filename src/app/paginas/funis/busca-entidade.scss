@@ -1,3 +1,5 @@
+@use 'mixins' as m;
+
 @use '../../ui/campo/campo' as c;
 
 // Busca com sugestões: a pílula dos campos de ui/ com a lista flutuante logo abaixo, e o item
@@ -49,7 +51,11 @@
   padding: var(--esp-3) var(--esp-4);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-lg);
-  background: var(--cor-flutuante);
+  background: var(--vidro-flutuante);
+  backdrop-filter: var(--vidro-blur-forte);
+  -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+  @include m.distorcao;
   box-shadow: var(--sombra-flutuante);
   color: var(--cor-texto-suave);
   font: var(--fonte-corpo-sm);
@@ -68,7 +74,11 @@
   overflow-y: auto;
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-lg);
-  background: var(--cor-flutuante);
+  background: var(--vidro-flutuante);
+  backdrop-filter: var(--vidro-blur-forte);
+  -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+  @include m.distorcao;
   box-shadow: var(--sombra-flutuante);
 
   &[hidden] {

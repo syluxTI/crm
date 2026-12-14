@@ -22,7 +22,7 @@ describe('PreloadDoQueAcessa', () => {
 
   it('sem sessão (tela de entrar) não baixa nada; ao entrar, baixa o que o papel acessa', async () => {
     const { carregadas, pedir } = preparar();
-    for (const path of ['contatos', 'integracoes', 'administracao', ':area', 'entrada']) {
+    for (const path of ['contatos', 'integracoes', 'design-system', ':area', 'entrada']) {
       pedir({ path });
     }
     TestBed.tick();
@@ -37,11 +37,11 @@ describe('PreloadDoQueAcessa', () => {
   it('o Admin baixa tudo, menos o que pede `preload: false`', async () => {
     entrarComo('ADMIN');
     const { carregadas, pedir } = preparar();
-    pedir({ path: 'administracao' });
+    pedir({ path: 'integracoes' });
     pedir({ path: 'design-system', data: { preload: false } });
     TestBed.tick();
     await Promise.resolve();
-    expect(carregadas).toEqual(['administracao']);
+    expect(carregadas).toEqual(['integracoes']);
     expect(TestBed.inject(SessaoService).autenticado()).toBe(true);
   });
 });

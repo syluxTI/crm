@@ -29,7 +29,7 @@ import { SessaoService } from '../../nucleo/sessao/sessao.service';
 import { Avatar } from '../../ui/avatar/avatar';
 import { Botao } from '../../ui/botao/botao';
 import { CampoBusca } from '../../ui/campo-busca/campo-busca';
-import { CampoData } from '../../ui/campo-data/campo-data';
+import { FiltroPeriodo } from './filtro-periodo';
 import { Cartao } from '../../ui/cartao/cartao';
 import { Dica } from '../../ui/dica/dica';
 import { EstadoVazio } from '../../ui/estado-vazio/estado-vazio';
@@ -115,7 +115,7 @@ function apagou(acao: string): boolean {
     Avatar,
     Botao,
     CampoBusca,
-    CampoData,
+    FiltroPeriodo,
     Cartao,
     Dica,
     EstadoVazio,

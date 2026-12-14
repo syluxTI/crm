@@ -13,7 +13,7 @@ import { linkSeguro } from '../../../layout/ajuda/ajuda';
 import { numeroCurtoDoChamado } from '../../../layout/ajuda/numero-chamado';
 import { Botao } from '../../../ui/botao/botao';
 import { Cartao } from '../../../ui/cartao/cartao';
-import { CampoData } from '../../../ui/campo-data/campo-data';
+import { FiltroPeriodo } from '../filtro-periodo';
 import { EstadoVazio } from '../../../ui/estado-vazio/estado-vazio';
 import { Paginacao } from '../../../ui/paginacao/paginacao';
 import { Seletor, type OpcaoSeletor } from '../../../ui/seletor/seletor';
@@ -51,7 +51,17 @@ const ROTULO_STATUS: Readonly<Record<StatusChamado, string>> = {
 /** Chamados abertos pelo assistente: situação, número no destino e reenvio dos que falharam. */
 @Component({
   selector: 'app-chamados-duvidas',
-  imports: [Botao, Cartao, CampoData, CelulaTabela, EstadoVazio, Paginacao, Seletor, Selo, Tabela],
+  imports: [
+    Botao,
+    Cartao,
+    FiltroPeriodo,
+    CelulaTabela,
+    EstadoVazio,
+    Paginacao,
+    Seletor,
+    Selo,
+    Tabela,
+  ],
   template: `
     <app-cartao
       titulo="Chamados abertos"
@@ -66,8 +76,7 @@ const ROTULO_STATUS: Readonly<Record<StatusChamado, string>> = {
           [(valor)]="status"
           (valorChange)="mudou()"
         />
-        <app-campo-data rotulo="De" [(valor)]="de" (valorChange)="mudou()" />
-        <app-campo-data rotulo="Até" [(valor)]="ate" (valorChange)="mudou()" />
+        <app-filtro-periodo [(de)]="de" [(ate)]="ate" (mudou)="mudou()" />
       </div>
       @if (erro(); as falha) {
         <app-estado-vazio

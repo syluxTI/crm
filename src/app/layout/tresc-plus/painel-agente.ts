@@ -31,8 +31,8 @@ import type {
 import { Botao } from '../../ui/botao/botao';
 import { Selo } from '../../ui/selo/selo';
 import { Seletor, type OpcaoSeletor } from '../../ui/seletor/seletor';
+import { fecharAoTocarFora } from '../../ui/suspenso';
 import { gerarId } from '../../ui/tipos';
-import { fecharAoTocarFora } from '../suspenso';
 
 const OPCOES_MODO: readonly OpcaoSeletor<ModoDoAgente>[] = [
   { valor: 'manual', rotulo: 'Manual (eu ligo)' },

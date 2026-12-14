@@ -11,7 +11,7 @@ import { contrato, parcela } from './dados-de-teste';
 import { ModalBaixa } from './modais-parcela';
 import { Parcelas } from './parcelas';
 import { RiscoChurnCartao } from './risco-churn';
-import { ROTAS_FINANCEIRO } from './financeiro.routes';
+import { ROTAS_BI } from '../bi/bi.routes';
 import { rotuloDoMarco, rotuloDoMes } from './financeiro.tipos';
 
 const texto = (e: Element | null | undefined) => e?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
@@ -69,7 +69,7 @@ describe('Financeiro (telas)', () => {
       expect(conteudo).toContain('R$');
       expect(conteudo).toContain('Suspenso');
       expect(conteudo).toContain('2 contratos');
-      expect(raiz.querySelector('a[href="/financeiro/contratos/novo"]')).not.toBeNull();
+      expect(raiz.querySelector('a[href="/bi/financeiro/contratos/novo"]')).not.toBeNull();
     });
 
     it('Comercial só consulta: sem "Novo contrato"', async () => {
@@ -80,7 +80,7 @@ describe('Financeiro (telas)', () => {
       await estabilizar(fixture);
       expect(
         (fixture.nativeElement as HTMLElement).querySelector(
-          'a[href="/financeiro/contratos/novo"]',
+          'a[href="/bi/financeiro/contratos/novo"]',
         ),
       ).toBeNull();
     });
@@ -139,7 +139,7 @@ describe('Financeiro (telas)', () => {
       expect(conteudo).toContain('21 dias em atraso');
       expect(conteudo).toContain('Paga');
       expect(conteudo).toContain('A receber');
-      expect(raiz.querySelector('a[href="/financeiro/parcelas/importar"]')).not.toBeNull();
+      expect(raiz.querySelector('a[href="/bi/financeiro/parcelas/importar"]')).not.toBeNull();
     });
 
     it('só a gestão vê "Importar planilha"', async () => {
@@ -155,7 +155,7 @@ describe('Financeiro (telas)', () => {
       await estabilizar(fixture);
       expect(
         (fixture.nativeElement as HTMLElement).querySelector(
-          'a[href="/financeiro/parcelas/importar"]',
+          'a[href="/bi/financeiro/parcelas/importar"]',
         ),
       ).toBeNull();
     });
@@ -220,12 +220,23 @@ describe('Financeiro (telas)', () => {
   });
 });
 
-describe('rotas do Financeiro', () => {
-  it('novo contrato e importar parcelas exigem o mesmo papel que mostra o botão', () => {
-    const filhas = ROTAS_FINANCEIRO[0].children ?? [];
+describe('rotas do Financeiro (dentro do BI)', () => {
+  it('as telas vivem em /bi/financeiro e as ações de risco exigem o papel certo', () => {
+    const painel = ROTAS_BI.find((rota) => rota.path === 'financeiro');
+    const filhas = painel?.children ?? [];
+    expect(filhas.map((rota) => rota.path)).toEqual([
+      '',
+      'contratos',
+      'contratos/novo',
+      'contratos/:id',
+      'parcelas',
+      'parcelas/importar',
+      'regua',
+    ]);
     const guardas = (caminho: string) =>
       filhas.find((rota) => rota.path === caminho)?.canActivate?.length ?? 0;
     expect(guardas('contratos/novo')).toBe(1);
     expect(guardas('parcelas/importar')).toBe(1);
+    expect(guardas('regua')).toBe(1);
   });
 });

@@ -25,3 +25,8 @@ export function ehConsultaComercial(quem: QuemTemPapel | null | undefined): bool
 export function ehDoMarketing(quem: QuemTemPapel | null | undefined): boolean {
   return ehLiderDe(quem, SETOR_MARKETING) || ehMembroDe(quem, SETOR_MARKETING);
 }
+
+/** Vê as telas do Financeiro (dentro do BI): Admin, C-level, CS e Comercial. */
+export function podeVerFinanceiro(quem: QuemTemPapel | null | undefined): boolean {
+  return ehCarteiraDeCs(quem) || ehConsultaComercial(quem);
+}

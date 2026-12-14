@@ -278,7 +278,7 @@ export class LoginJanela {
 
   private escrever(janela: Window, texto: string): void {
     try {
-      janela.document.title = 'amago';
+      janela.document.title = 'Aquiles';
       janela.document.body.textContent = texto;
     } catch {
       // Janela de outra origem ou já navegando: sem o texto, e tudo bem.

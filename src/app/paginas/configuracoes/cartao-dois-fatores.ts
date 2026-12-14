@@ -38,7 +38,7 @@ export type ModoDoisFatores =
 /** O texto do arquivo .txt com os códigos de recuperação. */
 export function textoDosCodigos(codigos: readonly string[], email: string): string {
   return [
-    'amago - códigos de recuperação da verificação em duas etapas',
+    'Aquiles - códigos de recuperação da verificação em duas etapas',
     `Conta: ${email}`,
     '',
     'Cada código vale uma vez só. Guarde este arquivo em lugar seguro.',

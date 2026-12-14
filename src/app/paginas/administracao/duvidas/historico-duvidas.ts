@@ -27,7 +27,7 @@ import {
 import { Botao } from '../../../ui/botao/botao';
 import { Cartao } from '../../../ui/cartao/cartao';
 import { CampoBusca } from '../../../ui/campo-busca/campo-busca';
-import { CampoData } from '../../../ui/campo-data/campo-data';
+import { FiltroPeriodo } from '../filtro-periodo';
 import { CampoTexto } from '../../../ui/campo-texto/campo-texto';
 import { EstadoVazio } from '../../../ui/estado-vazio/estado-vazio';
 import { Paginacao } from '../../../ui/paginacao/paginacao';
@@ -73,7 +73,7 @@ const SELO_CATEGORIA: Readonly<Record<CategoriaAssistente, VarianteSelo>> = {
   imports: [
     Botao,
     CampoBusca,
-    CampoData,
+    FiltroPeriodo,
     CampoTexto,
     Cartao,
     CelulaTabela,

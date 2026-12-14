@@ -68,7 +68,7 @@ const MODOS: readonly ModoSdr[] = ['DESLIGADO', 'AUTOMATICO', 'SUGESTAO'];
             <ul>
               @for (a of automacoes(); track a.id) {
                 <li>
-                  <a [routerLink]="['/automacoes', a.id]">{{ a.nome }}</a>
+                  <a [routerLink]="['/chatbot/automacoes', a.id]">{{ a.nome }}</a>
                 </li>
               }
             </ul>

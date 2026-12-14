@@ -50,7 +50,7 @@ const COLUNAS: readonly ColunaTabela[] = [
   { id: 'responsavel', rotulo: 'Responsável de CS' },
 ];
 
-/** Lista de contratos (`/financeiro/contratos`): filtro por situação, busca e paginação. */
+/** Lista de contratos (`/bi/financeiro/contratos`): filtro por situação, busca e paginação. */
 @Component({
   selector: 'app-contratos',
   imports: [
@@ -73,7 +73,7 @@ const COLUNAS: readonly ColunaTabela[] = [
         <a
           appBotao
           variante="destaque"
-          routerLink="/financeiro/contratos/novo"
+          routerLink="/bi/financeiro/contratos/novo"
           [icone]="icones.novo"
         >
           Novo contrato
@@ -146,7 +146,7 @@ const COLUNAS: readonly ColunaTabela[] = [
             <a
               appBotao
               variante="invertido"
-              routerLink="/financeiro/contratos/novo"
+              routerLink="/bi/financeiro/contratos/novo"
               [icone]="icones.novo"
             >
               Criar contrato
@@ -257,7 +257,7 @@ export class Contratos {
     const total = this.total();
     return `${total.toLocaleString('pt-BR')} ${total === 1 ? 'contrato' : 'contratos'}`;
   });
-  protected readonly linkDoContrato = (c: Contrato) => ['/financeiro/contratos', c.id];
+  protected readonly linkDoContrato = (c: Contrato) => ['/bi/financeiro/contratos', c.id];
 
   constructor() {
     aoReceber('parcela.atualizada', () => this.dados.reload());

@@ -9,9 +9,9 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { LucideDownload, LucideHistory, LucideRefreshCw, LucideSparkles } from '@lucide/angular';
-import { map } from 'rxjs';
+import { filter, map } from 'rxjs';
 
 import { erroDaApi, type ErroApi } from '../../nucleo/api/erro-api';
 import { AvisosService } from '../../nucleo/avisos.service';
@@ -21,6 +21,9 @@ import { Botao } from '../../ui/botao/botao';
 import { Dica } from '../../ui/dica/dica';
 import { Esqueleto } from '../../ui/esqueleto/esqueleto';
 import { EstadoVazio } from '../../ui/estado-vazio/estado-vazio';
+import { PilulasRota, type ItemPilulaRota } from '../../ui/pilulas-rota/pilulas-rota';
+import { ehConsultaComercial, podeVerFinanceiro } from '../financeiro/acesso-financeiro';
+import { ClientesEmRisco } from '../financeiro/clientes-em-risco';
 import { AnaliseIa } from './analise/analise-modal';
 import { BiApi } from './bi.api';
 import {
@@ -52,9 +55,12 @@ type EstadoPagina = 'carregando' | 'pronto' | 'erro' | 'sem-acesso';
     Dica,
     Esqueleto,
     EstadoVazio,
+    ClientesEmRisco,
     FiltrosBiComponente,
     PainelBi,
+    PilulasRota,
     RouterLink,
+    RouterOutlet,
   ],
   templateUrl: './bi.html',
   styleUrl: './bi.scss',
@@ -78,6 +84,42 @@ export class Bi {
   protected readonly analiseAberta = signal(false);
   protected readonly diretoria = this.sessao.ehDiretoria;
 
+  private readonly urlAtual = toSignal(
+    this.roteador.events.pipe(
+      filter((evento) => evento instanceof NavigationEnd),
+      map((evento) => evento.urlAfterRedirects),
+    ),
+    { initialValue: this.roteador.url },
+  );
+
+  /** Seção do Financeiro aberta dentro do painel (`null`: os números do painel). */
+  protected readonly secaoFinanceira = computed<string | null>(() => {
+    const url = this.urlAtual().split(/[?#]/)[0];
+    const resto = /^\/bi\/financeiro\/(.+)$/.exec(url)?.[1];
+    return resto ? resto.split('/')[0] : null;
+  });
+
+  /** A rota `/bi/financeiro…` abre o painel financeiro mesmo sem o `:painel` na URL. */
+  protected readonly ehFinanceiro = computed(() =>
+    /^\/bi\/financeiro(\/|\?|#|$)/.test(this.urlAtual()),
+  );
+
+  protected readonly secoesFinanceiras = computed<readonly ItemPilulaRota[]>(() => {
+    const usuario = this.sessao.usuario();
+    if (!podeVerFinanceiro(usuario)) {
+      return [];
+    }
+    const itens: ItemPilulaRota[] = [
+      { rota: '/bi/financeiro', rotulo: 'Indicadores', exato: true },
+      { rota: '/bi/financeiro/contratos', rotulo: 'Contratos' },
+      { rota: '/bi/financeiro/parcelas', rotulo: 'Parcelas a receber' },
+    ];
+    if (!ehConsultaComercial(usuario)) {
+      itens.push({ rota: '/bi/financeiro/regua', rotulo: 'Régua de cobrança' });
+    }
+    return itens;
+  });
+
   private readonly painelDaRota = toSignal(
     this.rota.paramMap.pipe(map((params) => params.get('painel'))),
     { initialValue: this.rota.snapshot.paramMap.get('painel') },
@@ -94,10 +136,15 @@ export class Bi {
     ...((this.paineis() ?? []).length > 0 ? [{ id: 'indicadores', rotulo: 'Indicadores' }] : []),
   ]);
 
+  /** O painel pedido pela URL (`/bi/financeiro…` pede o financeiro sem `:painel`). */
+  private readonly painelPedido = computed(
+    () => this.painelDaRota() ?? (this.ehFinanceiro() ? 'financeiro' : null),
+  );
+
   /** O painel aberto: o da URL se o papel o vê; sem painel na URL, o primeiro da lista. */
   protected readonly painelAtual = computed<IdPainel | null>(() => {
     const lista = this.paineis();
-    const pedido = this.painelDaRota();
+    const pedido = this.painelPedido();
     if (!lista || lista.length === 0) {
       return null;
     }
@@ -135,7 +182,7 @@ export class Bi {
       const painel = this.painelAtual();
       const filtros = this.filtros();
       const valido = this.periodoValido();
-      if (!painel || !valido) {
+      if (!painel || !valido || this.secaoFinanceira()) {
         return;
       }
       untracked(() => void this.carregar(painel, filtros));
@@ -144,7 +191,7 @@ export class Bi {
     // Pedido de um painel que o papel não vê.
     effect(() => {
       const lista = this.paineis();
-      if (lista && lista.length > 0 && this.painelDaRota() && !this.painelAtual()) {
+      if (lista && lista.length > 0 && this.painelPedido() && !this.painelAtual()) {
         this.estado.set('sem-acesso');
       }
     });

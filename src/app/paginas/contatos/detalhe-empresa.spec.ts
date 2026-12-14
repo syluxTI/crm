@@ -80,6 +80,6 @@ describe('DetalheEmpresa (/empresas/:id)', () => {
     expect(pessoa.getAttribute('href')).toBe('/contatos/11111111-1111-4111-8111-111111111111');
     // Sem poder editar (responsável de outra pessoa): só leitura, com o porquê.
     expect(texto()).toContain('Só leitura');
-    expect(document.title).toBe('Clínica Vida Plena · amago');
+    expect(document.title).toBe('Clínica Vida Plena · Aquiles');
   });
 });

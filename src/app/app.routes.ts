@@ -34,7 +34,7 @@ import { SetoresService } from './nucleo/setores/setores.service';
  *   e Atendimento (`/configuracoes/atendimento…`), que moram em subpastas próprias e entram
  *   como filhas da página de Configurações (`rotasDeConfiguracoes`).
  *
- * O `title` de cada rota vira "<título> · amago" (nucleo/titulo-pagina.ts).
+ * O `title` de cada rota vira "<título> · Aquiles" (nucleo/titulo-pagina.ts).
  */
 
 const paginaEmBreve = () => import('./paginas/em-breve/em-breve').then((m) => m.EmBreve);
@@ -197,22 +197,16 @@ export const routes: Routes = [
           import('./paginas/disparos/disparos.routes').then((m) => m.ROTAS_DISPAROS),
       },
       {
-        path: 'prospeccao',
-        title: titulo('prospeccao'),
-        loadChildren: () =>
-          import('./paginas/prospeccao/prospeccao.routes').then((m) => m.ROTAS_PROSPECCAO),
-      },
-      {
         path: 'chatbot',
         title: titulo('chatbot'),
         loadChildren: () => import('./paginas/chatbot/chatbot.routes').then((m) => m.ROTAS_CHATBOT),
       },
-      {
-        path: 'automacoes',
-        title: titulo('automacoes'),
-        loadChildren: () =>
-          import('./paginas/automacoes/automacoes.routes').then((m) => m.ROTAS_AUTOMACOES),
-      },
+      // Prospecção com IA e Automações moram dentro do Chatbot: os links antigos seguem valendo.
+      { path: 'prospeccao', pathMatch: 'full', redirectTo: '/chatbot/prospeccao' },
+      { path: 'prospeccao/:id', redirectTo: '/chatbot/prospeccao/:id' },
+      { path: 'automacoes', pathMatch: 'full', redirectTo: '/chatbot/automacoes' },
+      { path: 'automacoes/nova', redirectTo: '/chatbot/automacoes/nova' },
+      { path: 'automacoes/:id', redirectTo: '/chatbot/automacoes/:id' },
       {
         path: 'contatos',
         title: titulo('contatos'),
@@ -236,12 +230,11 @@ export const routes: Routes = [
         title: titulo('agenda'),
         loadChildren: () => import('./paginas/agenda/agenda.routes').then((m) => m.ROTAS_AGENDA),
       },
-      {
-        path: 'financeiro',
-        title: titulo('financeiro'),
-        loadChildren: () =>
-          import('./paginas/financeiro/financeiro.routes').then((m) => m.ROTAS_FINANCEIRO),
-      },
+      // O Financeiro mora dentro do BI (`/bi/financeiro`): os links antigos seguem valendo.
+      { path: 'financeiro', pathMatch: 'full', redirectTo: '/bi/financeiro/contratos' },
+      { path: 'financeiro/indicadores', redirectTo: '/bi/financeiro' },
+      { path: 'financeiro/:secao', redirectTo: '/bi/financeiro/:secao' },
+      { path: 'financeiro/:secao/:id', redirectTo: '/bi/financeiro/:secao/:id' },
       {
         path: 'configuracoes',
         title: titulo('configuracoes'),
@@ -253,15 +246,12 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./paginas/integracoes/integracoes.routes').then((m) => m.ROTAS_INTEGRACOES),
       },
-      // A API grava este link na notificação "equipe sem líder"; os usuários ficam em
-      // Configurações.
+      // A Administração mora dentro de Configurações: os links antigos seguem valendo (a API
+      // grava "/administracao/usuarios" na notificação "equipe sem líder").
       { path: 'administracao/usuarios', redirectTo: '/configuracoes/usuarios' },
-      {
-        path: 'administracao',
-        title: titulo('administracao'),
-        loadChildren: () =>
-          import('./paginas/administracao/administracao.routes').then((m) => m.ROTAS_ADMINISTRACAO),
-      },
+      { path: 'administracao/ia', redirectTo: '/configuracoes/duvidas' },
+      { path: 'administracao', pathMatch: 'full', redirectTo: '/configuracoes/auditoria' },
+      { path: 'administracao/:secao', redirectTo: '/configuracoes/:secao' },
       {
         path: 'sem-acesso',
         title: 'Sem acesso',

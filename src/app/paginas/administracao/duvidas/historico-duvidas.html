@@ -37,8 +37,7 @@
       </span>
     </div>
     <div class="filtros__grade">
-      <app-campo-data rotulo="De" [(valor)]="de" (valorChange)="mudou()" />
-      <app-campo-data rotulo="Até" [(valor)]="ate" (valorChange)="mudou()" />
+      <app-filtro-periodo [(de)]="de" [(ate)]="ate" (mudou)="mudou()" />
       <app-seletor
         rotulo="Tipo"
         permitirVazio

@@ -3,7 +3,7 @@
     appBotao
     variante="contorno"
     tamanho="sm"
-    routerLink="/automacoes"
+    routerLink="/chatbot/automacoes"
     class="topo__voltar"
     [icone]="iconeVoltar"
   >
@@ -34,7 +34,7 @@
       "
       [falha]="falha"
     >
-      <a appBotao variante="contorno" routerLink="/automacoes">Voltar para a lista</a>
+      <a appBotao variante="contorno" routerLink="/chatbot/automacoes">Voltar para a lista</a>
       @if (falha.status !== 404 && !falha.ehSemPermissao) {
         <button appBotao type="button" variante="marca" (click)="iniciar()">Tentar de novo</button>
       }

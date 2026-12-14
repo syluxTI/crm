@@ -44,6 +44,45 @@ $xl: 1440px;
   box-shadow:
     var(--vidro-brilho),
     #{$sombra};
+
+  @include distorcao;
+}
+
+// Distorção do fundo (liquid glass): o filtro `#vidro-liquido` (definido na casca) desloca o que
+// está atrás pelo mapa de normais de `public/vidro/mapa-vidro.png`, com o desfoque e a saturação
+// dentro do próprio filtro. Onde o navegador não aceita um filtro SVG em `backdrop-filter`, fica
+// valendo o `--vidro-blur`. `$filtro` escolhe a força: `vidro-liquido` nas superfícies grandes,
+// `vidro-liquido-sutil` nos controles.
+@mixin distorcao($filtro: 'vidro-liquido') {
+  @supports (backdrop-filter: url('##{$filtro}')) {
+    backdrop-filter: url('##{$filtro}');
+    -webkit-backdrop-filter: url('##{$filtro}');
+  }
+}
+
+// Cartão flutuante (menus, painéis suspensos, balões, avisos): vidro sobre a cor flutuante, para
+// o texto continuar legível por cima de qualquer fundo.
+@mixin vidro-flutuante($raio: var(--raio-lg), $sombra: var(--sombra-flutuante)) {
+  border: 1px solid var(--vidro-borda);
+  border-radius: $raio;
+  background: var(--vidro-flutuante);
+  backdrop-filter: var(--vidro-blur-forte);
+  -webkit-backdrop-filter: var(--vidro-blur-forte);
+  box-shadow:
+    var(--vidro-brilho),
+    #{$sombra};
+
+  @include distorcao;
+}
+
+// Controle de vidro (campos, pílulas, selos, abas): translúcido e com desfoque leve, sem a
+// distorção pesada das superfícies grandes.
+@mixin vidro-controle($raio: var(--raio-pilula)) {
+  border-radius: $raio;
+  backdrop-filter: var(--vidro-blur-leve);
+  -webkit-backdrop-filter: var(--vidro-blur-leve);
+
+  @include distorcao('vidro-liquido-sutil');
 }
 
 @mixin linha($lado: bottom) {

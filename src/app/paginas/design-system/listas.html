@@ -112,6 +112,40 @@
     <p class="ds-nota" aria-live="polite">{{ ultimaAcao() }}</p>
   </app-ds-exemplo>
 
+  <app-ds-exemplo
+    titulo="Filtros em caixa suspensa"
+    seletor="app-filtro-suspenso"
+    quando="Muitos filtros numa tela só: cada grupo vira uma pílula que abre um painel. O painel entra e sai com animação; Esc fecha e o foco volta para a pílula."
+  >
+    <div class="lista__barra">
+      <app-filtro-suspenso
+        rotulo="Mostrar contatos"
+        rotuloCurto="Mostrar"
+        textoVazio="Qualquer"
+        [opcoes]="escopos"
+        [(selecionado)]="escopoSuspenso"
+      />
+      <app-filtro-suspenso
+        rotulo="Etiquetas"
+        rotuloCurto="Etiquetas"
+        multipla
+        alinhamento="fim"
+        [opcoes]="etiquetas"
+        [(selecionados)]="etiquetasSuspensas"
+      />
+    </div>
+    <p class="ds-nota">{{ resumoSuspenso() }}</p>
+  </app-ds-exemplo>
+
+  <app-ds-exemplo
+    titulo="Comutador de páginas"
+    seletor="app-pilulas-rota"
+    quando="As seções de uma área (Configurações, Chatbot, Financeiro dentro do BI). Arraste a linha para o lado: ela rola com o ponteiro e o clique que termina o arrasto não navega."
+  >
+    <app-pilulas-rota rotulo="Páginas do Chatbot (exemplo)" [itens]="paginasDoChatbot" />
+    <p class="ds-nota">Estes links levam mesmo às páginas do Chatbot.</p>
+  </app-ds-exemplo>
+
   <app-painel-lateral
     [(aberto)]="painelAberto"
     [titulo]="aberto()?.nome ?? 'Contato'"

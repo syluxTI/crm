@@ -133,7 +133,7 @@ export const TOKENS_COR: readonly GrupoTokens[] = [
       },
       {
         token: '--cor-logo',
-        uso: 'Nome do amago no logo: preto no claro, branco no escuro (§9)',
+        uso: 'Nome do Aquiles no logo: preto no claro, branco no escuro (§9)',
         forma: 'logo',
       },
     ],

@@ -17,7 +17,7 @@ import { formatarDataHora, formatarTempoRelativo } from '../../nucleo/formatos';
 import { SessaoService } from '../../nucleo/sessao/sessao.service';
 import { Botao } from '../../ui/botao/botao';
 import { CampoBusca } from '../../ui/campo-busca/campo-busca';
-import { CampoData } from '../../ui/campo-data/campo-data';
+import { FiltroPeriodo } from './filtro-periodo';
 import { CampoTexto } from '../../ui/campo-texto/campo-texto';
 import { Cartao } from '../../ui/cartao/cartao';
 import { EstadoVazio } from '../../ui/estado-vazio/estado-vazio';
@@ -76,7 +76,7 @@ interface ErroDoLog {
     RouterLink,
     Botao,
     CampoBusca,
-    CampoData,
+    FiltroPeriodo,
     CampoTexto,
     Cartao,
     EstadoVazio,

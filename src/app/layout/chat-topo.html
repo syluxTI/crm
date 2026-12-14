@@ -1,0 +1,90 @@
+<div class="chat-topo__ancora" (keydown)="aoTeclar($event)">
+  <button
+    #botao
+    appBotaoIcone
+    type="button"
+    [icone]="icones.chat"
+    [rotulo]="rotulo()"
+    [contagem]="naoLidas()"
+    [attr.aria-expanded]="aberto()"
+    [attr.aria-controls]="aberto() ? idPainel : null"
+    (click)="alternar()"
+  ></button>
+
+  @if (aberto()) {
+    <section class="chat-topo__painel" [id]="idPainel" [attr.aria-labelledby]="idTitulo">
+      <header class="chat-topo__cabecalho">
+        <h2 class="chat-topo__titulo" [id]="idTitulo">Chat da equipe</h2>
+        <button appBotao type="button" tamanho="sm" variante="contorno" (click)="abrirTudo()">
+          Abrir o chat
+        </button>
+      </header>
+
+      @if (carregando() && !itens().length) {
+        <ul class="chat-topo__lista" aria-hidden="true">
+          @for (linha of esqueleto; track linha) {
+            <li class="chat-topo__item chat-topo__item--esqueleto">
+              <span class="chat-topo__avatar"></span>
+              <span class="chat-topo__linhas">
+                <span class="chat-topo__barra"></span>
+                <span class="chat-topo__barra chat-topo__barra--curta"></span>
+              </span>
+            </li>
+          }
+        </ul>
+        <p class="visualmente-oculto" role="status">Carregando as conversas…</p>
+      } @else if (falha(); as erro) {
+        <div class="chat-topo__estado" role="alert">
+          <p>{{ erro.resumo }}</p>
+          <button
+            appBotao
+            type="button"
+            tamanho="sm"
+            [icone]="icones.recarregar"
+            (click)="carregar()"
+          >
+            Tentar de novo
+          </button>
+        </div>
+      } @else if (!itens().length) {
+        <div class="chat-topo__estado">
+          <p class="chat-topo__vazio-titulo">Nenhuma conversa por aqui.</p>
+          <p>
+            Abra o chat para falar com a equipe nos canais do seu setor ou numa conversa direta.
+          </p>
+        </div>
+      } @else {
+        <ul class="chat-topo__lista" role="list">
+          @for (item of itens(); track item.canal.id) {
+            <li class="chat-topo__item" [class.chat-topo__item--nova]="item.naoLidas > 0">
+              <a
+                class="chat-topo__link"
+                [routerLink]="['/chat', item.canal.id]"
+                [attr.aria-label]="item.rotulo"
+                (click)="fechar(false)"
+              >
+                <app-avatar
+                  class="chat-topo__avatar"
+                  tamanho="sm"
+                  decorativo
+                  [nome]="item.canal.nome"
+                  [foto]="item.canal.outraPessoa?.avatarUrl ?? null"
+                />
+                <span class="chat-topo__texto">
+                  <span class="chat-topo__linha">
+                    <span class="chat-topo__nome">{{ item.canal.nome }}</span>
+                    <span class="chat-topo__quando" aria-hidden="true">{{ item.quando }}</span>
+                  </span>
+                  <span class="chat-topo__previa">{{ item.previa }}</span>
+                </span>
+                @if (item.naoLidas > 0) {
+                  <span class="chat-topo__contagem" aria-hidden="true">{{ item.contagem }}</span>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</div>

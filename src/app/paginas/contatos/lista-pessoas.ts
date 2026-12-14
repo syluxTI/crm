@@ -310,7 +310,7 @@ export class ListaPessoas {
   protected aoCriarProspeccao(prospeccao: ResumoProspeccao): void {
     this.janelaDeProspeccao.set(false);
     this.limparSelecao();
-    void this.router.navigate(['/prospeccao', prospeccao.id]);
+    void this.router.navigate(['/chatbot/prospeccao', prospeccao.id]);
   }
 
   protected alternarFiltros(): void {

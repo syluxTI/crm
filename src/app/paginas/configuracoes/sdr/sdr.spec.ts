@@ -173,7 +173,7 @@ describe('Canais do SDR', () => {
     expect(t).toContain('Chat do site');
     expect(t).toContain('só propõe a resposta');
     expect(t).toContain('manda mensagem a todo lead novo');
-    expect(raiz.querySelector('a[href="/automacoes/a1"]')).not.toBeNull();
+    expect(raiz.querySelector('a[href="/chatbot/automacoes/a1"]')).not.toBeNull();
   });
 
   it('muda o modo do canal na hora', async () => {

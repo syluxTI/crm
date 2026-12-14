@@ -1,3 +1,5 @@
+@use 'mixins' as m;
+
 @use '../../ui/campo/campo' as c;
 
 // Caixa de combinação do vínculo: a mesma pílula dos campos de ui/ e, embaixo dela, a lista
@@ -101,7 +103,11 @@
   padding: var(--esp-2);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-lg);
-  background: var(--cor-flutuante);
+  background: var(--vidro-flutuante);
+  backdrop-filter: var(--vidro-blur-forte);
+  -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+  @include m.distorcao;
   box-shadow: var(--sombra-flutuante);
   transition: opacity var(--duracao-opacidade) ease-out;
 

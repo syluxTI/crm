@@ -111,6 +111,8 @@
     background: var(--vidro-fundo);
     backdrop-filter: var(--vidro-blur);
     -webkit-backdrop-filter: var(--vidro-blur);
+
+    @include m.distorcao('vidro-liquido-sutil');
     box-shadow: var(--vidro-brilho);
   }
 

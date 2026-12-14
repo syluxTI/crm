@@ -250,8 +250,9 @@ describe('Atividades', () => {
 
   it('filtros por papel: a equipe para líderes e C-level, todas para C-level e Admin', async () => {
     const { fixture, raiz } = await criar(agenda({}));
+    const escopo = raiz.querySelectorAll<HTMLElement>('app-filtro-suspenso')[0];
     const estados = () =>
-      [...raiz.querySelectorAll('app-filtros-pilula')[0].querySelectorAll('button')].map((item) => [
+      [...escopo.querySelectorAll('.opcao')].map((item) => [
         texto(item),
         item.getAttribute('aria-disabled') === 'true',
         item.getAttribute('title'),
@@ -277,7 +278,9 @@ describe('Atividades', () => {
     expect(estados().map(([, desabilitado]) => desabilitado)).toEqual([false, false, false]);
 
     // "Da equipe": busca de novo e mostra o responsável de cada linha.
-    botao(raiz, 'Da equipe')?.click();
+    escopo.querySelector<HTMLButtonElement>('.gatilho')?.click();
+    await estabilizar(fixture);
+    botao(escopo, 'Da equipe')?.click();
     await estabilizar(fixture);
     const pedido = http.expectOne(ehAgenda);
     expect(pedido.request.params.get('escopo')).toBe('EQUIPE');
@@ -301,8 +304,10 @@ describe('Atividades', () => {
 
   it('filtro de tipo, o vazio da busca e "Limpar filtros"', async () => {
     const { fixture, raiz } = await criar(agenda({ HOJE: [atividade('a1')] }));
-    const tipos = raiz.querySelectorAll('app-filtros-pilula')[1];
-    expect([...tipos.querySelectorAll('button')].map(texto)).toEqual([
+    const tipos = raiz.querySelectorAll<HTMLElement>('app-filtro-suspenso')[1];
+    tipos.querySelector<HTMLButtonElement>('.gatilho')?.click();
+    await estabilizar(fixture);
+    expect([...tipos.querySelectorAll('.opcao')].map(texto)).toEqual([
       'Tarefa',
       'Ligação',
       'Reunião',

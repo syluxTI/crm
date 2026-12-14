@@ -60,7 +60,7 @@ const OPCOES_PERIODICIDADE: readonly OpcaoSeletor<Periodicidade>[] = PERIODICIDA
 );
 
 /**
- * Detalhe do contrato (`/financeiro/contratos/:id`): dados, resumo das parcelas, tabela de parcelas
+ * Detalhe do contrato (`/bi/financeiro/contratos/:id`): dados, resumo das parcelas, tabela de parcelas
  * (cada uma abre o painel com baixa e a linha do tempo da régua) e o risco de cancelamento.
  */
 @Component({
@@ -90,7 +90,7 @@ const OPCOES_PERIODICIDADE: readonly OpcaoSeletor<Periodicidade>[] = PERIODICIDA
       appBotao
       variante="contorno"
       tamanho="sm"
-      routerLink="/financeiro/contratos"
+      routerLink="/bi/financeiro/contratos"
       [icone]="icones.voltar"
     >
       Contratos

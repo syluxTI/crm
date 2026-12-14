@@ -100,7 +100,7 @@ const FILTROS_CANAL = [
         </p>
         @if (resumo().ligacoesPendentes > 0) {
           <p class="nota">
-            <a routerLink="/financeiro/regua/ligacoes">
+            <a routerLink="/bi/financeiro/regua/ligacoes">
               {{ resumo().ligacoesPendentes }} ligações para fazer
             </a>
           </p>
@@ -300,7 +300,7 @@ export class ReguaHoje {
   private readonly roteador = inject(Router);
 
   protected abrirParcela(e: EnvioRegua): void {
-    void this.roteador.navigate(['/financeiro/parcelas'], {
+    void this.roteador.navigate(['/bi/financeiro/parcelas'], {
       queryParams: { parcela: e.parcela.id },
     });
   }

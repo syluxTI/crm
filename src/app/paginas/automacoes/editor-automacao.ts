@@ -684,7 +684,7 @@ export class EditorAutomacao {
         : await this.api.criar(this.corpo());
       this.avisos.sucesso('Automação salva.');
       if (!idAtual) {
-        await this.router.navigate(['/automacoes', salva.id], { replaceUrl: true });
+        await this.router.navigate(['/chatbot/automacoes', salva.id], { replaceUrl: true });
         return salva;
       }
       this.aplicar(salva);
@@ -768,7 +768,7 @@ export class EditorAutomacao {
     try {
       const copia = await this.api.duplicar(a.id);
       this.avisos.sucesso('Cópia criada, desligada.');
-      await this.router.navigate(['/automacoes', copia.id]);
+      await this.router.navigate(['/chatbot/automacoes', copia.id]);
     } catch (falha) {
       this.avisos.erro(falha);
     }
@@ -787,7 +787,7 @@ export class EditorAutomacao {
     try {
       await this.api.excluir(a.id);
       this.avisos.sucesso('Automação excluída.');
-      await this.router.navigate(['/automacoes']);
+      await this.router.navigate(['/chatbot/automacoes']);
     } catch (falha) {
       this.avisos.erro(falha);
     }

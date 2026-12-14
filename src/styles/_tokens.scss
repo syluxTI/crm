@@ -153,7 +153,7 @@
   --cor-texto-fraco: rgba(var(--tinta-rgb), var(--a-rotulo));
   --cor-link: rgb(var(--tinta-rgb));
   --cor-logo: var(--paper);
-  --logo-imagem: url('/marca/amago-claro.png');
+  --logo-imagem: url('/marca/aquiles-claro.png');
 
   --cor-inverso: var(--paper);
   --cor-sobre-inverso: var(--ink);
@@ -183,7 +183,10 @@
   );
   --vidro-borda: rgb(var(--tinta) / 0.12);
   --vidro-blur: blur(20px) saturate(180%);
+  --vidro-blur-forte: blur(30px) saturate(190%);
+  --vidro-blur-leve: blur(10px) saturate(150%);
   --vidro-brilho: inset 0 1px 0 rgb(var(--tinta) / 0.16);
+  --vidro-flutuante: color-mix(in srgb, var(--cor-flutuante) 76%, transparent);
 
   --cor-contorno-dado: transparent;
   --cor-contorno-controle: transparent;
@@ -241,7 +244,7 @@
   --cor-texto-fraco: rgba(var(--tinta-rgb), var(--a-rotulo));
   --cor-link: rgb(var(--tinta-rgb));
   --cor-logo: var(--ink);
-  --logo-imagem: url('/marca/amago-escuro.png');
+  --logo-imagem: url('/marca/aquiles-escuro.png');
 
   --cor-inverso: var(--ink);
   --cor-sobre-inverso: var(--paper);
@@ -267,7 +270,10 @@
   --vidro-fundo: linear-gradient(170deg, rgb(255 255 255 / 0.62) 0%, rgb(255 255 255 / 0.32) 100%);
   --vidro-borda: rgb(255 255 255 / 0.7);
   --vidro-blur: blur(20px) saturate(170%);
+  --vidro-blur-forte: blur(30px) saturate(180%);
+  --vidro-blur-leve: blur(10px) saturate(145%);
   --vidro-brilho: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --vidro-flutuante: color-mix(in srgb, var(--cor-flutuante) 82%, transparent);
 
   --cor-contorno-dado: rgba(var(--tinta-rgb), 0.45);
   --cor-contorno-controle: var(--cor-borda-forte);

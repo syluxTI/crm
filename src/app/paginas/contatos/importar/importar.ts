@@ -199,7 +199,7 @@ const NOME_DO_MODELO: Record<TipoImportacao, string> = {
 };
 
 /**
- * Importação (`/contatos/importar` e `/financeiro/parcelas/importar`, R16) numa página só:
+ * Importação (`/contatos/importar` e `/bi/financeiro/parcelas/importar`, R16) numa página só:
  * cartões de arquivo e opções, filtro das linhas, mapeamento de colunas e o botão "Criar
  * importação"; a aba "Execuções" mostra o histórico, o progresso ao vivo e o relatório. O estado
  * vive na API (rascunho de importação), então `?importacao=<id>` reabre onde parou.
@@ -255,7 +255,7 @@ export class Importar implements OnInit {
     dica: o.dica,
   }));
   protected readonly opcoesDuplicadosParcelas = OPCOES_DUPLICADOS_PARCELAS;
-  /** Rota própria de um tipo (`data.tipo`): `/financeiro/parcelas/importar` só importa parcelas. */
+  /** Rota própria de um tipo (`data.tipo`): `/bi/financeiro/parcelas/importar` só importa parcelas. */
   protected readonly tipoFixo =
     (this.rota.snapshot.data['tipo'] as TipoImportacao | undefined) ?? null;
   protected readonly opcoesResponsavel = OPCOES_RESPONSAVEL;

@@ -19,8 +19,10 @@
   min-height: var(--casca-altura-topo);
   padding-block: var(--esp-4);
   background: color-mix(in srgb, var(--cor-fundo) 55%, transparent);
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: var(--vidro-blur-forte);
+  -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+  @include m.distorcao;
 
   &::after {
     content: '';

@@ -34,7 +34,7 @@ const ABAS = [
 ] as const;
 
 /**
- * Régua de cobrança (`/financeiro/regua/:aba`): o acompanhamento do dia, as ligações pendentes, as
+ * Régua de cobrança (`/bi/financeiro/regua/:aba`): o acompanhamento do dia, as ligações pendentes, as
  * etapas editáveis e a configuração. Quem gerencia (Admin, C-level, Líder de CS) também pausa,
  * retoma e executa a régua na hora.
  */
@@ -108,7 +108,7 @@ const ABAS = [
           class="pilula"
           routerLinkActive="pilula--ativa"
           ariaCurrentWhenActive="page"
-          [routerLink]="['/financeiro/regua', aba.id]"
+          [routerLink]="['/bi/financeiro/regua', aba.id]"
           >{{ aba.rotulo }}</a
         >
       }

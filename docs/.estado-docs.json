@@ -1,9 +1,9 @@
 {
-  "atualizadoEm": "2026-10-20T17:19:18.826Z",
-  "commit": "e5e8dc8441442470d796fc250e93485122f7b9d1",
-  "commitCurto": "e5e8dc8",
+  "atualizadoEm": "2026-12-13T20:52:55.909Z",
+  "commit": "14b91f78cfa169ce9c518fb6f873a11baee2cde7",
+  "commitCurto": "14b91f7",
   "inventario": {
-    "nome": "crmbrl",
+    "nome": "crm",
     "versao": "0.0.0",
     "framework": {
       "nome": "Angular",
@@ -20,13 +20,18 @@
       "docs": "node tools/doc-updater/index.mjs"
     },
     "dependencias": {
+      "@angular/cdk": "^22.2.3",
       "@angular/common": "^22.2.0",
       "@angular/compiler": "^22.2.0",
       "@angular/core": "^22.2.0",
       "@angular/forms": "^22.2.0",
       "@angular/platform-browser": "^22.2.0",
       "@angular/router": "^22.2.0",
+      "@angular/service-worker": "^22.2.3",
+      "@lucide/angular": "^1.60.0",
+      "echarts": "^6.1.0",
       "rxjs": "~7.8.0",
+      "socket.io-client": "^4.8.4",
       "tslib": "^2.3.0"
     },
     "dependenciasDev": {
@@ -38,45 +43,3201 @@
       "typescript": "~6.0.2",
       "vitest": "^5.0.0"
     },
-    "totalDeArquivos": 20,
-    "linhasDeCodigo": 422,
+    "totalDeArquivos": 1244,
+    "linhasDeCodigo": 248357,
     "porExtensao": {
-      "": 3,
-      ".json": 6,
-      ".ico": 1,
-      ".md": 1,
-      ".ts": 5,
-      ".html": 2,
-      ".scss": 2
+      "": 6,
+      ".json": 8,
+      ".md": 2,
+      ".png": 12,
+      ".html": 118,
+      ".css": 3,
+      ".js": 4,
+      ".svg": 12,
+      ".woff2": 12,
+      ".txt": 3,
+      ".webmanifest": 1,
+      ".ts": 862,
+      ".scss": 199,
+      ".pdf": 1,
+      ".mts": 1
     },
     "modulos": [],
     "controllers": [],
-    "servicos": [],
+    "servicos": [
+      {
+        "classe": "AjudaApi",
+        "arquivo": "src/app/layout/ajuda/ajuda.api.ts"
+      },
+      {
+        "classe": "EstadoCasca",
+        "arquivo": "src/app/layout/estado-casca.ts"
+      },
+      {
+        "classe": "AjudaPainel",
+        "arquivo": "src/app/nucleo/ajuda-painel.ts"
+      },
+      {
+        "classe": "AvisosService",
+        "arquivo": "src/app/nucleo/avisos.service.ts"
+      },
+      {
+        "classe": "ConfirmacaoService",
+        "arquivo": "src/app/nucleo/confirmacao.service.ts"
+      },
+      {
+        "classe": "GravacaoApi",
+        "arquivo": "src/app/nucleo/ligacoes/gravacao.api.ts"
+      },
+      {
+        "classe": "LigacaoService",
+        "arquivo": "src/app/nucleo/ligacoes/ligacao.service.ts"
+      },
+      {
+        "classe": "LigacoesApi",
+        "arquivo": "src/app/nucleo/ligacoes/ligacoes.api.ts"
+      },
+      {
+        "classe": "NotificacoesService",
+        "arquivo": "src/app/nucleo/notificacoes.service.ts"
+      },
+      {
+        "classe": "PreloadDoQueAcessa",
+        "arquivo": "src/app/nucleo/preload.ts"
+      },
+      {
+        "classe": "AtualizacaoService",
+        "arquivo": "src/app/nucleo/pwa/atualizacao.service.ts"
+      },
+      {
+        "classe": "InstalacaoService",
+        "arquivo": "src/app/nucleo/pwa/instalacao.service.ts"
+      },
+      {
+        "classe": "PushApi",
+        "arquivo": "src/app/nucleo/pwa/push.api.ts"
+      },
+      {
+        "classe": "PushService",
+        "arquivo": "src/app/nucleo/pwa/push.service.ts"
+      },
+      {
+        "classe": "RedeService",
+        "arquivo": "src/app/nucleo/pwa/rede.service.ts"
+      },
+      {
+        "classe": "SaudeService",
+        "arquivo": "src/app/nucleo/saude.service.ts"
+      },
+      {
+        "classe": "SdrAtendimentoApi",
+        "arquivo": "src/app/nucleo/sdr/sdr.api.ts"
+      },
+      {
+        "classe": "SessaoService",
+        "arquivo": "src/app/nucleo/sessao/sessao.service.ts"
+      },
+      {
+        "classe": "SetoresService",
+        "arquivo": "src/app/nucleo/setores/setores.service.ts"
+      },
+      {
+        "classe": "TemaService",
+        "arquivo": "src/app/nucleo/tema.service.ts"
+      },
+      {
+        "classe": "TempoRealService",
+        "arquivo": "src/app/nucleo/tempo-real/tempo-real.service.ts"
+      },
+      {
+        "classe": "TituloPagina",
+        "arquivo": "src/app/nucleo/titulo-pagina.ts"
+      },
+      {
+        "classe": "TrescPlusApi",
+        "arquivo": "src/app/nucleo/tresc-plus/tresc-plus.api.ts"
+      },
+      {
+        "classe": "TrescPlusService",
+        "arquivo": "src/app/nucleo/tresc-plus/tresc-plus.service.ts"
+      },
+      {
+        "classe": "EstadoAcesso",
+        "arquivo": "src/app/paginas/acesso/estado-acesso.ts"
+      },
+      {
+        "classe": "AdministracaoApi",
+        "arquivo": "src/app/paginas/administracao/administracao.api.ts"
+      },
+      {
+        "classe": "DuvidasApi",
+        "arquivo": "src/app/paginas/administracao/duvidas/duvidas.api.ts"
+      },
+      {
+        "classe": "SaudeApi",
+        "arquivo": "src/app/paginas/administracao/saude/saude.api.ts"
+      },
+      {
+        "classe": "AgendaApi",
+        "arquivo": "src/app/paginas/agenda/agenda.api.ts"
+      },
+      {
+        "classe": "AgendaGoogleApi",
+        "arquivo": "src/app/paginas/agenda-google/agenda-google.api.ts"
+      },
+      {
+        "classe": "AgendaGoogleService",
+        "arquivo": "src/app/paginas/agenda-google/agenda-google.service.ts"
+      },
+      {
+        "classe": "AtendimentoApi",
+        "arquivo": "src/app/paginas/atendimento/atendimento.api.ts"
+      },
+      {
+        "classe": "EstadoAtendimento",
+        "arquivo": "src/app/paginas/atendimento/estado-atendimento.ts"
+      },
+      {
+        "classe": "AtividadesApi",
+        "arquivo": "src/app/paginas/atividades/atividades.api.ts"
+      },
+      {
+        "classe": "AutomacoesApi",
+        "arquivo": "src/app/paginas/automacoes/automacoes.api.ts"
+      },
+      {
+        "classe": "AnaliseApi",
+        "arquivo": "src/app/paginas/bi/analise/analise.api.ts"
+      },
+      {
+        "classe": "BiApi",
+        "arquivo": "src/app/paginas/bi/bi.api.ts"
+      },
+      {
+        "classe": "IndicadoresApi",
+        "arquivo": "src/app/paginas/bi/indicadores/indicadores.api.ts"
+      },
+      {
+        "classe": "ChatEstado",
+        "arquivo": "src/app/paginas/chat/chat-estado.ts"
+      },
+      {
+        "classe": "ChatApi",
+        "arquivo": "src/app/paginas/chat/chat.api.ts"
+      },
+      {
+        "classe": "ChatbotApi",
+        "arquivo": "src/app/paginas/chatbot/chatbot.api.ts"
+      },
+      {
+        "classe": "ContextoEditor",
+        "arquivo": "src/app/paginas/chatbot/contexto-editor.ts"
+      },
+      {
+        "classe": "AppsDeLoginApi",
+        "arquivo": "src/app/paginas/configuracoes/apps-de-login/apps-de-login.api.ts"
+      },
+      {
+        "classe": "AtendimentoConfigApi",
+        "arquivo": "src/app/paginas/configuracoes/atendimento/atendimento.api.ts"
+      },
+      {
+        "classe": "CanaisApi",
+        "arquivo": "src/app/paginas/configuracoes/canais/canais.api.ts"
+      },
+      {
+        "classe": "ConfiguracoesApi",
+        "arquivo": "src/app/paginas/configuracoes/configuracoes.api.ts"
+      },
+      {
+        "classe": "DoisFatoresApi",
+        "arquivo": "src/app/paginas/configuracoes/dois-fatores.api.ts"
+      },
+      {
+        "classe": "SdrConfigApi",
+        "arquivo": "src/app/paginas/configuracoes/sdr/sdr.api.ts"
+      },
+      {
+        "classe": "SetoresApi",
+        "arquivo": "src/app/paginas/configuracoes/setores.api.ts"
+      },
+      {
+        "classe": "ContatosApi",
+        "arquivo": "src/app/paginas/contatos/contatos.api.ts"
+      },
+      {
+        "classe": "ImportarApi",
+        "arquivo": "src/app/paginas/contatos/importar/importar.api.ts"
+      },
+      {
+        "classe": "AcoesCampanha",
+        "arquivo": "src/app/paginas/disparos/acoes-campanha.ts"
+      },
+      {
+        "classe": "DisparosApi",
+        "arquivo": "src/app/paginas/disparos/disparos.api.ts"
+      },
+      {
+        "classe": "FinanceiroApi",
+        "arquivo": "src/app/paginas/financeiro/financeiro.api.ts"
+      },
+      {
+        "classe": "EstadoQuadro",
+        "arquivo": "src/app/paginas/funis/estado-quadro.ts"
+      },
+      {
+        "classe": "FunisApi",
+        "arquivo": "src/app/paginas/funis/funis.api.ts"
+      },
+      {
+        "classe": "InicioBiApi",
+        "arquivo": "src/app/paginas/inicio/metricas-bi.ts"
+      },
+      {
+        "classe": "MetricasJornadaApi",
+        "arquivo": "src/app/paginas/inicio/metricas-jornada.ts"
+      },
+      {
+        "classe": "PessoasDoCrmApi",
+        "arquivo": "src/app/paginas/inicio/metricas-jornada.ts"
+      },
+      {
+        "classe": "AcaoDaSecao",
+        "arquivo": "src/app/paginas/integracoes/comum/acao-da-secao.ts"
+      },
+      {
+        "classe": "FacebookApi",
+        "arquivo": "src/app/paginas/integracoes/facebook.api.ts"
+      },
+      {
+        "classe": "IntegracoesApi",
+        "arquivo": "src/app/paginas/integracoes/integracoes.api.ts"
+      },
+      {
+        "classe": "ConexoesAplicativoApi",
+        "arquivo": "src/app/paginas/integracoes/login/conexoes-aplicativo.api.ts"
+      },
+      {
+        "classe": "LoginJanela",
+        "arquivo": "src/app/paginas/integracoes/login/login-janela.ts"
+      },
+      {
+        "classe": "ProspeccaoApi",
+        "arquivo": "src/app/paginas/prospeccao/prospeccao.api.ts"
+      },
+      {
+        "classe": "CamadaModal",
+        "arquivo": "src/app/ui/camada-modal.ts"
+      },
+      {
+        "classe": "ContainerOverlayNoDialogo",
+        "arquivo": "src/app/ui/overlay-no-dialogo.ts"
+      }
+    ],
     "componentes": [
+      {
+        "classe": "PaginaFalsa",
+        "arquivo": "src/app/app.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
       {
         "classe": "App",
         "arquivo": "src/app/app.ts",
         "seletor": "app-root",
         "template": "./app.html"
+      },
+      {
+        "classe": "Ajuda",
+        "arquivo": "src/app/layout/ajuda/ajuda.ts",
+        "seletor": "app-ajuda",
+        "template": "./ajuda.html"
+      },
+      {
+        "classe": "PaginaFalsa",
+        "arquivo": "src/app/layout/barra-superior.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "BarraSuperior",
+        "arquivo": "src/app/layout/barra-superior.ts",
+        "seletor": "app-barra-superior",
+        "template": "./barra-superior.html"
+      },
+      {
+        "classe": "CascaAcesso",
+        "arquivo": "src/app/layout/casca-acesso.ts",
+        "seletor": "app-casca-acesso",
+        "template": "inline"
+      },
+      {
+        "classe": "PaginaFalsa",
+        "arquivo": "src/app/layout/casca.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "QuadroFalso",
+        "arquivo": "src/app/layout/casca.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Casca",
+        "arquivo": "src/app/layout/casca.ts",
+        "seletor": "app-casca",
+        "template": "./casca.html"
+      },
+      {
+        "classe": "PaginaFalsa",
+        "arquivo": "src/app/layout/chat-topo.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "ChatTopo",
+        "arquivo": "src/app/layout/chat-topo.ts",
+        "seletor": "app-chat-topo",
+        "template": "./chat-topo.html"
+      },
+      {
+        "classe": "FaixaPwa",
+        "arquivo": "src/app/layout/faixa-pwa.ts",
+        "seletor": "app-faixa-pwa",
+        "template": "inline"
+      },
+      {
+        "classe": "IndicadorConexao",
+        "arquivo": "src/app/layout/indicador-conexao.ts",
+        "seletor": "app-indicador-conexao",
+        "template": "inline"
+      },
+      {
+        "classe": "PaginaFalsa",
+        "arquivo": "src/app/layout/menu-conta.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "MenuConta",
+        "arquivo": "src/app/layout/menu-conta.ts",
+        "seletor": "app-menu-conta",
+        "template": "./menu-conta.html"
+      },
+      {
+        "classe": "PaginaFalsa",
+        "arquivo": "src/app/layout/menu-lateral.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/layout/menu-lateral.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "MenuLateral",
+        "arquivo": "src/app/layout/menu-lateral.ts",
+        "seletor": "app-menu-lateral",
+        "template": "./menu-lateral.html"
+      },
+      {
+        "classe": "PaginaFalsa",
+        "arquivo": "src/app/layout/navegacao-inferior.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "NavegacaoInferior",
+        "arquivo": "src/app/layout/navegacao-inferior.ts",
+        "seletor": "app-navegacao-inferior",
+        "template": "./navegacao-inferior.html"
+      },
+      {
+        "classe": "PaginaFalsa",
+        "arquivo": "src/app/layout/notificacoes.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Notificacoes",
+        "arquivo": "src/app/layout/notificacoes.ts",
+        "seletor": "app-notificacoes",
+        "template": "./notificacoes.html"
+      },
+      {
+        "classe": "SemAcesso",
+        "arquivo": "src/app/layout/sem-acesso.ts",
+        "seletor": "app-sem-acesso",
+        "template": "inline"
+      },
+      {
+        "classe": "AvisoRecebida",
+        "arquivo": "src/app/layout/tresc-plus/aviso-recebida.ts",
+        "seletor": "app-aviso-recebida",
+        "template": "inline"
+      },
+      {
+        "classe": "BarraLigacaoTresc",
+        "arquivo": "src/app/layout/tresc-plus/barra-ligacao-tresc.ts",
+        "seletor": "app-barra-ligacao-tresc",
+        "template": "inline"
+      },
+      {
+        "classe": "BotaoLigarTresc",
+        "arquivo": "src/app/layout/tresc-plus/botao-ligar-tresc.ts",
+        "seletor": "app-botao-ligar-tresc",
+        "template": "inline"
+      },
+      {
+        "classe": "PainelAgente",
+        "arquivo": "src/app/layout/tresc-plus/painel-agente.ts",
+        "seletor": "app-painel-agente",
+        "template": "./painel-agente.html"
+      },
+      {
+        "classe": "BotaoWhatsapp",
+        "arquivo": "src/app/layout/whatsapp/botao-whatsapp.ts",
+        "seletor": "app-botao-whatsapp",
+        "template": "inline"
+      },
+      {
+        "classe": "Vazia",
+        "arquivo": "src/app/nucleo/api/interceptor-erros.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Vazia",
+        "arquivo": "src/app/nucleo/recarga.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "CartaoQualificacao",
+        "arquivo": "src/app/nucleo/sdr/cartao-qualificacao.ts",
+        "seletor": "app-cartao-qualificacao",
+        "template": "./cartao-qualificacao.html"
+      },
+      {
+        "classe": "FaixaSdr",
+        "arquivo": "src/app/nucleo/sdr/faixa-sdr.ts",
+        "seletor": "app-faixa-sdr",
+        "template": "inline"
+      },
+      {
+        "classe": "SeloIa",
+        "arquivo": "src/app/nucleo/sdr/selo-ia.ts",
+        "seletor": "app-selo-ia",
+        "template": "inline"
+      },
+      {
+        "classe": "SeloTemperatura",
+        "arquivo": "src/app/nucleo/sdr/selo-temperatura.ts",
+        "seletor": "app-selo-temperatura",
+        "template": "inline"
+      },
+      {
+        "classe": "Pagina",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "TelaFalsa",
+        "arquivo": "src/app/nucleo/tempo-real/tempo-real.service.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "PaginaDestino",
+        "arquivo": "src/app/paginas/acesso/acesso-de-teste.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "AvisoAcesso",
+        "arquivo": "src/app/paginas/acesso/aviso-acesso.ts",
+        "seletor": "app-aviso-acesso",
+        "template": "inline"
+      },
+      {
+        "classe": "DefinirSenha",
+        "arquivo": "src/app/paginas/acesso/definir-senha.ts",
+        "seletor": "app-definir-senha",
+        "template": "inline"
+      },
+      {
+        "classe": "Entrar",
+        "arquivo": "src/app/paginas/acesso/entrar.ts",
+        "seletor": "app-entrar",
+        "template": "./entrar.html"
+      },
+      {
+        "classe": "EsqueciSenha",
+        "arquivo": "src/app/paginas/acesso/esqueci-senha.ts",
+        "seletor": "app-esqueci-senha",
+        "template": "./esqueci-senha.html"
+      },
+      {
+        "classe": "MolduraAcesso",
+        "arquivo": "src/app/paginas/acesso/moldura-acesso.ts",
+        "seletor": "app-moldura-acesso",
+        "template": "inline"
+      },
+      {
+        "classe": "RedefinirSenha",
+        "arquivo": "src/app/paginas/acesso/redefinir-senha.ts",
+        "seletor": "app-redefinir-senha",
+        "template": "inline"
+      },
+      {
+        "classe": "RegrasSenha",
+        "arquivo": "src/app/paginas/acesso/regras-senha.ts",
+        "seletor": "app-regras-senha",
+        "template": "inline"
+      },
+      {
+        "classe": "SenhaPorLink",
+        "arquivo": "src/app/paginas/acesso/senha-por-link.ts",
+        "seletor": "app-senha-por-link",
+        "template": "./senha-por-link.html"
+      },
+      {
+        "classe": "CascaFalsa",
+        "arquivo": "src/app/paginas/acesso/trocar-senha.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "TrocarSenha",
+        "arquivo": "src/app/paginas/acesso/trocar-senha.ts",
+        "seletor": "app-trocar-senha",
+        "template": "./trocar-senha.html"
+      },
+      {
+        "classe": "Auditoria",
+        "arquivo": "src/app/paginas/administracao/auditoria.ts",
+        "seletor": "app-auditoria",
+        "template": "./auditoria.html"
+      },
+      {
+        "classe": "Duvidas",
+        "arquivo": "src/app/paginas/administracao/duvidas/duvidas.ts",
+        "seletor": "app-duvidas",
+        "template": "inline"
+      },
+      {
+        "classe": "HistoricoDuvidas",
+        "arquivo": "src/app/paginas/administracao/duvidas/historico-duvidas.ts",
+        "seletor": "app-historico-duvidas",
+        "template": "./historico-duvidas.html"
+      },
+      {
+        "classe": "TemasDuvidas",
+        "arquivo": "src/app/paginas/administracao/duvidas/temas-duvidas.ts",
+        "seletor": "app-temas-duvidas",
+        "template": "inline"
+      },
+      {
+        "classe": "FiltroPeriodo",
+        "arquivo": "src/app/paginas/administracao/filtro-periodo.ts",
+        "seletor": "app-filtro-periodo",
+        "template": "inline"
+      },
+      {
+        "classe": "LogsTecnicos",
+        "arquivo": "src/app/paginas/administracao/logs-tecnicos.ts",
+        "seletor": "app-logs-tecnicos",
+        "template": "./logs-tecnicos.html"
+      },
+      {
+        "classe": "Saude",
+        "arquivo": "src/app/paginas/administracao/saude/saude.ts",
+        "seletor": "app-saude",
+        "template": "./saude.html"
+      },
+      {
+        "classe": "Agenda",
+        "arquivo": "src/app/paginas/agenda/agenda.ts",
+        "seletor": "app-agenda",
+        "template": "./agenda.html"
+      },
+      {
+        "classe": "OpcoesMeet",
+        "arquivo": "src/app/paginas/agenda-google/opcoes-meet.ts",
+        "seletor": "app-opcoes-meet",
+        "template": "inline"
+      },
+      {
+        "classe": "AbasAtendimento",
+        "arquivo": "src/app/paginas/atendimento/abas-atendimento.ts",
+        "seletor": "app-abas-atendimento",
+        "template": "inline"
+      },
+      {
+        "classe": "Atendimento",
+        "arquivo": "src/app/paginas/atendimento/atendimento.ts",
+        "seletor": "app-atendimento",
+        "template": "./atendimento.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/atendimento/conversa.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Conversa",
+        "arquivo": "src/app/paginas/atendimento/conversa.ts",
+        "seletor": "app-atendimento-conversa",
+        "template": "./conversa.html"
+      },
+      {
+        "classe": "CriarNegocio",
+        "arquivo": "src/app/paginas/atendimento/criar-negocio.ts",
+        "seletor": "app-criar-negocio",
+        "template": "inline"
+      },
+      {
+        "classe": "EditarEtiquetas",
+        "arquivo": "src/app/paginas/atendimento/editar-etiquetas.ts",
+        "seletor": "app-editar-etiquetas",
+        "template": "inline"
+      },
+      {
+        "classe": "HistoricoConversa",
+        "arquivo": "src/app/paginas/atendimento/historico-conversa.ts",
+        "seletor": "app-historico-conversa",
+        "template": "inline"
+      },
+      {
+        "classe": "PaginaLigacoes",
+        "arquivo": "src/app/paginas/atendimento/ligacoes/pagina-ligacoes.ts",
+        "seletor": "app-pagina-ligacoes",
+        "template": "./pagina-ligacoes.html"
+      },
+      {
+        "classe": "ListaConversas",
+        "arquivo": "src/app/paginas/atendimento/lista-conversas.ts",
+        "seletor": "app-lista-conversas",
+        "template": "./lista-conversas.html"
+      },
+      {
+        "classe": "PainelContato",
+        "arquivo": "src/app/paginas/atendimento/painel-contato.ts",
+        "seletor": "app-painel-contato",
+        "template": "./painel-contato.html"
+      },
+      {
+        "classe": "PainelLigacao",
+        "arquivo": "src/app/paginas/atendimento/painel-ligacao/painel-ligacao.ts",
+        "seletor": "app-painel-ligacao",
+        "template": "./painel-ligacao.html"
+      },
+      {
+        "classe": "SeletorTemplate",
+        "arquivo": "src/app/paginas/atendimento/seletor-template.ts",
+        "seletor": "app-seletor-template",
+        "template": "./seletor-template.html"
+      },
+      {
+        "classe": "Atividades",
+        "arquivo": "src/app/paginas/atividades/atividades.ts",
+        "seletor": "app-atividades",
+        "template": "./atividades.html"
+      },
+      {
+        "classe": "DetalheAtividade",
+        "arquivo": "src/app/paginas/atividades/detalhe-atividade.ts",
+        "seletor": "app-detalhe-atividade",
+        "template": "./detalhe-atividade.html"
+      },
+      {
+        "classe": "Anfitriao",
+        "arquivo": "src/app/paginas/atividades/resultado-reuniao.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "ResultadoReuniaoModal",
+        "arquivo": "src/app/paginas/atividades/resultado-reuniao.ts",
+        "seletor": "app-resultado-reuniao",
+        "template": "inline"
+      },
+      {
+        "classe": "EditorAutomacao",
+        "arquivo": "src/app/paginas/automacoes/editor-automacao.ts",
+        "seletor": "app-editor-automacao",
+        "template": "./editor-automacao.html"
+      },
+      {
+        "classe": "Anfitriao",
+        "arquivo": "src/app/paginas/bi/analise/analise-modal.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "AnaliseIa",
+        "arquivo": "src/app/paginas/bi/analise/analise-modal.ts",
+        "seletor": "app-analise-ia",
+        "template": "./analise-modal.html"
+      },
+      {
+        "classe": "HistoricoAnalises",
+        "arquivo": "src/app/paginas/bi/analise/historico-analises.ts",
+        "seletor": "app-bi-historico-analises",
+        "template": "./historico-analises.html"
+      },
+      {
+        "classe": "Bi",
+        "arquivo": "src/app/paginas/bi/bi.ts",
+        "seletor": "app-bi",
+        "template": "./bi.html"
+      },
+      {
+        "classe": "EditorPainel",
+        "arquivo": "src/app/paginas/bi/indicadores/editor-painel.ts",
+        "seletor": "app-editor-painel",
+        "template": "./editor-painel.html"
+      },
+      {
+        "classe": "Indicadores",
+        "arquivo": "src/app/paginas/bi/indicadores/indicadores.ts",
+        "seletor": "app-indicadores",
+        "template": "./indicadores.html"
+      },
+      {
+        "classe": "WidgetIndicador",
+        "arquivo": "src/app/paginas/bi/indicadores/widget-indicador.ts",
+        "seletor": "app-widget-indicador",
+        "template": "./widget-indicador.html"
+      },
+      {
+        "classe": "PainelBi",
+        "arquivo": "src/app/paginas/bi/painel-bi.ts",
+        "seletor": "app-bi-painel",
+        "template": "./painel-bi.html"
+      },
+      {
+        "classe": "AcoesMensagem",
+        "arquivo": "src/app/paginas/chat/acoes-mensagem.ts",
+        "seletor": "app-chat-acoes-mensagem",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/chat/canal.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Canal",
+        "arquivo": "src/app/paginas/chat/canal.ts",
+        "seletor": "app-chat-canal",
+        "template": "./canal.html"
+      },
+      {
+        "classe": "Chat",
+        "arquivo": "src/app/paginas/chat/chat.ts",
+        "seletor": "app-chat",
+        "template": "./chat.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/chat/composicao.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Composicao",
+        "arquivo": "src/app/paginas/chat/composicao.ts",
+        "seletor": "app-chat-composicao",
+        "template": "./composicao.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/chat/detalhes-canal.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "HospedeiroAcoes",
+        "arquivo": "src/app/paginas/chat/detalhes-canal.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "DetalhesCanal",
+        "arquivo": "src/app/paginas/chat/detalhes-canal.ts",
+        "seletor": "app-chat-detalhes-canal",
+        "template": "./detalhes-canal.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/chat/lista-canais.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "ListaCanais",
+        "arquivo": "src/app/paginas/chat/lista-canais.ts",
+        "seletor": "app-chat-lista-canais",
+        "template": "./lista-canais.html"
+      },
+      {
+        "classe": "NovaDireta",
+        "arquivo": "src/app/paginas/chat/nova-direta.ts",
+        "seletor": "app-chat-nova-direta",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/chat/novo-grupo.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/chatbot/arvore-passos.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Leitura",
+        "arquivo": "src/app/paginas/chatbot/arvore-passos.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "ArvorePassos",
+        "arquivo": "src/app/paginas/chatbot/arvore-passos.ts",
+        "seletor": "app-arvore-passos",
+        "template": "./arvore-passos.html"
+      },
+      {
+        "classe": "CascaChatbot",
+        "arquivo": "src/app/paginas/chatbot/casca-chatbot.ts",
+        "seletor": "app-casca-chatbot",
+        "template": "inline"
+      },
+      {
+        "classe": "Chatbot",
+        "arquivo": "src/app/paginas/chatbot/chatbot.ts",
+        "seletor": "app-chatbot",
+        "template": "./chatbot.html"
+      },
+      {
+        "classe": "EditorFluxo",
+        "arquivo": "src/app/paginas/chatbot/editor-fluxo.ts",
+        "seletor": "app-editor-fluxo",
+        "template": "./editor-fluxo.html"
+      },
+      {
+        "classe": "FormularioPasso",
+        "arquivo": "src/app/paginas/chatbot/formulario-passo.ts",
+        "seletor": "app-formulario-passo",
+        "template": "./formulario-passo.html"
+      },
+      {
+        "classe": "HistoricoFluxo",
+        "arquivo": "src/app/paginas/chatbot/historico-fluxo.ts",
+        "seletor": "app-historico-fluxo",
+        "template": "./historico-fluxo.html"
+      },
+      {
+        "classe": "NovoFluxo",
+        "arquivo": "src/app/paginas/chatbot/novo-fluxo.ts",
+        "seletor": "app-novo-fluxo",
+        "template": "inline"
+      },
+      {
+        "classe": "SimuladorFluxo",
+        "arquivo": "src/app/paginas/chatbot/simulador.ts",
+        "seletor": "app-simulador-fluxo",
+        "template": "./simulador.html"
+      },
+      {
+        "classe": "AppsDeLogin",
+        "arquivo": "src/app/paginas/configuracoes/apps-de-login/apps-de-login.ts",
+        "seletor": "app-apps-de-login",
+        "template": "inline"
+      },
+      {
+        "classe": "AssistenteConfig",
+        "arquivo": "src/app/paginas/configuracoes/assistente-config.ts",
+        "seletor": "app-assistente-config",
+        "template": "./assistente-config.html"
+      },
+      {
+        "classe": "Filas",
+        "arquivo": "src/app/paginas/configuracoes/atendimento/filas.ts",
+        "seletor": "app-config-filas",
+        "template": "./filas.html"
+      },
+      {
+        "classe": "Horarios",
+        "arquivo": "src/app/paginas/configuracoes/atendimento/horarios.ts",
+        "seletor": "app-config-horarios",
+        "template": "./horarios.html"
+      },
+      {
+        "classe": "RespostasRapidas",
+        "arquivo": "src/app/paginas/configuracoes/atendimento/respostas-rapidas.ts",
+        "seletor": "app-config-respostas-rapidas",
+        "template": "./respostas-rapidas.html"
+      },
+      {
+        "classe": "Canais",
+        "arquivo": "src/app/paginas/configuracoes/canais/canais.ts",
+        "seletor": "app-config-canais",
+        "template": "./canais.html"
+      },
+      {
+        "classe": "CabecalhoCanal",
+        "arquivo": "src/app/paginas/configuracoes/canais/comum/cabecalho-canal.ts",
+        "seletor": "app-cabecalho-canal",
+        "template": "inline"
+      },
+      {
+        "classe": "CanalEmail",
+        "arquivo": "src/app/paginas/configuracoes/canais/email/canal-email.ts",
+        "seletor": "app-canal-email",
+        "template": "./canal-email.html"
+      },
+      {
+        "classe": "CanalMeta",
+        "arquivo": "src/app/paginas/configuracoes/canais/meta/canal-meta.ts",
+        "seletor": "app-canal-meta",
+        "template": "./canal-meta.html"
+      },
+      {
+        "classe": "CampoCor",
+        "arquivo": "src/app/paginas/configuracoes/canais/site/campo-cor.ts",
+        "seletor": "app-campo-cor",
+        "template": "inline"
+      },
+      {
+        "classe": "CanalSite",
+        "arquivo": "src/app/paginas/configuracoes/canais/site/canal-site.ts",
+        "seletor": "app-canal-site",
+        "template": "./canal-site.html"
+      },
+      {
+        "classe": "ConexaoWhatsapp",
+        "arquivo": "src/app/paginas/configuracoes/canais/whatsapp/conexao-whatsapp.ts",
+        "seletor": "app-conexao-whatsapp",
+        "template": "./conexao-whatsapp.html"
+      },
+      {
+        "classe": "DetalheWhatsapp",
+        "arquivo": "src/app/paginas/configuracoes/canais/whatsapp/detalhe-whatsapp.ts",
+        "seletor": "app-detalhe-whatsapp",
+        "template": "./detalhe-whatsapp.html"
+      },
+      {
+        "classe": "NovoNumero",
+        "arquivo": "src/app/paginas/configuracoes/canais/whatsapp/novo-numero.ts",
+        "seletor": "app-novo-numero",
+        "template": "inline"
+      },
+      {
+        "classe": "CanalOficial",
+        "arquivo": "src/app/paginas/configuracoes/canais/whatsapp-oficial/canal-oficial.ts",
+        "seletor": "app-canal-oficial",
+        "template": "./canal-oficial.html"
+      },
+      {
+        "classe": "LigacoesCanal",
+        "arquivo": "src/app/paginas/configuracoes/canais/whatsapp-oficial/ligacoes-canal.ts",
+        "seletor": "app-ligacoes-canal",
+        "template": "./ligacoes-canal.html"
+      },
+      {
+        "classe": "SemAcessoFalso",
+        "arquivo": "src/app/paginas/configuracoes/configuracoes.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Configuracoes",
+        "arquivo": "src/app/paginas/configuracoes/configuracoes.ts",
+        "seletor": "app-configuracoes",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/configuracoes/desligar-usuario.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "DesligarUsuario",
+        "arquivo": "src/app/paginas/configuracoes/desligar-usuario.ts",
+        "seletor": "app-desligar-usuario",
+        "template": "./desligar-usuario.html"
+      },
+      {
+        "classe": "DisparosConfig",
+        "arquivo": "src/app/paginas/configuracoes/disparos-config.ts",
+        "seletor": "app-disparos-config",
+        "template": "./disparos-config.html"
+      },
+      {
+        "classe": "Distribuicao",
+        "arquivo": "src/app/paginas/configuracoes/distribuicao.ts",
+        "seletor": "app-distribuicao",
+        "template": "./distribuicao.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/configuracoes/formulario-usuario.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "FormularioUsuario",
+        "arquivo": "src/app/paginas/configuracoes/formulario-usuario.ts",
+        "seletor": "app-formulario-usuario",
+        "template": "./formulario-usuario.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/configuracoes/funis/editor-de-acessos.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "EditorDeAcessos",
+        "arquivo": "src/app/paginas/configuracoes/funis/editor-de-acessos.ts",
+        "seletor": "app-editor-de-acessos-do-funil",
+        "template": "inline"
+      },
+      {
+        "classe": "HorarioDeTrabalho",
+        "arquivo": "src/app/paginas/configuracoes/horario-de-trabalho.ts",
+        "seletor": "app-horario-de-trabalho",
+        "template": "inline"
+      },
+      {
+        "classe": "MeuPerfil",
+        "arquivo": "src/app/paginas/configuracoes/meu-perfil.ts",
+        "seletor": "app-meu-perfil",
+        "template": "./meu-perfil.html"
+      },
+      {
+        "classe": "MinhaEquipe",
+        "arquivo": "src/app/paginas/configuracoes/minha-equipe.ts",
+        "seletor": "app-minha-equipe",
+        "template": "./minha-equipe.html"
+      },
+      {
+        "classe": "Passagens",
+        "arquivo": "src/app/paginas/configuracoes/passagens.ts",
+        "seletor": "app-passagens",
+        "template": "./passagens.html"
+      },
+      {
+        "classe": "CartaoPush",
+        "arquivo": "src/app/paginas/configuracoes/preferencias-push.ts",
+        "seletor": "app-preferencias-push",
+        "template": "./preferencias-push.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/configuracoes/reativar-usuario.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "TemplateFollowUpCanal",
+        "arquivo": "src/app/paginas/configuracoes/sdr/template-follow-up-canal.ts",
+        "seletor": "app-template-follow-up-canal",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/configuracoes/senha-temporaria.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "SenhaTemporaria",
+        "arquivo": "src/app/paginas/configuracoes/senha-temporaria.ts",
+        "seletor": "app-senha-temporaria",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/configuracoes/setores-acessos.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "SetoresAcessos",
+        "arquivo": "src/app/paginas/configuracoes/setores-acessos.ts",
+        "seletor": "app-setores-acessos",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/configuracoes/setores-formulario.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "SetoresConfig",
+        "arquivo": "src/app/paginas/configuracoes/setores.ts",
+        "seletor": "app-setores-config",
+        "template": "./setores.html"
+      },
+      {
+        "classe": "Usuarios",
+        "arquivo": "src/app/paginas/configuracoes/usuarios.ts",
+        "seletor": "app-usuarios",
+        "template": "./usuarios.html"
+      },
+      {
+        "classe": "AtividadesRelacionadas",
+        "arquivo": "src/app/paginas/contatos/atividades-relacionadas.ts",
+        "seletor": "app-atividades-relacionadas",
+        "template": "./atividades-relacionadas.html"
+      },
+      {
+        "classe": "BlocoLgpd",
+        "arquivo": "src/app/paginas/contatos/bloco-lgpd.ts",
+        "seletor": "app-bloco-lgpd",
+        "template": "./bloco-lgpd.html"
+      },
+      {
+        "classe": "CampoEmpresa",
+        "arquivo": "src/app/paginas/contatos/campo-empresa.ts",
+        "seletor": "app-campo-empresa",
+        "template": "inline"
+      },
+      {
+        "classe": "CampoEtiquetas",
+        "arquivo": "src/app/paginas/contatos/campo-etiquetas.ts",
+        "seletor": "app-campo-etiquetas",
+        "template": "inline"
+      },
+      {
+        "classe": "HospedeiroEtiquetas",
+        "arquivo": "src/app/paginas/contatos/campos.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "HospedeiroEmpresa",
+        "arquivo": "src/app/paginas/contatos/campos.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Detalhe",
+        "arquivo": "src/app/paginas/contatos/contatos.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Contatos",
+        "arquivo": "src/app/paginas/contatos/contatos.ts",
+        "seletor": "app-contatos",
+        "template": "./contatos.html"
+      },
+      {
+        "classe": "Outra",
+        "arquivo": "src/app/paginas/contatos/detalhe-contato.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "DetalheContato",
+        "arquivo": "src/app/paginas/contatos/detalhe-contato.ts",
+        "seletor": "app-detalhe-contato",
+        "template": "./detalhe-contato.html"
+      },
+      {
+        "classe": "Outra",
+        "arquivo": "src/app/paginas/contatos/detalhe-empresa.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "DetalheEmpresa",
+        "arquivo": "src/app/paginas/contatos/detalhe-empresa.ts",
+        "seletor": "app-detalhe-empresa",
+        "template": "./detalhe-empresa.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/contatos/formulario-contato.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "FormularioContato",
+        "arquivo": "src/app/paginas/contatos/formulario-contato.ts",
+        "seletor": "app-formulario-contato",
+        "template": "./formulario-contato.html"
+      },
+      {
+        "classe": "FormularioEmpresa",
+        "arquivo": "src/app/paginas/contatos/formulario-empresa.ts",
+        "seletor": "app-formulario-empresa",
+        "template": "./formulario-empresa.html"
+      },
+      {
+        "classe": "ConferenciaFunis",
+        "arquivo": "src/app/paginas/contatos/importar/conferencia-funis.ts",
+        "seletor": "app-conferencia-funis",
+        "template": "./conferencia-funis.html"
+      },
+      {
+        "classe": "Importar",
+        "arquivo": "src/app/paginas/contatos/importar/importar.ts",
+        "seletor": "app-importar-contatos",
+        "template": "./importar.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/paginas/contatos/linha-do-tempo.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "LinhaDoTempo",
+        "arquivo": "src/app/paginas/contatos/linha-do-tempo.ts",
+        "seletor": "app-linha-do-tempo",
+        "template": "./linha-do-tempo.html"
+      },
+      {
+        "classe": "ListaEmpresas",
+        "arquivo": "src/app/paginas/contatos/lista-empresas.ts",
+        "seletor": "app-lista-empresas",
+        "template": "./lista-empresas.html"
+      },
+      {
+        "classe": "ListaPessoas",
+        "arquivo": "src/app/paginas/contatos/lista-pessoas.ts",
+        "seletor": "app-lista-pessoas",
+        "template": "./lista-pessoas.html"
+      },
+      {
+        "classe": "MeiosDeContato",
+        "arquivo": "src/app/paginas/contatos/meios-de-contato.ts",
+        "seletor": "app-meios-de-contato",
+        "template": "inline"
+      },
+      {
+        "classe": "NegociosRelacionados",
+        "arquivo": "src/app/paginas/contatos/negocios-relacionados.ts",
+        "seletor": "app-negocios-relacionados",
+        "template": "./negocios-relacionados.html"
+      },
+      {
+        "classe": "NovaAtividade",
+        "arquivo": "src/app/paginas/contatos/nova-atividade.ts",
+        "seletor": "app-nova-atividade",
+        "template": "./nova-atividade.html"
+      },
+      {
+        "classe": "Automacao",
+        "arquivo": "src/app/paginas/design-system/automacao.ts",
+        "seletor": "app-ds-automacao",
+        "template": "./automacao.html"
+      },
+      {
+        "classe": "Conversas",
+        "arquivo": "src/app/paginas/design-system/conversas.ts",
+        "seletor": "app-ds-conversas",
+        "template": "./conversas.html"
+      },
+      {
+        "classe": "DesignSystem",
+        "arquivo": "src/app/paginas/design-system/design-system.ts",
+        "seletor": "app-design-system",
+        "template": "./design-system.html"
+      },
+      {
+        "classe": "Exemplo",
+        "arquivo": "src/app/paginas/design-system/exemplo.ts",
+        "seletor": "app-ds-exemplo",
+        "template": "inline"
+      },
+      {
+        "classe": "Formularios",
+        "arquivo": "src/app/paginas/design-system/formularios.ts",
+        "seletor": "app-ds-formularios",
+        "template": "./formularios.html"
+      },
+      {
+        "classe": "Fundamentos",
+        "arquivo": "src/app/paginas/design-system/fundamentos.ts",
+        "seletor": "app-ds-fundamentos",
+        "template": "./fundamentos.html"
+      },
+      {
+        "classe": "Listas",
+        "arquivo": "src/app/paginas/design-system/listas.ts",
+        "seletor": "app-ds-listas",
+        "template": "./listas.html"
+      },
+      {
+        "classe": "Retorno",
+        "arquivo": "src/app/paginas/design-system/retorno.ts",
+        "seletor": "app-ds-retorno",
+        "template": "./retorno.html"
+      },
+      {
+        "classe": "Secao",
+        "arquivo": "src/app/paginas/design-system/secao.ts",
+        "seletor": "app-ds-secao",
+        "template": "inline"
+      },
+      {
+        "classe": "BarraProgresso",
+        "arquivo": "src/app/paginas/disparos/barra-progresso.ts",
+        "seletor": "app-barra-progresso",
+        "template": "inline"
+      },
+      {
+        "classe": "EmBreve",
+        "arquivo": "src/app/paginas/em-breve/em-breve.ts",
+        "seletor": "app-em-breve",
+        "template": "./em-breve.html"
+      },
+      {
+        "classe": "ClientesEmRisco",
+        "arquivo": "src/app/paginas/financeiro/clientes-em-risco.ts",
+        "seletor": "app-clientes-em-risco",
+        "template": "inline"
+      },
+      {
+        "classe": "ModalBase",
+        "arquivo": "src/app/paginas/financeiro/modais-parcela.ts",
+        "seletor": "app-modal-base",
+        "template": "inline"
+      },
+      {
+        "classe": "ModalBaixa",
+        "arquivo": "src/app/paginas/financeiro/modais-parcela.ts",
+        "seletor": "app-modal-baixa",
+        "template": "inline"
+      },
+      {
+        "classe": "ModalRenegociar",
+        "arquivo": "src/app/paginas/financeiro/modais-parcela.ts",
+        "seletor": "app-modal-renegociar",
+        "template": "inline"
+      },
+      {
+        "classe": "ModalParcela",
+        "arquivo": "src/app/paginas/financeiro/modais-parcela.ts",
+        "seletor": "app-modal-parcela",
+        "template": "inline"
+      },
+      {
+        "classe": "RiscoChurnCartao",
+        "arquivo": "src/app/paginas/financeiro/risco-churn.ts",
+        "seletor": "app-risco-churn",
+        "template": "inline"
+      },
+      {
+        "classe": "SugestaoContrato",
+        "arquivo": "src/app/paginas/financeiro/sugestao-contrato.ts",
+        "seletor": "app-sugestao-contrato",
+        "template": "inline"
+      },
+      {
+        "classe": "ConfigurarEtapas",
+        "arquivo": "src/app/paginas/funis/configurar-etapas.ts",
+        "seletor": "app-configurar-etapas",
+        "template": "./configurar-etapas.html"
+      },
+      {
+        "classe": "DetalheNegocio",
+        "arquivo": "src/app/paginas/funis/detalhe-negocio.ts",
+        "seletor": "app-detalhe-negocio",
+        "template": "./detalhe-negocio.html"
+      },
+      {
+        "classe": "DoisModais",
+        "arquivo": "src/app/paginas/funis/motivo-perda.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "MotivoPerda",
+        "arquivo": "src/app/paginas/funis/motivo-perda.ts",
+        "seletor": "app-motivo-perda",
+        "template": "inline"
+      },
+      {
+        "classe": "NovoNegocio",
+        "arquivo": "src/app/paginas/funis/novo-negocio.ts",
+        "seletor": "app-novo-negocio",
+        "template": "./novo-negocio.html"
+      },
+      {
+        "classe": "QuadroFunil",
+        "arquivo": "src/app/paginas/funis/quadro.ts",
+        "seletor": "app-quadro-funil",
+        "template": "./quadro.html"
+      },
+      {
+        "classe": "RegrasFunil",
+        "arquivo": "src/app/paginas/funis/regras-funil.ts",
+        "seletor": "app-regras-funil",
+        "template": "inline"
+      },
+      {
+        "classe": "InicioIndicadores",
+        "arquivo": "src/app/paginas/inicio/indicadores.ts",
+        "seletor": "app-inicio-indicadores",
+        "template": "inline"
+      },
+      {
+        "classe": "Inicio",
+        "arquivo": "src/app/paginas/inicio/inicio.ts",
+        "seletor": "app-inicio",
+        "template": "./inicio.html"
+      },
+      {
+        "classe": "InicioJornada",
+        "arquivo": "src/app/paginas/inicio/jornada.ts",
+        "seletor": "app-inicio-jornada",
+        "template": "./jornada.html"
+      },
+      {
+        "classe": "Aplicativos",
+        "arquivo": "src/app/paginas/integracoes/aplicativos.ts",
+        "seletor": "app-aplicativos",
+        "template": "./aplicativos.html"
+      },
+      {
+        "classe": "AssistenteAplicativo",
+        "arquivo": "src/app/paginas/integracoes/assistente-aplicativo.ts",
+        "seletor": "app-assistente-aplicativo",
+        "template": "./assistente-aplicativo.html"
+      },
+      {
+        "classe": "ComoValidarAssinatura",
+        "arquivo": "src/app/paginas/integracoes/como-validar-assinatura.ts",
+        "seletor": "app-como-validar-assinatura",
+        "template": "inline"
+      },
+      {
+        "classe": "BlocoCodigo",
+        "arquivo": "src/app/paginas/integracoes/comum/bloco-codigo.ts",
+        "seletor": "app-bloco-codigo",
+        "template": "inline"
+      },
+      {
+        "classe": "BotaoCopiar",
+        "arquivo": "src/app/paginas/integracoes/comum/botao-copiar.ts",
+        "seletor": "app-botao-copiar",
+        "template": "inline"
+      },
+      {
+        "classe": "LogotipoAplicativo",
+        "arquivo": "src/app/paginas/integracoes/comum/logotipo-aplicativo.ts",
+        "seletor": "app-logotipo-aplicativo",
+        "template": "inline"
+      },
+      {
+        "classe": "ValorUnico",
+        "arquivo": "src/app/paginas/integracoes/comum/valor-unico.ts",
+        "seletor": "app-valor-unico",
+        "template": "inline"
+      },
+      {
+        "classe": "Entregas",
+        "arquivo": "src/app/paginas/integracoes/entregas.ts",
+        "seletor": "app-entregas",
+        "template": "./entregas.html"
+      },
+      {
+        "classe": "FormularioSaida",
+        "arquivo": "src/app/paginas/integracoes/formulario-saida.ts",
+        "seletor": "app-formulario-saida",
+        "template": "./formulario-saida.html"
+      },
+      {
+        "classe": "Historico",
+        "arquivo": "src/app/paginas/integracoes/historico.ts",
+        "seletor": "app-historico",
+        "template": "inline"
+      },
+      {
+        "classe": "SecaoFalsa",
+        "arquivo": "src/app/paginas/integracoes/integracoes.spec.ts",
+        "seletor": "app-secao-falsa",
+        "template": "inline"
+      },
+      {
+        "classe": "SecaoSemAcao",
+        "arquivo": "src/app/paginas/integracoes/integracoes.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "RaizDeTeste",
+        "arquivo": "src/app/paginas/integracoes/integracoes.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Integracoes",
+        "arquivo": "src/app/paginas/integracoes/integracoes.ts",
+        "seletor": "app-integracoes",
+        "template": "inline"
+      },
+      {
+        "classe": "LinhaDoMapaCampo",
+        "arquivo": "src/app/paginas/integracoes/linha-do-mapa.ts",
+        "seletor": "app-linha-do-mapa",
+        "template": "inline"
+      },
+      {
+        "classe": "EsperaDoLogin",
+        "arquivo": "src/app/paginas/integracoes/login/espera-do-login.ts",
+        "seletor": "app-espera-do-login",
+        "template": "inline"
+      },
+      {
+        "classe": "ModalSegredoEntrada",
+        "arquivo": "src/app/paginas/integracoes/modal-segredo-entrada.ts",
+        "seletor": "app-modal-segredo-entrada",
+        "template": "inline"
+      },
+      {
+        "classe": "PassoConexaoFacebook",
+        "arquivo": "src/app/paginas/integracoes/passo-conexao-facebook.ts",
+        "seletor": "app-passo-conexao-facebook",
+        "template": "./passo-conexao-facebook.html"
+      },
+      {
+        "classe": "PassoContaLogin",
+        "arquivo": "src/app/paginas/integracoes/passo-conta-login.ts",
+        "seletor": "app-passo-conta-login",
+        "template": "./passo-conta-login.html"
+      },
+      {
+        "classe": "PassoFormularioFacebook",
+        "arquivo": "src/app/paginas/integracoes/passo-formulario-facebook.ts",
+        "seletor": "app-passo-formulario-facebook",
+        "template": "inline"
+      },
+      {
+        "classe": "Recebimentos",
+        "arquivo": "src/app/paginas/integracoes/recebimentos.ts",
+        "seletor": "app-recebimentos",
+        "template": "./recebimentos.html"
+      },
+      {
+        "classe": "ResultadoUnico",
+        "arquivo": "src/app/paginas/integracoes/resultado-unico.ts",
+        "seletor": "app-resultado-unico",
+        "template": "inline"
+      },
+      {
+        "classe": "TabelaDeEventosPasso",
+        "arquivo": "src/app/paginas/integracoes/tabela-de-eventos.ts",
+        "seletor": "app-tabela-de-eventos",
+        "template": "./tabela-de-eventos.html"
+      },
+      {
+        "classe": "TrescPlusIntegracao",
+        "arquivo": "src/app/paginas/integracoes/tresc-plus.ts",
+        "seletor": "app-tresc-plus-integracao",
+        "template": "./tresc-plus.html"
+      },
+      {
+        "classe": "WebhooksSaida",
+        "arquivo": "src/app/paginas/integracoes/webhooks-saida.ts",
+        "seletor": "app-webhooks-saida",
+        "template": "./webhooks-saida.html"
+      },
+      {
+        "classe": "NaoEncontrada",
+        "arquivo": "src/app/paginas/nao-encontrada/nao-encontrada.ts",
+        "seletor": "app-nao-encontrada",
+        "template": "inline"
+      },
+      {
+        "classe": "BotaoProspectar",
+        "arquivo": "src/app/paginas/prospeccao/botao-prospectar.ts",
+        "seletor": "app-botao-prospectar",
+        "template": "inline"
+      },
+      {
+        "classe": "Pagina",
+        "arquivo": "src/app/paginas/prospeccao/prospeccao.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "RetornoLogin",
+        "arquivo": "src/app/paginas/retorno-login/retorno-login.ts",
+        "seletor": "app-retorno-login",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/abas/abas.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Abas",
+        "arquivo": "src/app/ui/abas/abas.ts",
+        "seletor": "app-abas",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/alternador/alternador.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Alternador",
+        "arquivo": "src/app/ui/alternador/alternador.ts",
+        "seletor": "app-alternador",
+        "template": "inline"
+      },
+      {
+        "classe": "AlternadorTema",
+        "arquivo": "src/app/ui/alternador-tema/alternador-tema.ts",
+        "seletor": "app-alternador-tema",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/area-texto/area-texto.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "AreaTexto",
+        "arquivo": "src/app/ui/area-texto/area-texto.ts",
+        "seletor": "app-area-texto",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/avatar/avatar.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Avatar",
+        "arquivo": "src/app/ui/avatar/avatar.ts",
+        "seletor": "app-avatar",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/avisos/avisos.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Avisos",
+        "arquivo": "src/app/ui/avisos/avisos.ts",
+        "seletor": "app-avisos",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/barra-funil/barra-funil.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "BarraFunil",
+        "arquivo": "src/app/ui/barra-funil/barra-funil.ts",
+        "seletor": "app-barra-funil",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/botao/botao.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Botao",
+        "arquivo": "src/app/ui/botao/botao.ts",
+        "seletor": "button[appBotao], a[appBotao]",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/botao-icone/botao-icone.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "BotaoIcone",
+        "arquivo": "src/app/ui/botao-icone/botao-icone.ts",
+        "seletor": "button[appBotaoIcone], a[appBotaoIcone]",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/caixa-selecao/caixa-selecao.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "CaixaSelecao",
+        "arquivo": "src/app/ui/caixa-selecao/caixa-selecao.ts",
+        "seletor": "app-caixa-selecao",
+        "template": "inline"
+      },
+      {
+        "classe": "MolduraCampo",
+        "arquivo": "src/app/ui/campo/moldura-campo.ts",
+        "seletor": "app-moldura-campo",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/campo-busca/campo-busca.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "CampoBusca",
+        "arquivo": "src/app/ui/campo-busca/campo-busca.ts",
+        "seletor": "app-campo-busca",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/campo-data/campo-data.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "CampoData",
+        "arquivo": "src/app/ui/campo-data/campo-data.ts",
+        "seletor": "app-campo-data",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/campo-senha/autopreenchimento.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/campo-senha/campo-senha.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "CampoSenha",
+        "arquivo": "src/app/ui/campo-senha/campo-senha.ts",
+        "seletor": "app-campo-senha",
+        "template": "inline"
+      },
+      {
+        "classe": "ComFormulario",
+        "arquivo": "src/app/ui/campo-texto/campo-texto.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "CampoTexto",
+        "arquivo": "src/app/ui/campo-texto/campo-texto.ts",
+        "seletor": "app-campo-texto",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/cartao/cartao.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Cartao",
+        "arquivo": "src/app/ui/cartao/cartao.ts",
+        "seletor": "app-cartao",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/chip/chip.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Chip",
+        "arquivo": "src/app/ui/chip/chip.ts",
+        "seletor": "app-chip",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/deslizante/deslizante.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Deslizante",
+        "arquivo": "src/app/ui/deslizante/deslizante.ts",
+        "seletor": "app-deslizante",
+        "template": "inline"
+      },
+      {
+        "classe": "Dica",
+        "arquivo": "src/app/ui/dica/dica.ts",
+        "seletor": "app-dica",
+        "template": "inline"
+      },
+      {
+        "classe": "EditorPassos",
+        "arquivo": "src/app/ui/editor-passos/editor-passos.ts",
+        "seletor": "app-editor-passos",
+        "template": "inline"
+      },
+      {
+        "classe": "ListaPassos",
+        "arquivo": "src/app/ui/editor-passos/lista-passos.ts",
+        "seletor": "app-lista-passos",
+        "template": "./lista-passos.html"
+      },
+      {
+        "classe": "Esqueleto",
+        "arquivo": "src/app/ui/esqueleto/esqueleto.ts",
+        "seletor": "app-esqueleto",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/estado-vazio/estado-vazio.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "EstadoVazio",
+        "arquivo": "src/app/ui/estado-vazio/estado-vazio.ts",
+        "seletor": "app-estado-vazio",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/filtro-suspenso/filtro-suspenso.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/filtros-pilula/filtros-pilula.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "FiltrosPilula",
+        "arquivo": "src/app/ui/filtros-pilula/filtros-pilula.ts",
+        "seletor": "app-filtros-pilula",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/grafico/grafico.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Grafico",
+        "arquivo": "src/app/ui/grafico/grafico.ts",
+        "seletor": "app-grafico",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/grupo-opcoes/grupo-opcoes.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "GrupoOpcoes",
+        "arquivo": "src/app/ui/grupo-opcoes/grupo-opcoes.ts",
+        "seletor": "app-grupo-opcoes",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/indicador/indicador.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Indicador",
+        "arquivo": "src/app/ui/indicador/indicador.ts",
+        "seletor": "app-indicador",
+        "template": "inline"
+      },
+      {
+        "classe": "Legenda",
+        "arquivo": "src/app/ui/legenda/legenda.ts",
+        "seletor": "app-legenda",
+        "template": "inline"
+      },
+      {
+        "classe": "Logo",
+        "arquivo": "src/app/ui/logo/logo.ts",
+        "seletor": "app-logo",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/mensagens/bolha-mensagem.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "BolhaMensagem",
+        "arquivo": "src/app/ui/mensagens/bolha-mensagem.ts",
+        "seletor": "app-bolha-mensagem",
+        "template": "./bolha-mensagem.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/mensagens/compositor.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Compositor",
+        "arquivo": "src/app/ui/mensagens/compositor.ts",
+        "seletor": "app-compositor",
+        "template": "./compositor.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/mensagens/digitando.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Digitando",
+        "arquivo": "src/app/ui/mensagens/digitando.ts",
+        "seletor": "app-digitando",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/mensagens/lista-mensagens.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "ListaMensagens",
+        "arquivo": "src/app/ui/mensagens/lista-mensagens.ts",
+        "seletor": "app-lista-mensagens",
+        "template": "./lista-mensagens.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/mensagens/player-audio.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "PlayerAudio",
+        "arquivo": "src/app/ui/mensagens/player-audio.ts",
+        "seletor": "app-player-audio",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/mensagens/previa-anexo.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "PreviaAnexo",
+        "arquivo": "src/app/ui/mensagens/previa-anexo.ts",
+        "seletor": "app-previa-anexo",
+        "template": "./previa-anexo.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/mensagens/separador-data.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "SeparadorData",
+        "arquivo": "src/app/ui/mensagens/separador-data.ts",
+        "seletor": "app-separador-data",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/mensagens/status-entrega.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "StatusEntrega",
+        "arquivo": "src/app/ui/mensagens/status-entrega.ts",
+        "seletor": "app-status-entrega",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/menu-acoes/menu-acoes.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "MenuAcoes",
+        "arquivo": "src/app/ui/menu-acoes/menu-acoes.ts",
+        "seletor": "app-menu-acoes",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/modal/modal.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Modal",
+        "arquivo": "src/app/ui/modal/modal.ts",
+        "seletor": "app-modal",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/paginacao/paginacao.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Paginacao",
+        "arquivo": "src/app/ui/paginacao/paginacao.ts",
+        "seletor": "app-paginacao",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/painel-lateral/painel-lateral.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "PainelLateral",
+        "arquivo": "src/app/ui/painel-lateral/painel-lateral.ts",
+        "seletor": "app-painel-lateral",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/pilha-avatares/pilha-avatares.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "PilhaAvatares",
+        "arquivo": "src/app/ui/pilha-avatares/pilha-avatares.ts",
+        "seletor": "app-pilha-avatares",
+        "template": "inline"
+      },
+      {
+        "classe": "PaginaFalsa",
+        "arquivo": "src/app/ui/pilulas-rota/pilulas-rota.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/pilulas-rota/pilulas-rota.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "PilulasRota",
+        "arquivo": "src/app/ui/pilulas-rota/pilulas-rota.ts",
+        "seletor": "app-pilulas-rota",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/seletor/seletor.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Seletor",
+        "arquivo": "src/app/ui/seletor/seletor.ts",
+        "seletor": "app-seletor",
+        "template": "inline"
+      },
+      {
+        "classe": "SeletorDiasSemana",
+        "arquivo": "src/app/ui/seletor-janela-envio/seletor-dias-semana.ts",
+        "seletor": "app-seletor-dias-semana",
+        "template": "inline"
+      },
+      {
+        "classe": "SeletorJanelaEnvio",
+        "arquivo": "src/app/ui/seletor-janela-envio/seletor-janela-envio.ts",
+        "seletor": "app-seletor-janela-envio",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/selo/selo.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Selo",
+        "arquivo": "src/app/ui/selo/selo.ts",
+        "seletor": "app-selo",
+        "template": "inline"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/tabela/tabela.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "HospedeiroComSelecao",
+        "arquivo": "src/app/ui/tabela/tabela.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "Tabela",
+        "arquivo": "src/app/ui/tabela/tabela.ts",
+        "seletor": "app-tabela",
+        "template": "./tabela.html"
+      },
+      {
+        "classe": "Hospedeiro",
+        "arquivo": "src/app/ui/zona-soltar/zona-soltar.spec.ts",
+        "seletor": null,
+        "template": "inline"
+      },
+      {
+        "classe": "ZonaSoltar",
+        "arquivo": "src/app/ui/zona-soltar/zona-soltar.ts",
+        "seletor": "app-zona-soltar",
+        "template": "inline"
       }
     ],
-    "diretivas": [],
+    "diretivas": [
+      {
+        "classe": "RolagemEsmaecida",
+        "arquivo": "src/app/layout/rolagem.ts",
+        "seletor": "[appRolagemEsmaecida]"
+      },
+      {
+        "classe": "CampoBase",
+        "arquivo": "src/app/ui/campo/campo-base.ts",
+        "seletor": null
+      },
+      {
+        "classe": "CelulaTabela",
+        "arquivo": "src/app/ui/tabela/celula-tabela.ts",
+        "seletor": "ng-template[appCelula]"
+      }
+    ],
     "pipes": [],
     "rotasHttp": [],
-    "rotasFront": [],
-    "chamadasHttp": [],
-    "variaveisDeAmbiente": [],
+    "rotasFront": [
+      {
+        "caminho": "perfil",
+        "alvo": "—",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.spec.ts"
+      },
+      {
+        "caminho": "canais",
+        "alvo": "—",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.spec.ts"
+      },
+      {
+        "caminho": "canais",
+        "alvo": "—",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.spec.ts"
+      },
+      {
+        "caminho": "atendimento",
+        "alvo": "—",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.spec.ts"
+      },
+      {
+        "caminho": "perfil",
+        "alvo": "—",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.spec.ts"
+      },
+      {
+        "caminho": "canais",
+        "alvo": "—",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.spec.ts"
+      },
+      {
+        "caminho": "atendimento",
+        "alvo": "—",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.spec.ts"
+      },
+      {
+        "caminho": "canais",
+        "alvo": "—",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.spec.ts"
+      },
+      {
+        "caminho": "canais",
+        "alvo": "—",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.spec.ts"
+      },
+      {
+        "caminho": "entrar",
+        "alvo": "./paginas/acesso/entrar",
+        "guardas": "apenasVisitante",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "esqueci-senha",
+        "alvo": "./paginas/acesso/esqueci-senha",
+        "guardas": "apenasVisitante",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "redefinir-senha",
+        "alvo": "./paginas/acesso/redefinir-senha",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "definir-senha",
+        "alvo": "./paginas/acesso/definir-senha",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "retorno-login",
+        "alvo": "./paginas/retorno-login/retorno-login",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "trocar-senha",
+        "alvo": "./paginas/acesso/trocar-senha",
+        "guardas": "exigirSessaoParaTrocarSenha",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "inicio",
+        "alvo": "./paginas/inicio/inicio",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": ":area",
+        "alvo": "./paginas/funis/funis.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": ":funilId",
+        "alvo": "—",
+        "guardas": "redirecionarFunilPorId",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "atendimento",
+        "alvo": "./paginas/atendimento/atendimento.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "bi",
+        "alvo": "./paginas/bi/bi.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "chat",
+        "alvo": "./paginas/chat/chat.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "disparos",
+        "alvo": "./paginas/disparos/disparos.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "chatbot",
+        "alvo": "./paginas/chatbot/chatbot.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "prospeccao",
+        "alvo": "redireciona para /chatbot/prospeccao",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "prospeccao/:id",
+        "alvo": "redireciona para /chatbot/prospeccao/:id",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "automacoes",
+        "alvo": "redireciona para /chatbot/automacoes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "automacoes/nova",
+        "alvo": "redireciona para /chatbot/automacoes/nova",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "automacoes/:id",
+        "alvo": "redireciona para /chatbot/automacoes/:id",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "contatos",
+        "alvo": "./paginas/contatos/contatos.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "empresas",
+        "alvo": "./paginas/contatos/contatos.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "atividades",
+        "alvo": "./paginas/atividades/atividades.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "agenda",
+        "alvo": "./paginas/agenda/agenda.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "financeiro",
+        "alvo": "redireciona para /bi/financeiro/contratos",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "financeiro/indicadores",
+        "alvo": "redireciona para /bi/financeiro",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "financeiro/:secao",
+        "alvo": "redireciona para /bi/financeiro/:secao",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "financeiro/:secao/:id",
+        "alvo": "redireciona para /bi/financeiro/:secao/:id",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "configuracoes",
+        "alvo": "—",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "integracoes",
+        "alvo": "./paginas/integracoes/integracoes.routes",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "administracao/usuarios",
+        "alvo": "redireciona para /configuracoes/usuarios",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "administracao/ia",
+        "alvo": "redireciona para /configuracoes/duvidas",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "administracao",
+        "alvo": "redireciona para /configuracoes/auditoria",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "administracao/:secao",
+        "alvo": "redireciona para /configuracoes/:secao",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "sem-acesso",
+        "alvo": "./layout/sem-acesso",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "**",
+        "alvo": "./paginas/nao-encontrada/nao-encontrada",
+        "guardas": "",
+        "arquivo": "src/app/app.routes.ts"
+      },
+      {
+        "caminho": "inicio",
+        "alvo": "PaginaFalsa",
+        "guardas": "",
+        "arquivo": "src/app/layout/casca.spec.ts"
+      },
+      {
+        "caminho": "atendimento",
+        "alvo": "PaginaFalsa",
+        "guardas": "",
+        "arquivo": "src/app/layout/casca.spec.ts"
+      },
+      {
+        "caminho": "lenta",
+        "alvo": "PaginaFalsa",
+        "guardas": "() => esperar(ATRASO_PROGRESSO_MS * 3).then(() => true)",
+        "arquivo": "src/app/layout/casca.spec.ts"
+      },
+      {
+        "caminho": "**",
+        "alvo": "PaginaFalsa",
+        "guardas": "",
+        "arquivo": "src/app/layout/casca.spec.ts"
+      },
+      {
+        "caminho": "entrar",
+        "alvo": "Pagina",
+        "guardas": "apenasVisitante",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts"
+      },
+      {
+        "caminho": "trocar-senha",
+        "alvo": "Pagina",
+        "guardas": "",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts"
+      },
+      {
+        "caminho": "inicio",
+        "alvo": "Pagina",
+        "guardas": "",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts"
+      },
+      {
+        "caminho": "sem-acesso",
+        "alvo": "Pagina",
+        "guardas": "",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts"
+      },
+      {
+        "caminho": ":area",
+        "alvo": "Pagina",
+        "guardas": "",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts"
+      },
+      {
+        "caminho": ":funilId",
+        "alvo": "—",
+        "guardas": "redirecionarFunilPorId",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts"
+      },
+      {
+        "caminho": "configuracoes/usuarios",
+        "alvo": "Pagina",
+        "guardas": "exigirPermissao((p) => p.gerenciarUsuarios)",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts"
+      },
+      {
+        "caminho": "configuracoes/equipe",
+        "alvo": "Pagina",
+        "guardas": "exigirPapel('C_LEVEL', 'LIDER')",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts"
+      },
+      {
+        "caminho": "integracoes",
+        "alvo": "Pagina",
+        "guardas": "",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts"
+      },
+      {
+        "caminho": "**",
+        "alvo": "Pagina",
+        "guardas": "",
+        "arquivo": "src/app/nucleo/sessao/guardas.spec.ts"
+      },
+      {
+        "caminho": "**",
+        "alvo": "PaginaDestino",
+        "guardas": "",
+        "arquivo": "src/app/paginas/acesso/acesso-de-teste.ts"
+      },
+      {
+        "caminho": ":ligacaoId",
+        "alvo": "./ligacao-aberta",
+        "guardas": "",
+        "arquivo": "src/app/paginas/atendimento/atendimento.routes.ts"
+      },
+      {
+        "caminho": ":conversaId",
+        "alvo": "./conversa",
+        "guardas": "",
+        "arquivo": "src/app/paginas/atendimento/atendimento.routes.ts"
+      },
+      {
+        "caminho": "analises",
+        "alvo": "./analise/historico-analises",
+        "guardas": "exigirPapel('ADMIN')",
+        "arquivo": "src/app/paginas/bi/bi.routes.ts"
+      },
+      {
+        "caminho": "indicadores",
+        "alvo": "./indicadores/indicadores",
+        "guardas": "",
+        "arquivo": "src/app/paginas/bi/bi.routes.ts"
+      },
+      {
+        "caminho": "indicadores/:id",
+        "alvo": "./indicadores/indicadores",
+        "guardas": "",
+        "arquivo": "src/app/paginas/bi/bi.routes.ts"
+      },
+      {
+        "caminho": "contratos",
+        "alvo": "../financeiro/contratos",
+        "guardas": "exigirPermissao((_p, perfil) => podeVerFinanceiro(perfil.usuario))",
+        "arquivo": "src/app/paginas/bi/bi.routes.ts"
+      },
+      {
+        "caminho": "contratos/novo",
+        "alvo": "../financeiro/contrato-novo",
+        "guardas": "exigirPermissao((_p, perfil) => ehCarteiraDeCs(perfil.usuario))",
+        "arquivo": "src/app/paginas/bi/bi.routes.ts"
+      },
+      {
+        "caminho": "contratos/:id",
+        "alvo": "../financeiro/contrato-detalhe",
+        "guardas": "exigirPermissao((_p, perfil) => podeVerFinanceiro(perfil.usuario))",
+        "arquivo": "src/app/paginas/bi/bi.routes.ts"
+      },
+      {
+        "caminho": "parcelas",
+        "alvo": "../financeiro/parcelas",
+        "guardas": "exigirPermissao((_p, perfil) => podeVerFinanceiro(perfil.usuario))",
+        "arquivo": "src/app/paginas/bi/bi.routes.ts"
+      },
+      {
+        "caminho": ":aba",
+        "alvo": "../financeiro/regua",
+        "guardas": "",
+        "arquivo": "src/app/paginas/bi/bi.routes.ts"
+      },
+      {
+        "caminho": ":painel",
+        "alvo": "./bi",
+        "guardas": "",
+        "arquivo": "src/app/paginas/bi/bi.routes.ts"
+      },
+      {
+        "caminho": "pessoa/:usuarioId",
+        "alvo": "—",
+        "guardas": "abrirDiretaComPessoa",
+        "arquivo": "src/app/paginas/chat/chat.routes.ts"
+      },
+      {
+        "caminho": "negocio/:funilId/:negocioId",
+        "alvo": "—",
+        "guardas": "abrirNegocio",
+        "arquivo": "src/app/paginas/chat/chat.routes.ts"
+      },
+      {
+        "caminho": "novo",
+        "alvo": "./novo-fluxo",
+        "guardas": "",
+        "arquivo": "src/app/paginas/chatbot/chatbot.routes.ts"
+      },
+      {
+        "caminho": "automacoes/nova",
+        "alvo": "../automacoes/editor-automacao",
+        "guardas": "",
+        "arquivo": "src/app/paginas/chatbot/chatbot.routes.ts"
+      },
+      {
+        "caminho": "automacoes/:id",
+        "alvo": "../automacoes/editor-automacao",
+        "guardas": "",
+        "arquivo": "src/app/paginas/chatbot/chatbot.routes.ts"
+      },
+      {
+        "caminho": "prospeccao/:id",
+        "alvo": "../prospeccao/detalhe-prospeccao",
+        "guardas": "",
+        "arquivo": "src/app/paginas/chatbot/chatbot.routes.ts"
+      },
+      {
+        "caminho": "prospeccao",
+        "alvo": "../prospeccao/prospeccao",
+        "guardas": "",
+        "arquivo": "src/app/paginas/chatbot/chatbot.routes.ts"
+      },
+      {
+        "caminho": "automacoes",
+        "alvo": "../automacoes/automacoes",
+        "guardas": "",
+        "arquivo": "src/app/paginas/chatbot/chatbot.routes.ts"
+      },
+      {
+        "caminho": ":id",
+        "alvo": "./editor-fluxo",
+        "guardas": "",
+        "arquivo": "src/app/paginas/chatbot/chatbot.routes.ts"
+      },
+      {
+        "caminho": "filas",
+        "alvo": "./filas",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/atendimento/atendimento.routes.ts"
+      },
+      {
+        "caminho": "horarios",
+        "alvo": "./horarios",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/atendimento/atendimento.routes.ts"
+      },
+      {
+        "caminho": "respostas",
+        "alvo": "./respostas-rapidas",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/atendimento/atendimento.routes.ts"
+      },
+      {
+        "caminho": "whatsapp/:id",
+        "alvo": "./whatsapp/detalhe-whatsapp",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/canais/canais.routes.ts"
+      },
+      {
+        "caminho": "whatsapp-oficial/novo",
+        "alvo": "./whatsapp-oficial/canal-oficial",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/canais/canais.routes.ts"
+      },
+      {
+        "caminho": "whatsapp-oficial/:id",
+        "alvo": "./whatsapp-oficial/canal-oficial",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/canais/canais.routes.ts"
+      },
+      {
+        "caminho": "site/novo",
+        "alvo": "./site/canal-site",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/canais/canais.routes.ts"
+      },
+      {
+        "caminho": "site/:id",
+        "alvo": "./site/canal-site",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/canais/canais.routes.ts"
+      },
+      {
+        "caminho": "email/novo",
+        "alvo": "./email/canal-email",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/canais/canais.routes.ts"
+      },
+      {
+        "caminho": "email/:id",
+        "alvo": "./email/canal-email",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/canais/canais.routes.ts"
+      },
+      {
+        "caminho": "meta/:id",
+        "alvo": "./meta/canal-meta",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/canais/canais.routes.ts"
+      },
+      {
+        "caminho": "agenda-google",
+        "alvo": "redireciona para perfil",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/configuracoes.routes.ts"
+      },
+      {
+        "caminho": "novo",
+        "alvo": "./funis/novo-funil",
+        "guardas": "exigirPermissao((_p, perfil) => podeCriarFunil(perfil.usuario))",
+        "arquivo": "src/app/paginas/configuracoes/configuracoes.routes.ts"
+      },
+      {
+        "caminho": ":id",
+        "alvo": "./funis/configurar-funil",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/configuracoes.routes.ts"
+      },
+      {
+        "caminho": "canais",
+        "alvo": "./canais-sdr",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/sdr/sdr.routes.ts"
+      },
+      {
+        "caminho": "persona",
+        "alvo": "./persona-sdr",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/sdr/sdr.routes.ts"
+      },
+      {
+        "caminho": "conhecimento",
+        "alvo": "./conhecimento-sdr",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/sdr/sdr.routes.ts"
+      },
+      {
+        "caminho": "criterios",
+        "alvo": "./criterios-sdr",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/sdr/sdr.routes.ts"
+      },
+      {
+        "caminho": "regras",
+        "alvo": "./regras-sdr",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/sdr/sdr.routes.ts"
+      },
+      {
+        "caminho": "follow-up",
+        "alvo": "./follow-up-sdr",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/sdr/sdr.routes.ts"
+      },
+      {
+        "caminho": "simulador",
+        "alvo": "./simulador-sdr",
+        "guardas": "",
+        "arquivo": "src/app/paginas/configuracoes/sdr/sdr.routes.ts"
+      },
+      {
+        "caminho": "importar",
+        "alvo": "./importar/importar",
+        "guardas": "exigirPermissao(podeImportarContatos)",
+        "arquivo": "src/app/paginas/contatos/contatos.routes.ts"
+      },
+      {
+        "caminho": ":id",
+        "alvo": "./detalhe-contato",
+        "guardas": "",
+        "arquivo": "src/app/paginas/contatos/contatos.routes.ts"
+      },
+      {
+        "caminho": ":id",
+        "alvo": "./detalhe-empresa",
+        "guardas": "",
+        "arquivo": "src/app/paginas/contatos/contatos.routes.ts"
+      },
+      {
+        "caminho": "novo",
+        "alvo": "./disparo-novo",
+        "guardas": "",
+        "arquivo": "src/app/paginas/disparos/disparos.routes.ts"
+      },
+      {
+        "caminho": ":id/editar",
+        "alvo": "./disparo-novo",
+        "guardas": "",
+        "arquivo": "src/app/paginas/disparos/disparos.routes.ts"
+      },
+      {
+        "caminho": ":id",
+        "alvo": "./detalhe-disparo",
+        "guardas": "",
+        "arquivo": "src/app/paginas/disparos/disparos.routes.ts"
+      },
+      {
+        "caminho": "entrada",
+        "alvo": "—",
+        "guardas": "redirecionar(() => '/integracoes/aplicativos')",
+        "arquivo": "src/app/paginas/integracoes/integracoes.routes.ts"
+      },
+      {
+        "caminho": "aplicativos",
+        "alvo": "./aplicativos",
+        "guardas": "",
+        "arquivo": "src/app/paginas/integracoes/integracoes.routes.ts"
+      },
+      {
+        "caminho": "historico",
+        "alvo": "./historico",
+        "guardas": "",
+        "arquivo": "src/app/paginas/integracoes/integracoes.routes.ts"
+      },
+      {
+        "caminho": "3c-plus",
+        "alvo": "./tresc-plus",
+        "guardas": "",
+        "arquivo": "src/app/paginas/integracoes/integracoes.routes.ts"
+      },
+      {
+        "caminho": "saida",
+        "alvo": "./webhooks-saida",
+        "guardas": "",
+        "arquivo": "src/app/paginas/integracoes/integracoes.routes.ts"
+      }
+    ],
+    "chamadasHttp": [
+      {
+        "metodo": "POST",
+        "url": "/webhooks/brl-crm",
+        "arquivo": "src/app/paginas/integracoes/exemplos.ts"
+      },
+      {
+        "metodo": "POST",
+        "url": "/webhooks/brl-crm",
+        "arquivo": "src/app/paginas/integracoes/exemplos.ts"
+      }
+    ],
+    "variaveisDeAmbiente": [
+      "CRM_WEBHOOK_SEGREDO"
+    ],
     "testes": [
-      "src/app/app.spec.ts"
+      "src/app/app.routes.spec.ts",
+      "src/app/app.spec.ts",
+      "src/app/layout/ajuda/ajuda.api.spec.ts",
+      "src/app/layout/ajuda/ajuda.spec.ts",
+      "src/app/layout/ajuda/markdown.spec.ts",
+      "src/app/layout/ajuda/numero-chamado.spec.ts",
+      "src/app/layout/barra-superior.spec.ts",
+      "src/app/layout/casca.spec.ts",
+      "src/app/layout/chat-topo.spec.ts",
+      "src/app/layout/confirmacao.spec.ts",
+      "src/app/layout/estado-casca.spec.ts",
+      "src/app/layout/faixa-pwa.spec.ts",
+      "src/app/layout/indicador-conexao.spec.ts",
+      "src/app/layout/ligacao/aviso-toque.spec.ts",
+      "src/app/layout/ligacao/barra-ligacao.spec.ts",
+      "src/app/layout/ligacao/botao-ligar.spec.ts",
+      "src/app/layout/menu-conta.spec.ts",
+      "src/app/layout/menu-lateral.spec.ts",
+      "src/app/layout/navegacao-inferior.spec.ts",
+      "src/app/layout/notificacoes.spec.ts",
+      "src/app/layout/tresc-plus/aviso-recebida.spec.ts",
+      "src/app/layout/tresc-plus/barra-ligacao-tresc.spec.ts",
+      "src/app/layout/tresc-plus/botao-ligar-tresc.spec.ts",
+      "src/app/layout/tresc-plus/modal-qualificacao.spec.ts",
+      "src/app/layout/tresc-plus/painel-agente.spec.ts",
+      "src/app/layout/whatsapp/botao-whatsapp.spec.ts",
+      "src/app/layout/whatsapp/nova-conversa-whatsapp.spec.ts",
+      "src/app/nucleo/api/api.spec.ts",
+      "src/app/nucleo/api/erro-api.spec.ts",
+      "src/app/nucleo/api/interceptor-erros.spec.ts",
+      "src/app/nucleo/atalhos/atalhos.spec.ts",
+      "src/app/nucleo/avisos.service.spec.ts",
+      "src/app/nucleo/copiar.spec.ts",
+      "src/app/nucleo/formatos.spec.ts",
+      "src/app/nucleo/ligacoes/audio-pcm.spec.ts",
+      "src/app/nucleo/ligacoes/gravador.spec.ts",
+      "src/app/nucleo/ligacoes/ligacao.service.spec.ts",
+      "src/app/nucleo/ligacoes/ligacoes.textos.spec.ts",
+      "src/app/nucleo/ligacoes/sessao-audio-pcm.spec.ts",
+      "src/app/nucleo/ligacoes/sessao-webrtc.spec.ts",
+      "src/app/nucleo/ligacoes/toque.spec.ts",
+      "src/app/nucleo/local/api-local.spec.ts",
+      "src/app/nucleo/navegacao.spec.ts",
+      "src/app/nucleo/notificacoes.service.spec.ts",
+      "src/app/nucleo/papeis.spec.ts",
+      "src/app/nucleo/preload.spec.ts",
+      "src/app/nucleo/pwa/pwa.spec.ts",
+      "src/app/nucleo/recarga.spec.ts",
+      "src/app/nucleo/saude.service.spec.ts",
+      "src/app/nucleo/sdr/cartao-qualificacao.spec.ts",
+      "src/app/nucleo/sdr/sdr-componentes.spec.ts",
+      "src/app/nucleo/sdr/sdr.api.spec.ts",
+      "src/app/nucleo/sdr/sdr.apresentacao.spec.ts",
+      "src/app/nucleo/sessao/guardas.spec.ts",
+      "src/app/nucleo/sessao/perfil.spec.ts",
+      "src/app/nucleo/sessao/sessao.service.spec.ts",
+      "src/app/nucleo/setores/setores.service.spec.ts",
+      "src/app/nucleo/tema.service.spec.ts",
+      "src/app/nucleo/tempo-real/tempo-real.service.spec.ts",
+      "src/app/nucleo/tresc-plus/tresc-plus.service.spec.ts",
+      "src/app/paginas/acesso/entrar.spec.ts",
+      "src/app/paginas/acesso/esqueci-senha.spec.ts",
+      "src/app/paginas/acesso/senha-por-link.spec.ts",
+      "src/app/paginas/acesso/senha.spec.ts",
+      "src/app/paginas/acesso/trocar-senha.spec.ts",
+      "src/app/paginas/administracao/administracao.spec.ts",
+      "src/app/paginas/administracao/auditoria.spec.ts",
+      "src/app/paginas/administracao/duvidas/duvidas.spec.ts",
+      "src/app/paginas/administracao/logs-tecnicos.spec.ts",
+      "src/app/paginas/administracao/saude/saude.spec.ts",
+      "src/app/paginas/agenda/agenda-calculo.spec.ts",
+      "src/app/paginas/agenda/agenda.spec.ts",
+      "src/app/paginas/agenda/conflitos.spec.ts",
+      "src/app/paginas/agenda-google/agenda-google.tipos.spec.ts",
+      "src/app/paginas/agenda-google/bloco-meet.spec.ts",
+      "src/app/paginas/agenda-google/cartao-agenda-google.spec.ts",
+      "src/app/paginas/agenda-google/conexoes-google.spec.ts",
+      "src/app/paginas/agenda-google/opcoes-meet.spec.ts",
+      "src/app/paginas/atendimento/apresentacao.spec.ts",
+      "src/app/paginas/atendimento/atendimento.spec.ts",
+      "src/app/paginas/atendimento/conversa.spec.ts",
+      "src/app/paginas/atendimento/estado-atendimento.spec.ts",
+      "src/app/paginas/atendimento/ligacao-aberta.spec.ts",
+      "src/app/paginas/atendimento/ligacoes/historico.logica.spec.ts",
+      "src/app/paginas/atendimento/ligacoes/nova-ligacao.spec.ts",
+      "src/app/paginas/atendimento/ligacoes/pagina-ligacoes.spec.ts",
+      "src/app/paginas/atendimento/lista-conversas.spec.ts",
+      "src/app/paginas/atendimento/novo-atendimento.spec.ts",
+      "src/app/paginas/atendimento/painel-ligacao/painel-ligacao.logica.spec.ts",
+      "src/app/paginas/atendimento/painel-ligacao/painel-ligacao.spec.ts",
+      "src/app/paginas/atendimento/seletor-template.spec.ts",
+      "src/app/paginas/atendimento/templates.spec.ts",
+      "src/app/paginas/atividades/atividades.spec.ts",
+      "src/app/paginas/atividades/interpretar-titulo.spec.ts",
+      "src/app/paginas/atividades/resultado-reuniao.spec.ts",
+      "src/app/paginas/automacoes/automacoes.api.spec.ts",
+      "src/app/paginas/automacoes/automacoes.spec.ts",
+      "src/app/paginas/automacoes/conversao.spec.ts",
+      "src/app/paginas/automacoes/passos-automacao.spec.ts",
+      "src/app/paginas/bi/analise/analise-modal.spec.ts",
+      "src/app/paginas/bi/analise/analise.api.spec.ts",
+      "src/app/paginas/bi/analise/analise.sse.spec.ts",
+      "src/app/paginas/bi/analise/historico-analises.spec.ts",
+      "src/app/paginas/bi/analise/periodo.spec.ts",
+      "src/app/paginas/bi/analise/resultado-analise.spec.ts",
+      "src/app/paginas/bi/bi.formatos.spec.ts",
+      "src/app/paginas/bi/bi.graficos.spec.ts",
+      "src/app/paginas/bi/bi.spec.ts",
+      "src/app/paginas/bi/indicadores/compartilhar-painel.spec.ts",
+      "src/app/paginas/bi/indicadores/editor-painel.spec.ts",
+      "src/app/paginas/bi/indicadores/indicadores.formatos.spec.ts",
+      "src/app/paginas/bi/indicadores/indicadores.spec.ts",
+      "src/app/paginas/bi/indicadores/widget-indicador.spec.ts",
+      "src/app/paginas/chat/canal.spec.ts",
+      "src/app/paginas/chat/chat.spec.ts",
+      "src/app/paginas/chat/chat.tipos.spec.ts",
+      "src/app/paginas/chat/composicao.spec.ts",
+      "src/app/paginas/chat/detalhes-canal.spec.ts",
+      "src/app/paginas/chat/lista-canais.spec.ts",
+      "src/app/paginas/chat/novo-grupo.spec.ts",
+      "src/app/paginas/chatbot/arvore-passos.spec.ts",
+      "src/app/paginas/chatbot/chatbot.spec.ts",
+      "src/app/paginas/chatbot/contexto-editor.spec.ts",
+      "src/app/paginas/chatbot/definicao.spec.ts",
+      "src/app/paginas/configuracoes/apps-de-login/apps-de-login.spec.ts",
+      "src/app/paginas/configuracoes/assistente-config.spec.ts",
+      "src/app/paginas/configuracoes/atendimento/apresentacao.spec.ts",
+      "src/app/paginas/configuracoes/atendimento/filas.spec.ts",
+      "src/app/paginas/configuracoes/atendimento/horarios.spec.ts",
+      "src/app/paginas/configuracoes/atendimento/respostas-rapidas.spec.ts",
+      "src/app/paginas/configuracoes/canais/apresentacao.spec.ts",
+      "src/app/paginas/configuracoes/canais/canais.spec.ts",
+      "src/app/paginas/configuracoes/canais/email/canal-email.spec.ts",
+      "src/app/paginas/configuracoes/canais/meta/canal-meta.spec.ts",
+      "src/app/paginas/configuracoes/canais/site/canal-site.spec.ts",
+      "src/app/paginas/configuracoes/canais/whatsapp/detalhe-whatsapp.spec.ts",
+      "src/app/paginas/configuracoes/canais/whatsapp-oficial/canal-oficial.spec.ts",
+      "src/app/paginas/configuracoes/canais/whatsapp-oficial/ligacoes-canal.spec.ts",
+      "src/app/paginas/configuracoes/cartao-dois-fatores.spec.ts",
+      "src/app/paginas/configuracoes/conectar-3c.spec.ts",
+      "src/app/paginas/configuracoes/configuracoes.spec.ts",
+      "src/app/paginas/configuracoes/desligar-usuario.spec.ts",
+      "src/app/paginas/configuracoes/disparos-config.spec.ts",
+      "src/app/paginas/configuracoes/distribuicao.spec.ts",
+      "src/app/paginas/configuracoes/formulario-usuario.spec.ts",
+      "src/app/paginas/configuracoes/funis/configurar-funil.spec.ts",
+      "src/app/paginas/configuracoes/funis/editor-de-acessos.spec.ts",
+      "src/app/paginas/configuracoes/funis/funis-config.spec.ts",
+      "src/app/paginas/configuracoes/funis/novo-funil.spec.ts",
+      "src/app/paginas/configuracoes/hierarquia.spec.ts",
+      "src/app/paginas/configuracoes/horario-de-trabalho.spec.ts",
+      "src/app/paginas/configuracoes/meu-perfil.spec.ts",
+      "src/app/paginas/configuracoes/minha-equipe.spec.ts",
+      "src/app/paginas/configuracoes/passagens.spec.ts",
+      "src/app/paginas/configuracoes/preferencias-push.spec.ts",
+      "src/app/paginas/configuracoes/reativar-usuario.spec.ts",
+      "src/app/paginas/configuracoes/rodizio.spec.ts",
+      "src/app/paginas/configuracoes/sdr/follow-up.spec.ts",
+      "src/app/paginas/configuracoes/sdr/importar-pacote-sdr.spec.ts",
+      "src/app/paginas/configuracoes/sdr/regras-prospeccao.spec.ts",
+      "src/app/paginas/configuracoes/sdr/sdr.spec.ts",
+      "src/app/paginas/configuracoes/senha-temporaria.spec.ts",
+      "src/app/paginas/configuracoes/setores-acessos.spec.ts",
+      "src/app/paginas/configuracoes/setores-formulario.spec.ts",
+      "src/app/paginas/configuracoes/setores.spec.ts",
+      "src/app/paginas/configuracoes/usuarios.spec.ts",
+      "src/app/paginas/contatos/campos.spec.ts",
+      "src/app/paginas/contatos/contatos.spec.ts",
+      "src/app/paginas/contatos/contatos.tipos.spec.ts",
+      "src/app/paginas/contatos/detalhe-contato.spec.ts",
+      "src/app/paginas/contatos/detalhe-empresa.spec.ts",
+      "src/app/paginas/contatos/formulario-contato.spec.ts",
+      "src/app/paginas/contatos/importar/conferencia-funis.spec.ts",
+      "src/app/paginas/contatos/importar/importar.spec.ts",
+      "src/app/paginas/contatos/importar/importar.tipos.spec.ts",
+      "src/app/paginas/contatos/linha-do-tempo.spec.ts",
+      "src/app/paginas/contatos/negocios-relacionados.spec.ts",
+      "src/app/paginas/design-system/design-system.spec.ts",
+      "src/app/paginas/design-system/fundamentos.spec.ts",
+      "src/app/paginas/disparos/assistente.spec.ts",
+      "src/app/paginas/disparos/conversao.spec.ts",
+      "src/app/paginas/disparos/detalhe-disparo.spec.ts",
+      "src/app/paginas/disparos/disparo-novo.spec.ts",
+      "src/app/paginas/disparos/disparos.spec.ts",
+      "src/app/paginas/disparos/disparos.tipos.spec.ts",
+      "src/app/paginas/em-breve/em-breve.spec.ts",
+      "src/app/paginas/financeiro/financeiro.spec.ts",
+      "src/app/paginas/funis/barra-acoes-massa.spec.ts",
+      "src/app/paginas/funis/cartao-negocio.spec.ts",
+      "src/app/paginas/funis/cliente-negocio.spec.ts",
+      "src/app/paginas/funis/configurar-etapas.spec.ts",
+      "src/app/paginas/funis/detalhe-negocio.spec.ts",
+      "src/app/paginas/funis/escolher-responsavel.spec.ts",
+      "src/app/paginas/funis/estado-quadro.spec.ts",
+      "src/app/paginas/funis/linha-do-tempo-negocio.spec.ts",
+      "src/app/paginas/funis/modal-discador.spec.ts",
+      "src/app/paginas/funis/motivo-perda.spec.ts",
+      "src/app/paginas/funis/nivel-funil.spec.ts",
+      "src/app/paginas/funis/novo-negocio.spec.ts",
+      "src/app/paginas/funis/primeiro-atendimento.spec.ts",
+      "src/app/paginas/funis/quadro.spec.ts",
+      "src/app/paginas/funis/regras-funil.spec.ts",
+      "src/app/paginas/funis/regras-funis.spec.ts",
+      "src/app/paginas/inicio/dados-exemplo.spec.ts",
+      "src/app/paginas/inicio/indicadores.spec.ts",
+      "src/app/paginas/inicio/inicio.spec.ts",
+      "src/app/paginas/inicio/metricas-jornada.spec.ts",
+      "src/app/paginas/inicio/status-sistema.spec.ts",
+      "src/app/paginas/integracoes/aplicativos.spec.ts",
+      "src/app/paginas/integracoes/assistente-aplicativo-login.spec.ts",
+      "src/app/paginas/integracoes/assistente-aplicativo.spec.ts",
+      "src/app/paginas/integracoes/entregas.spec.ts",
+      "src/app/paginas/integracoes/eventos.tipos.spec.ts",
+      "src/app/paginas/integracoes/facebook.tipos.spec.ts",
+      "src/app/paginas/integracoes/formulario-saida.spec.ts",
+      "src/app/paginas/integracoes/historico.spec.ts",
+      "src/app/paginas/integracoes/integracoes-do-funil.spec.ts",
+      "src/app/paginas/integracoes/integracoes.spec.ts",
+      "src/app/paginas/integracoes/login/login-janela.spec.ts",
+      "src/app/paginas/integracoes/passo-conexao-facebook.spec.ts",
+      "src/app/paginas/integracoes/passo-conta-login.spec.ts",
+      "src/app/paginas/integracoes/recebimentos.spec.ts",
+      "src/app/paginas/integracoes/tabela-de-eventos.spec.ts",
+      "src/app/paginas/integracoes/tipos.spec.ts",
+      "src/app/paginas/integracoes/tresc-plus.spec.ts",
+      "src/app/paginas/integracoes/webhooks-saida.spec.ts",
+      "src/app/paginas/nao-encontrada/nao-encontrada.spec.ts",
+      "src/app/paginas/prospeccao/janela-prospeccao.spec.ts",
+      "src/app/paginas/prospeccao/prospeccao.spec.ts",
+      "src/app/paginas/prospeccao/prospeccao.tipos.spec.ts",
+      "src/app/paginas/retorno-login/retorno-login.spec.ts",
+      "src/app/ui/abas/abas.spec.ts",
+      "src/app/ui/alternador/alternador.spec.ts",
+      "src/app/ui/alternador-tema/alternador-tema.spec.ts",
+      "src/app/ui/area-texto/area-texto.spec.ts",
+      "src/app/ui/avatar/avatar.spec.ts",
+      "src/app/ui/avisos/avisos.spec.ts",
+      "src/app/ui/barra-funil/barra-funil.spec.ts",
+      "src/app/ui/botao/botao.spec.ts",
+      "src/app/ui/botao-icone/botao-icone.spec.ts",
+      "src/app/ui/caixa-selecao/caixa-selecao.spec.ts",
+      "src/app/ui/campo/mensagens-erro.spec.ts",
+      "src/app/ui/campo-busca/campo-busca.spec.ts",
+      "src/app/ui/campo-data/campo-data.spec.ts",
+      "src/app/ui/campo-senha/autopreenchimento.spec.ts",
+      "src/app/ui/campo-senha/campo-senha.spec.ts",
+      "src/app/ui/campo-texto/campo-texto.spec.ts",
+      "src/app/ui/cartao/cartao.spec.ts",
+      "src/app/ui/chip/chip.spec.ts",
+      "src/app/ui/construtor-segmento/construtor-segmento.spec.ts",
+      "src/app/ui/deslizante/deslizante.spec.ts",
+      "src/app/ui/dica/dica.spec.ts",
+      "src/app/ui/editor-modelo/editor-modelo.spec.ts",
+      "src/app/ui/editor-passos/editor-passos.spec.ts",
+      "src/app/ui/editor-passos/passos.spec.ts",
+      "src/app/ui/esqueleto/esqueleto.spec.ts",
+      "src/app/ui/estado-vazio/estado-vazio.spec.ts",
+      "src/app/ui/filtro-suspenso/filtro-suspenso.spec.ts",
+      "src/app/ui/filtros-pilula/filtros-pilula.spec.ts",
+      "src/app/ui/grafico/grafico.spec.ts",
+      "src/app/ui/grupo-opcoes/grupo-opcoes.spec.ts",
+      "src/app/ui/indicador/indicador.spec.ts",
+      "src/app/ui/legenda/legenda.spec.ts",
+      "src/app/ui/logo/logo.spec.ts",
+      "src/app/ui/mensagens/bolha-mensagem.spec.ts",
+      "src/app/ui/mensagens/compositor.spec.ts",
+      "src/app/ui/mensagens/digitando.spec.ts",
+      "src/app/ui/mensagens/estrategia-altura-variavel.spec.ts",
+      "src/app/ui/mensagens/gravador-audio.spec.ts",
+      "src/app/ui/mensagens/lista-mensagens.spec.ts",
+      "src/app/ui/mensagens/mensagens.spec.ts",
+      "src/app/ui/mensagens/player-audio.spec.ts",
+      "src/app/ui/mensagens/previa-anexo.spec.ts",
+      "src/app/ui/mensagens/separador-data.spec.ts",
+      "src/app/ui/mensagens/status-entrega.spec.ts",
+      "src/app/ui/menu-acoes/menu-acoes.spec.ts",
+      "src/app/ui/modal/modal.spec.ts",
+      "src/app/ui/paginacao/paginacao.spec.ts",
+      "src/app/ui/painel-lateral/painel-lateral.spec.ts",
+      "src/app/ui/pilha-avatares/pilha-avatares.spec.ts",
+      "src/app/ui/pilulas-rota/pilulas-rota.spec.ts",
+      "src/app/ui/seletor/seletor.spec.ts",
+      "src/app/ui/seletor-agenda/seletor-agenda.spec.ts",
+      "src/app/ui/seletor-janela-envio/seletor-janela-envio.spec.ts",
+      "src/app/ui/selo/selo.spec.ts",
+      "src/app/ui/tabela/tabela.spec.ts",
+      "src/app/ui/tipos.spec.ts",
+      "src/app/ui/zona-soltar/zona-soltar.spec.ts"
     ],
     "git": {
       "repositorio": true,
-      "head": "e5e8dc8441442470d796fc250e93485122f7b9d1",
-      "headCurto": "e5e8dc8",
-      "branch": "dev",
-      "remoto": "https://github.com/GitBRL/crmbrl.git",
+      "head": "14b91f78cfa169ce9c518fb6f873a11baee2cde7",
+      "headCurto": "14b91f7",
+      "branch": "vitrine",
+      "remoto": "https://github.com/syluxTI/crm.git",
       "sujo": true,
-      "totalDeCommits": 2
+      "totalDeCommits": 3
     }
   }
 }

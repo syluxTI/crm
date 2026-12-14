@@ -75,7 +75,7 @@ const COLUNAS: readonly ColunaTabela[] = [
   { id: 'promessa', rotulo: 'Promessa' },
 ];
 
-/** Parcelas a receber (`/financeiro/parcelas`): filtros, totais, baixa pelo painel e exportação. */
+/** Parcelas a receber (`/bi/financeiro/parcelas`): filtros, totais, baixa pelo painel e exportação. */
 @Component({
   selector: 'app-parcelas',
   imports: [
@@ -107,7 +107,7 @@ const COLUNAS: readonly ColunaTabela[] = [
           <a
             appBotao
             variante="contorno"
-            routerLink="/financeiro/parcelas/importar"
+            routerLink="/bi/financeiro/parcelas/importar"
             [icone]="icones.importar"
           >
             Importar planilha

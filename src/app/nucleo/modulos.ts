@@ -50,6 +50,7 @@ export interface ModuloBase {
   readonly nota?: string;
   /** `true` quando a tela existe mas mostra dados de exemplo. */
   readonly exemplo?: boolean;
+  readonly foraDoMenu?: boolean;
 }
 
 export const GRUPOS: readonly GrupoNavegacao[] = [
@@ -205,6 +206,7 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
     rota: '/chat',
     grupo: 'relacionamento',
     papeis: TODOS,
+    foraDoMenu: true,
     status: 'pronto',
     fase: null,
     descricao: 'Converse com o time em tempo real, dentro do CRM.',
@@ -232,8 +234,9 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
   {
     id: 'prospeccao',
     rotulo: 'Prospecção com IA',
-    rota: '/prospeccao',
+    rota: '/chatbot/prospeccao',
     grupo: 'relacionamento',
+    foraDoMenu: true,
     // R31.27: o Admin e os líderes criam e acompanham; o C-level só acompanha.
     papeis: [...DIRECAO, 'LIDER'],
     status: 'pronto',
@@ -257,12 +260,14 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
     status: 'pronto',
     fase: null,
     descricao:
-      'Fluxos que recebem o cliente, fazem as primeiras perguntas e passam para uma pessoa.',
+      'Fluxos do chatbot, prospecção com IA e automações — tudo o que trabalha sozinho, num lugar só.',
     funcionalidades: [
       'Fluxos em passos, com perguntas e respostas',
       'Gatilhos por palavra, horário ou nova conversa',
       'Transferência para o atendimento com resumo',
       'Simulador para testar antes de publicar',
+      'Prospecção com IA: o SDR começa a conversa com contatos da base',
+      'Automações: gatilhos, ações, cadências e histórico de execuções',
     ],
   },
   {
@@ -274,7 +279,8 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
     papeis: TODOS,
     status: 'pronto',
     fase: null,
-    descricao: 'Métricas de Marketing, Comercial, CS, Atendimento e Financeiro num só painel.',
+    descricao:
+      'Métricas de Marketing, Comercial, CS, Atendimento e Financeiro num só painel — com os contratos, as parcelas e a régua de cobrança dentro do painel financeiro.',
     funcionalidades: [
       'Painéis por setor',
       'Filtros por período, equipe e pessoa',
@@ -285,8 +291,9 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
   {
     id: 'automacoes',
     rotulo: 'Automações',
-    rota: '/automacoes',
+    rota: '/chatbot/automacoes',
     grupo: 'gestao',
+    foraDoMenu: true,
     papeis: [...DIRECAO, 'LIDER'],
     status: 'pronto',
     fase: null,
@@ -301,8 +308,10 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
   {
     id: 'financeiro',
     rotulo: 'Financeiro',
-    rota: '/financeiro',
+    rota: '/bi/financeiro/contratos',
+    rotasRelacionadas: ['/bi/financeiro/parcelas', '/bi/financeiro/regua'],
     grupo: 'gestao',
+    foraDoMenu: true,
     // CS cuida da carteira; Comercial só consulta os contratos que ganhou (presos às chaves de base).
     papeis: [...DIRECAO, 'LIDER', 'MEMBRO'],
     acesso: (_permissoes, usuario) =>
@@ -365,8 +374,10 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
   {
     id: 'administracao',
     rotulo: 'Administração',
-    rota: '/administracao',
+    rota: '/configuracoes/auditoria',
+    rotasRelacionadas: ['/configuracoes/logs', '/configuracoes/duvidas', '/configuracoes/saude'],
     grupo: 'sistema',
+    foraDoMenu: true,
     // Auditoria: Admin e C-level; logs técnicos: só Admin (cada aba confere a sua).
     papeis: DIRECAO,
     acesso: (permissoes) => permissoes.verAuditoria || permissoes.verLogsTecnicos,
@@ -390,7 +401,7 @@ export const MODULOS_BASE: readonly ModuloBase[] = [
     papeis: ['ADMIN'],
     status: 'pronto',
     fase: null,
-    descricao: 'Cores, tipografia e componentes do amago, nos dois temas.',
+    descricao: 'Cores, tipografia e componentes do Aquiles, nos dois temas.',
     funcionalidades: [],
   },
 ];

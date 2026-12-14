@@ -5,7 +5,7 @@ import { formatarTempoRelativo } from '../../../nucleo/formatos';
 import { ROTULO_CATEGORIA, type TemaSemResposta } from '../../../layout/ajuda/ajuda.tipos';
 import { Botao } from '../../../ui/botao/botao';
 import { Cartao } from '../../../ui/cartao/cartao';
-import { CampoData } from '../../../ui/campo-data/campo-data';
+import { FiltroPeriodo } from '../filtro-periodo';
 import { EstadoVazio } from '../../../ui/estado-vazio/estado-vazio';
 import { CelulaTabela } from '../../../ui/tabela/celula-tabela';
 import { Tabela, type ColunaTabela } from '../../../ui/tabela/tabela';
@@ -28,15 +28,14 @@ const COLUNAS: readonly ColunaTabela[] = [
  */
 @Component({
   selector: 'app-temas-duvidas',
-  imports: [Botao, Cartao, CampoData, CelulaTabela, EstadoVazio, Tabela],
+  imports: [Botao, Cartao, FiltroPeriodo, CelulaTabela, EstadoVazio, Tabela],
   template: `
     <app-cartao
       titulo="Temas sem resposta"
       dica="Perguntas que o assistente não conseguiu resolver, ou que foram marcadas como não úteis, agrupadas pelo assunto. Os mais pedidos aparecem primeiro."
     >
       <div class="filtros__grade filtros__grade--curta">
-        <app-campo-data rotulo="De" [(valor)]="de" (valorChange)="carregar()" />
-        <app-campo-data rotulo="Até" [(valor)]="ate" (valorChange)="carregar()" />
+        <app-filtro-periodo [(de)]="de" [(ate)]="ate" (mudou)="carregar()" />
       </div>
       @if (erro(); as falha) {
         <app-estado-vazio

@@ -1,4 +1,4 @@
-# Design system — amago
+# Design system — Aquiles
 
 > **ATENÇÃO — a identidade visual mudou (dezembro de 2026).**
 >
@@ -30,7 +30,7 @@
 Todo valor de cor, raio, espaço ou tipografia usado em tela **vem de um token** — nada de
 hex solto em componente.
 
-> A marca é a da BRL (o produto se chama amago). O símbolo é monocromático (`--cor-logo`).
+> A marca é a da BRL (o produto se chama Aquiles). O símbolo é monocromático (`--cor-logo`).
 
 ---
 
@@ -113,7 +113,7 @@ branco sobre essas cores é proibido.
 | `--cor-sobre-erro`                                | `#000000`                                                                        | `#FFFFFF`            | Conteúdo sobre `--cor-erro` (contagem do botão-ícone)               |
 | `--cor-contorno-dado`                             | `transparent`                                                                    | `rgba(0,0,0,.45)`    | Contorno interno de 1px nos preenchimentos de dado (só no claro)    |
 | `--cor-contorno-controle`                         | `transparent`                                                                    | `--cor-borda-forte`  | Contorno do botão-ícone neutro e da aba inativa (só no claro)       |
-| `--cor-logo`                                      | `#FFFFFF`                                                                        | `#000000`            | Logo amago, sempre monocromático (§9)                             |
+| `--cor-logo`                                      | `#FFFFFF`                                                                        | `#000000`            | Logo Aquiles, sempre monocromático (§9)                             |
 | `--dado-1` · `--dado-2` · `--dado-3` · `--dado-4` | ciano · menta · lima · coral                                                     | iguais               | Séries de gráficos, nesta ordem                                     |
 | `--dado-2-gradiente`                              | `linear-gradient(90deg, #00E8B8 15%, #00F99B 55%, #46F86C 90%)`                  | igual                | Preenchimento da série 2 nas barras de funil (medido na referência) |
 | `--gradiente-dados`                               | `linear-gradient(90deg, #00BDF9, #00F99B 50%, #E5F900)`                          | igual                | Destaques de dado                                                   |
@@ -235,6 +235,20 @@ pílula de 44px —, a proporção medida nas pílulas "Layout"/"Customizing" da
 (a proposta inicial, −12px, deixava o círculo pequeno demais).
 
 ### 2.7 Elevação e o palco
+
+**Vidro líquido (13/12/2026).** O vidro não é só desfoque: as superfícies deformam o que
+está atrás delas. Dois filtros SVG ficam na casca (`layout/casca.html`) e entram por
+`backdrop-filter`: `#vidro-liquido` (desloca 38px pelo mapa de normais de
+`public/vidro/mapa-vidro.png`, com desfoque e saturação dentro do filtro) nas superfícies
+grandes e flutuantes — barra superior, cartão da casca, gaveta, menus, painéis suspensos,
+modal, painel lateral, balões e avisos — e `#vidro-liquido-sutil` (12px) nos controles:
+campos, abas, busca, pílulas de filtro e de rota. Em SCSS, use os mixins
+`m.vidro`, `m.vidro-flutuante`, `m.vidro-controle` e `m.distorcao`; onde o navegador não
+aceita filtro SVG em `backdrop-filter`, fica valendo `--vidro-blur` (ou
+`--vidro-blur-forte` / `--vidro-blur-leve`). Painéis flutuantes usam `--vidro-flutuante`
+(a cor flutuante com transparência) no lugar de `--cor-flutuante`, para o fundo aparecer
+sem comer o contraste do texto. Selos e chips levam só o desfoque leve — aparecem às
+dezenas numa lista e o filtro SVG custaria caro.
 
 - Tema escuro: quase sem sombra. A hierarquia vem do contraste entre `--cor-fundo` (preto)
   e as superfícies. Sombra só no que flutua (menus, modal, item arrastado):
@@ -420,6 +434,8 @@ Valores padrão entre parênteses. `[(x)]` indica ligação de duas vias (`model
 | `app-grupo-opcoes`                          | campo† · `[(valor)]` · `opcoes`* (`{ valor, rotulo, dica?, icone?, desabilitada? }[]`) · `disposicao` (`lista` \| `pilulas`) · `comparar` (`Object.is`)                                                                                                                                                                                                                                                  | `<app-grupo-opcoes rotulo="Tipo" disposicao="pilulas" [opcoes]="tipos" formControlName="tipo" />`                     |
 | `app-moldura-campo`                         | `rotulo`* · `paraId`* (id do controle) · `idDica` · `idErro` · `dica` · `erro` (mensagem pronta) · `ajuda` · `opcional` · `rotuloOculto`; o controle é projetado                                                                                                                                                                                                                                         | `<app-moldura-campo rotulo="Contato" [paraId]="id">…</app-moldura-campo>`                                             |
 | `app-filtros-pilula`                        | `opcoes`* (`{ id, rotulo, icone?, contagem?, desabilitada?, motivo? }[]`) · `rotulo`* · `multipla` · `[(selecionado)]` (id) · `[(selecionados)]` (ids, com `multipla`)                                                                                                                                                                                                                                   | `<app-filtros-pilula rotulo="Mostrar" [opcoes]="escopos" [(selecionado)]="escopo" />`                                 |
+| `app-filtro-suspenso`                       | `opcoes`* (as mesmas `OpcaoFiltro`) · `rotulo`* · `rotuloCurto` (o do gatilho) · `multipla` · `alinhamento` (`inicio` \| `fim`) · `textoVazio` (`Todos`) · `[(selecionado)]` (id) · `[(selecionados)]` (ids, com `multipla`)
+| `app-pilulas-rota`                          | `itens`* (`{ rota, rotulo, exato? }[]`) · `rotulo`* (nome da navegação) · `semRolagemAutomatica`
 | `app-tabela`                                | `rotulo`* · `colunas`* (`{ id, rotulo, ordenavel?, alinhar?, largura?, noCartao?, rotuloOculto? }[]`) · `linhas` · `chave` (`linha.id`) · `[(ordenacao)]` (`{ coluna, direcao }`) · `carregando` · `linhasEsqueleto` (5) · `densa` · `link` (linha → `routerLink`) · `clicavel` + `(abrir)` (a linha) · `colunaPrincipal` (a primeira); células com `ng-template[appCelula]`; vazio com `[tabela-vazio]` | `<app-tabela rotulo="Contatos" [colunas]="colunas" [linhas]="itens()" [link]="linkDoContato" />`                      |
 | `app-paginacao`                             | `total`* · `[(pagina)]` (1) · `[(porPagina)]` (20) · `opcoesPorPagina` · `rotulo` (`Paginação`)                                                                                                                                                                                                                                                                                                          | `<app-paginacao rotulo="Paginação dos contatos" [total]="total()" [(pagina)]="pagina" />`                             |
 | `app-esqueleto`                             | `forma` (`texto` \| `bloco` \| `pilula` \| `circulo`) · `largura` · `altura` · `linhas` (1)                                                                                                                                                                                                                                                                                                              | `<app-esqueleto forma="texto" [linhas]="2" largura="60%" />`                                                          |
@@ -491,6 +507,8 @@ vazio** com a frase e a ação que resolve; em erro, o mesmo estado com "Tentar 
 | Componente                                 | Anatomia e variantes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Filtros em pílula** `app-filtros-pilula` | Linha de botões em pílula (`aria-pressed`) num `role="group"` nomeado; o ligado fica **invertido**. Escolha única (`[(selecionado)]`) ou múltipla (`multipla`, `[(selecionados)]`). Ícone opcional num círculo e `contagem` num selo. Filtro indisponível para o papel continua visível, `aria-disabled`, com o `motivo` lido pelo leitor de tela e no `title` ("Só C-level e Admin veem todos."). No celular a linha rola na horizontal até a borda (`.rolagem-horizontal`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Filtro suspenso** `app-filtro-suspenso` | O mesmo filtro numa **caixa suspensa**, para telas com muitos grupos de filtro: a pílula-gatilho mostra o grupo (`rotuloCurto`) e o valor escolhido ("Tipos · Ligação +1", com a quantidade num selo) e fica **invertida** quando o filtro está valendo — na escolha única, a primeira opção é o estado neutro. O painel é um cartão `--cor-flutuante`, `--raio-lg`, sombra flutuante, abaixo do gatilho (alinhado pelo início ou pelo fim, `alinhamento`), com o nome do grupo, as opções em pílula de 44px (ícone, rótulo, `contagem` e o visto da escolha) e, na múltipla, "Limpar" no rodapé. Abre e fecha com animação: o painel entra com fade, sobe 8px e cresce de 0,96, e as opções aparecem em escada de 26 ms (na saída, tudo junto; com movimento reduzido, sem escada e sem deslocamento). Fechado, continua no DOM com `inert` — ninguém tabula para dentro. Escolha única fecha ao escolher; a múltipla fica aberta. Teclado: setas abrem e andam pelas opções, Home/End vão às pontas, Esc fecha e devolve o foco ao gatilho, Tab sai e fecha; clique fora fecha. Mesmas `OpcaoFiltro` das pílulas (ícone, contagem, `desabilitada` com `motivo`). |
+| **Pílulas de rota** `app-pilulas-rota` | O comutador de páginas de uma área (as seções de Configurações, as páginas do Chatbot, as seções do Financeiro dentro do BI): um link em pílula por seção num `role="navigation"` nomeado, a aberta **invertida** e com `aria-current="page"`. A linha rola na horizontal e é **arrastável** com o ponteiro (cursor `grab`/`grabbing`; o clique que termina um arrasto não navega; no toque vale a rolagem nativa). Ao abrir a tela e a cada troca, a pílula ativa é trazida para a área visível mexendo só no `scrollLeft` da linha. |
 | **Tabela** `app-tabela`                    | Cabeçalho em `--fonte-legenda` e texto suave, linhas de 56px (44px com `densa`, para auditoria e logs) separadas por `--cor-borda`; hover da linha em vidro com cantos `--raio-md`. Ordenação nas colunas `ordenavel`: botão no cabeçalho com setas (`aria-sort`), anunciada ("Ordenado por Nome, crescente"); a tela ordena (API ou memória) a partir de `[(ordenacao)]`. **Linha que abre**: com `link` (rota) ou `clicavel` + `(abrir)` (painel lateral), o conteúdo da coluna principal vira link/botão esticado sobre a linha inteira; Tab chega nele e Enter abre; outros botões da linha (menu "⋯") continuam clicáveis por cima. **Células** por `<ng-template appCelula="id" let-linha>`; sem modelo, mostra `linha[id]`. **Carregando**: linhas-esqueleto com larguras variadas, `aria-busy` e "Carregando…" num `role="status"`. **Vazia**: mostra o conteúdo projetado com `tabela-vazio`. **Contêiner estreito** (< 40rem, por container query, não pela janela): vira **lista de cartões** (`--raio-lg`, superfície-2): a coluna principal é o título, as outras viram "rótulo: valor" (`noCartao: 'ocultar'` esconde; `'titulo'` promove), e a ordenação passa a um seletor "Ordenar por" acima dos cartões. **Coluna fixa** (`fixa: true`, a de ações "⋯"): fica presa à borda direita quando a tabela rola na horizontal, com o fundo `--tabela-fundo` (padrão `--cor-fundo`; dentro de um cartão, defina a superfície dele). A rolagem é `position: relative`: nada posicionado na tabela (o texto oculto do cabeçalho, o link esticado) faz a página rolar. |
 | **Paginação** `app-paginacao`              | Para as listas `?pagina=&porPagina=`. "21–40 de 134" à esquerda, anterior/próxima em botões-ícone e as páginas em pílulas de 36px com reticências (1 … 4 5 6 … 12) no centro; a atual fica **invertida**, com `aria-current="page"`. Anterior/próxima nas pontas ficam `aria-disabled` (não perdem o foco). Com `opcoesPorPagina`, um seletor "Por página" à direita (muda `[(porPagina)]` e volta à página 1). Abaixo de 600px: só "Página 2 de 7" entre as setas. Listas por cursor (auditoria, logs) usam um botão "Carregar mais", não esta paginação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | **Esqueleto** `app-esqueleto`              | Forma do conteúdo em `--cor-superficie-3` com um brilho que atravessa três vezes e para (nenhuma animação passa de 5 s; com movimento reduzido, não começa). Formas `texto` (`linhas`, a última mais curta), `bloco` (raio `--raio-lg`, `altura`), `pilula` (44px) e `circulo` (avatar). Decorativo (`aria-hidden`): quem carrega marca o contêiner com `aria-busy="true"` e diz "Carregando…" num `role="status"`. Nunca um indicador girando sozinho no lugar do conteúdo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -723,7 +741,7 @@ empilham); mudanças de ordem e erros vão para `aria-live`/`role="alert"`; nada
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ [⋰ amago]                     (🔍 Buscar…)   (☾) (🔔•) (avatar ▾)         │ barra superior (fundo)
+│ [⋰ Aquiles]                     (🔍 Buscar…)   (☾) (🔔•) (avatar ▾)         │ barra superior (fundo)
 ├──────────────┬─────────────────────────────────────────────────────────────┤
 │ ┌──────────┐ │  Visão geral · outubro de 2026      [Compartilhar] [✦ IA] ◯◯◯+│
 │ │(●) Início│ │  [Jornada do cliente][Atendimento][Equipe]                  │
@@ -744,10 +762,19 @@ empilham); mudanças de ordem e erros vão para `aria-live`/`role="alert"`; nada
   nas bordas que escondem itens. O menu mostra só os módulos que o papel e as permissões de
   quem entrou acessam (os das próximas fases com o selo "em breve").
 - A navegação pode ser recolhida para só os círculos (com tooltip) — a escolha fica salva.
-- Atendimento e Chat da equipe mostram as não lidas (evento `nao-lidas` do tempo real) num
-  contador em `--cor-erro` (o mesmo da contagem do sino) ao lado do nome ("99+" acima de 99),
-  ou no canto do círculo com a navegação recolhida; o nome acessível do item diz quantas
-  ("Atendimento, 3 não lidas").
+- O Atendimento mostra as não lidas (evento `nao-lidas` do tempo real) num contador em
+  `--cor-erro` (o mesmo da contagem do sino) ao lado do nome ("99+" acima de 99), ou no canto
+  do círculo com a navegação recolhida; o nome acessível do item diz quantas ("Atendimento,
+  3 não lidas").
+- **Chat da equipe na barra superior** (`app-chat-topo`, ao lado do sino): botão-ícone com o
+  mesmo balão vermelho de não lidas e um painel suspenso com os canais — não lidos primeiro,
+  prévia da última mensagem, quando foi e "Abrir o chat" para a tela cheia. Esc, clique fora e
+  Tab para fora fecham; o foco volta ao botão. O item saiu do menu lateral (o módulo fica com
+  `foraDoMenu` em `nucleo/modulos.ts`, para a guarda de acesso e a busca continuarem valendo).
+- **Áreas que moram dentro de outras** (13/12/2026): Prospecção com IA e Automações são
+  páginas do Chatbot; Contratos, Parcelas e Régua de cobrança são seções do painel financeiro
+  do BI; Auditoria, Logs técnicos, Dúvidas à IA e Saúde do sistema são seções de Configurações.
+  Em todas, o comutador é o `app-pilulas-rota`.
 - Na barra superior, antes do alternador de tema, o indicador discreto do tempo real
   ("Conectando…" / "Reconectando…" com um ponto lima que pulsa três vezes; "Conectado de novo"
   em menta por 2,5 s) só aparece quando a conexão ao vivo está fora há mais de 2,5 s. Não pega
@@ -895,17 +922,17 @@ Inspirada no widget "Funnel Conversion" da referência:
 
 ---
 
-## 9. Marca — amago
+## 9. Marca — Aquiles
 
-O produto se chama **amago**. O símbolo é a **ave numa pílula**, em duas versões de arquivo:
+O produto se chama **Aquiles**. O símbolo é a **ave numa pílula**, em duas versões de arquivo:
 clara (pílula Paper, ave Ink) sobre fundo escuro e escura (pílula Ink, ave Paper) sobre fundo
 claro. A proporção é 327 × 665 px (largura ≈ 0,492 da altura).
 
 - **Duas versões, nunca recoloridas**: o símbolo não é monocromático por token; ele troca de
-  arquivo com o tema pelo token `--logo-imagem` (`public/marca/amago-claro.png` no escuro,
-  `public/marca/amago-escuro.png` no claro). Como é um token CSS, vale em qualquer contêiner
+  arquivo com o tema pelo token `--logo-imagem` (`public/marca/aquiles-claro.png` no escuro,
+  `public/marca/aquiles-escuro.png` no claro). Como é um token CSS, vale em qualquer contêiner
   com `data-tema` — o catálogo mostra os dois lado a lado.
-- **Nome**: "amago" em Inter 500, caixa baixa, tracking −0,03em, na cor `--cor-logo` — Ink no
+- **Nome**: "Aquiles" em Inter 500, caixa baixa, tracking −0,03em, na cor `--cor-logo` — Ink no
   tema claro, Paper no escuro.
 - **Proporções** (em função da altura do símbolo _H_): símbolo com 0,492 _H_ de largura; do
   símbolo ao nome, 0,28 _H_; nome com 0,72 _H_ de corpo, centrado no símbolo.
@@ -913,7 +940,7 @@ claro. A proporção é 327 × 665 px (largura ≈ 0,492 da altura).
 Implementação: `app-logo` (`src/app/ui/logo/`) desenha o símbolo como `background-image` de um
 `<span>` (`var(--logo-imagem)`, `contain`) e o nome em texto vivo; `tamanho` é a altura do
 símbolo (padrão 28px) e tudo escala com `--logo-altura`; `somenteSimbolo` mostra só a ave
-(mobile, navegação recolhida). O nome visível e o símbolo são decorativos; um texto "amago"
+(mobile, navegação recolhida). O nome visível e o símbolo são decorativos; um texto "Aquiles"
 fica só para leitores de tela. `public/favicon.svg` é um quadrado de raio 13/64 com a ave
 recortada em máscara, trocando Ink e Paper com `prefers-color-scheme` dentro do próprio SVG
 (numa `<img>`, a consulta segue o `color-scheme` do contêiner: dentro de um `data-tema` ele

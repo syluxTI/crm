@@ -66,18 +66,12 @@ const ABAS: readonly ItemAba[] = [
     Tabela,
   ],
   template: `
-    <header class="cabecalho">
-      <div>
-        <h1 class="texto-display">Automações</h1>
-        <p class="cabecalho__frase">
-          Regras que trabalham por você: quando algo acontece, o CRM envia mensagens, cria tarefas e
-          muda etapas sozinho.
-        </p>
-      </div>
-      <a appBotao variante="marca" routerLink="/automacoes/nova" [icone]="iconeNova">
+    <div class="cabecalho">
+      <h2 class="cabecalho__titulo">Regras ativas</h2>
+      <a appBotao variante="marca" routerLink="/chatbot/automacoes/nova" [icone]="iconeNova">
         Nova automação
       </a>
-    </header>
+    </div>
 
     <app-abas
       rotulo="Visões de automações"
@@ -216,15 +210,12 @@ const ABAS: readonly ItemAba[] = [
     .cabecalho {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: var(--esp-4);
     }
-    .cabecalho__frase {
-      max-width: 60ch;
-      margin: var(--esp-3) 0 0;
-      color: var(--cor-texto-suave);
-      font: var(--fonte-lead);
+    .cabecalho__titulo {
+      font: var(--fonte-h2);
     }
     .filtros {
       display: flex;
@@ -330,7 +321,7 @@ export class Automacoes {
   }
 
   protected abrir(a: Automacao): void {
-    void this.router.navigate(['/automacoes', a.id]);
+    void this.router.navigate(['/chatbot/automacoes', a.id]);
   }
 
   protected dataHora(v: string): string {
@@ -375,7 +366,7 @@ export class Automacoes {
       } else if (acao === 'duplicar') {
         const copia = await this.api.duplicar(a.id);
         this.avisos.sucesso('Cópia criada, desligada.');
-        await this.router.navigate(['/automacoes', copia.id]);
+        await this.router.navigate(['/chatbot/automacoes', copia.id]);
         return;
       } else if (acao === 'excluir') {
         const ok = await this.confirmacao.confirmar({

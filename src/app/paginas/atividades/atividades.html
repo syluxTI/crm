@@ -43,25 +43,33 @@
 
     @if (!falhaDaAgenda()) {
       <div class="filtros">
-        <app-filtros-pilula
+        <app-filtro-suspenso
           rotulo="Mostrar atividades"
+          rotuloCurto="Mostrar"
           [opcoes]="opcoesEscopo()"
           [selecionado]="escopo()"
           (selecionadoChange)="escolherEscopo($event)"
         />
-        <app-filtros-pilula
-          rotulo="Tipos de atividade"
-          multipla
-          [opcoes]="opcoesTipo"
-          [selecionados]="tipos()"
-          (selecionadosChange)="escolherTipos($event)"
-        />
-        <app-filtros-pilula
-          rotulo="Resultado da reunião"
-          [opcoes]="opcoesResultado"
-          [selecionado]="resultado()"
-          (selecionadoChange)="escolherResultado($event)"
-        />
+        <div class="filtros__grupo">
+          <app-filtro-suspenso
+            rotulo="Tipos de atividade"
+            rotuloCurto="Tipos"
+            multipla
+            alinhamento="fim"
+            textoVazio="Todos"
+            [opcoes]="opcoesTipo"
+            [selecionados]="tipos()"
+            (selecionadosChange)="escolherTipos($event)"
+          />
+          <app-filtro-suspenso
+            rotulo="Resultado da reunião"
+            rotuloCurto="Resultado"
+            alinhamento="fim"
+            [opcoes]="opcoesResultado"
+            [selecionado]="resultado()"
+            (selecionadoChange)="escolherResultado($event)"
+          />
+        </div>
       </div>
 
       <app-abas

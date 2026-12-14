@@ -1,3 +1,5 @@
+@use 'mixins' as m;
+
 $recuo: var(--esp-4);
 
 @mixin rotulo {
@@ -35,6 +37,8 @@ $recuo: var(--esp-4);
   border-radius: var(--raio-md);
   background: var(--cor-vidro);
   color: var(--cor-texto);
+
+  @include m.vidro-controle(var(--raio-md));
   transition:
     border-color var(--duracao) var(--ease),
     background-color var(--duracao) var(--ease);

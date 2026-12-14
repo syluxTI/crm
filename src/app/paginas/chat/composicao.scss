@@ -1,3 +1,5 @@
+@use 'mixins' as m;
+
 // Compositor do chat: a lista do @/# flutua acima (cartão flutuante, como as respostas rápidas
 // do compositor), a faixa de "respondendo/editando" fica logo acima da pílula e a dica do @/#
 // embaixo, no tom das dicas do compositor. Só tokens.
@@ -24,7 +26,11 @@
   overscroll-behavior: contain;
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-lg);
-  background: var(--cor-flutuante);
+  background: var(--vidro-flutuante);
+  backdrop-filter: var(--vidro-blur-forte);
+  -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+  @include m.distorcao;
   color: var(--cor-texto);
   box-shadow: var(--sombra-flutuante);
 }

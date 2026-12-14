@@ -42,8 +42,8 @@ describe('Prospecção com IA (/prospeccao)', () => {
       providers: [
         provideRouter(
           [
-            { path: 'prospeccao', component: Prospeccao },
-            { path: 'prospeccao/:id', component: DetalheProspeccaoPagina },
+            { path: 'chatbot/prospeccao', component: Prospeccao },
+            { path: 'chatbot/prospeccao/:id', component: DetalheProspeccaoPagina },
             { path: 'atendimento/:id', component: Pagina },
             { path: 'contatos/:id', component: Pagina },
           ],
@@ -72,7 +72,7 @@ describe('Prospecção com IA (/prospeccao)', () => {
   describe('lista', () => {
     it('mostra nome, canal, situação, enviados do total, responderam, qualificados e quem criou', async () => {
       await iniciar('ADMIN');
-      await harness.navigateByUrl('/prospeccao', Prospeccao);
+      await harness.navigateByUrl('/chatbot/prospeccao', Prospeccao);
       const pedido = lista();
       expect(pedido.request.params.get('pagina')).toBe('1');
       pedido.flush(
@@ -82,7 +82,7 @@ describe('Prospecção com IA (/prospeccao)', () => {
         ]),
       );
       await estabilizar();
-      expect(texto()).toContain('Prospecção com IA');
+      expect(texto()).toContain('Prospecções');
       expect(texto()).toContain('2 prospecções');
       expect(texto()).toContain('Convite Salus');
       expect(texto()).toContain('WhatsApp Vendas');
@@ -91,7 +91,7 @@ describe('Prospecção com IA (/prospeccao)', () => {
       expect(texto()).toContain('4 de 10');
       expect(texto()).toContain('Ana Ribeiro');
       expect(raiz().querySelector('a.tabela__abrir')?.getAttribute('href')).toBe(
-        '/prospeccao/pr-1',
+        '/chatbot/prospeccao/pr-1',
       );
       expect(raiz().querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe(
         '50',
@@ -101,7 +101,7 @@ describe('Prospecção com IA (/prospeccao)', () => {
 
     it('o C-level só vê: sem "Nova prospecção"', async () => {
       await iniciar('C_LEVEL');
-      await harness.navigateByUrl('/prospeccao', Prospeccao);
+      await harness.navigateByUrl('/chatbot/prospeccao', Prospeccao);
       lista().flush(pagina([resumoDeProspeccao()]));
       await estabilizar();
       expect(botao(raiz(), 'Nova prospecção')).toBeUndefined();
@@ -110,7 +110,7 @@ describe('Prospecção com IA (/prospeccao)', () => {
 
     it('filtro de situação vai para a API; vazio mostra a orientação', async () => {
       await iniciar('LIDER_COMERCIAL');
-      await harness.navigateByUrl('/prospeccao', Prospeccao);
+      await harness.navigateByUrl('/chatbot/prospeccao', Prospeccao);
       lista().flush(pagina([]));
       await estabilizar();
       expect(texto()).toContain('Nenhuma prospecção ainda');
@@ -126,7 +126,7 @@ describe('Prospecção com IA (/prospeccao)', () => {
 
     it('sem permissão e erro do servidor têm mensagem própria', async () => {
       await iniciar('ADMIN');
-      await harness.navigateByUrl('/prospeccao', Prospeccao);
+      await harness.navigateByUrl('/chatbot/prospeccao', Prospeccao);
       const proibido = falhaDaApi(403, 'sem_permissao', 'Sem permissão.');
       lista().flush(proibido.corpo, proibido.opcoes);
       await estabilizar();
@@ -135,7 +135,7 @@ describe('Prospecção com IA (/prospeccao)', () => {
 
     it('"Nova prospecção" abre a janela com o público por segmento e, ao criar, vai para o detalhe', async () => {
       await iniciar('ADMIN');
-      await harness.navigateByUrl('/prospeccao', Prospeccao);
+      await harness.navigateByUrl('/chatbot/prospeccao', Prospeccao);
       lista().flush(pagina([]));
       await estabilizar();
       botao(raiz(), 'Nova prospecção')!.click();
@@ -168,14 +168,14 @@ describe('Prospecção com IA (/prospeccao)', () => {
         .expectOne((r) => r.url === '/api/v1/sdr/prospeccoes/pr-9')
         .flush(detalheDeProspeccao({ id: 'pr-9' }));
       await estabilizar();
-      expect(TestBed.inject(Router).url).toBe('/prospeccao/pr-9');
+      expect(TestBed.inject(Router).url).toBe('/chatbot/prospeccao/pr-9');
     });
   });
 
   describe('detalhe', () => {
     async function abrirDetalhe(papel: Parameters<typeof entrarComo>[0], ajustes = {}) {
       await iniciar(papel);
-      await harness.navigateByUrl('/prospeccao/pr-1', DetalheProspeccaoPagina);
+      await harness.navigateByUrl('/chatbot/prospeccao/pr-1', DetalheProspeccaoPagina);
       const pedido = http.expectOne((r) => r.url === `${LISTA}/pr-1`);
       expect(pedido.request.params.get('pagina')).toBe('1');
       pedido.flush(detalheDeProspeccao(ajustes));
@@ -295,7 +295,7 @@ describe('Prospecção com IA (/prospeccao)', () => {
 
     it('não encontrada: mensagem própria', async () => {
       await iniciar('ADMIN');
-      await harness.navigateByUrl('/prospeccao/x', DetalheProspeccaoPagina);
+      await harness.navigateByUrl('/chatbot/prospeccao/x', DetalheProspeccaoPagina);
       const nao = falhaDaApi(404, 'nao_encontrado', 'Prospecção não encontrada.');
       http.expectOne((r) => r.url === `${LISTA}/x`).flush(nao.corpo, nao.opcoes);
       await estabilizar();

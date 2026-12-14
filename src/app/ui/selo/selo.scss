@@ -12,6 +12,8 @@
   border: 1px solid var(--_borda);
   border-radius: var(--raio-pilula);
   background: var(--_fundo);
+  backdrop-filter: var(--vidro-blur-leve);
+  -webkit-backdrop-filter: var(--vidro-blur-leve);
   color: var(--_cor);
   font:
     600 0.625rem/1 var(--familia-rotulo),

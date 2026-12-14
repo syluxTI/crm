@@ -36,6 +36,8 @@
   font: var(--fonte-rotulo);
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
+
+  @include m.vidro-controle(var(--raio-pilula));
   transition:
     background-color var(--duracao) var(--curva),
     color var(--duracao) var(--curva);

@@ -23,8 +23,8 @@ import {
 
 import { SessaoService } from '../nucleo/sessao/sessao.service';
 import { Avatar } from '../ui/avatar/avatar';
+import { fecharAoTocarFora, focoSaiuDe } from '../ui/suspenso';
 import { gerarId } from '../ui/tipos';
-import { fecharAoTocarFora, focoSaiuDe } from './suspenso';
 
 type FocoInicial = 'primeiro' | 'ultimo';
 

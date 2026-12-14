@@ -136,7 +136,7 @@ import { ModalBaixa, ModalParcela, ModalRenegociar } from './modais-parcela';
                 <div>
                   <dt>Contrato</dt>
                   <dd>
-                    <a [routerLink]="['/financeiro/contratos', p.contrato.id]">
+                    <a [routerLink]="['/bi/financeiro/contratos', p.contrato.id]">
                       {{ p.contrato.codigo }} · {{ p.contrato.produto }}
                     </a>
                   </dd>

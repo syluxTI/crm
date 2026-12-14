@@ -50,18 +50,11 @@
           (keydown.enter)="aplicarOrigem()"
           (focusout)="aplicarOrigem()"
         />
-        <app-campo-data
-          rotulo="De"
-          [valor]="de()"
-          [maximo]="ate()"
-          (valorChange)="de.set($event)"
-        />
-        <app-campo-data
-          rotulo="Até"
-          [valor]="ate()"
-          [minimo]="de()"
-          [erro]="problemaPeriodo()"
-          (valorChange)="ate.set($event)"
+        <app-filtro-periodo
+          [de]="de()"
+          [ate]="ate()"
+          (deChange)="de.set($event)"
+          (ateChange)="ate.set($event)"
         />
       </div>
     </div>

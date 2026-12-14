@@ -289,7 +289,11 @@
   border: 0;
   border-right: 1px solid var(--vidro-borda);
   border-radius: 0 var(--raio-2xl) var(--raio-2xl) 0;
-  background: var(--cor-flutuante);
+  background: var(--vidro-flutuante);
+  backdrop-filter: var(--vidro-blur-forte);
+  -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+  @include m.distorcao;
   color: var(--cor-texto);
   box-shadow: var(--vidro-brilho), var(--sombra-flutuante);
   transition:

@@ -1,3 +1,5 @@
+@use 'mixins' as m;
+
 // O painel é renderizado no overlay do CDK (fora do host), mas o modelo é deste componente:
 // as classes abaixo valem lá também.
 
@@ -24,7 +26,11 @@
   padding: var(--esp-2);
   border: 1px solid var(--vidro-borda);
   border-radius: var(--raio-lg);
-  background: var(--cor-flutuante);
+  background: var(--vidro-flutuante);
+  backdrop-filter: var(--vidro-blur-forte);
+  -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+  @include m.distorcao;
   color: var(--cor-texto);
   box-shadow: var(--vidro-brilho), var(--sombra-flutuante);
   font: var(--fonte-corpo-sm);

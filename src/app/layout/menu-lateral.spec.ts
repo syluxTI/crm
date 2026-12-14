@@ -54,7 +54,9 @@ describe('MenuLateral', () => {
   it('Admin vê todos os módulos, em grupos nomeados', () => {
     const { raiz, itens } = criar();
     expect(raiz.querySelector('nav')?.getAttribute('aria-label')).toBe('Principal');
-    expect(itens().map((item) => item.getAttribute('href'))).toEqual(MODULOS.map((m) => m.rota));
+    expect(itens().map((item) => item.getAttribute('href'))).toEqual(
+      MODULOS.filter((m) => !m.foraDoMenu).map((m) => m.rota),
+    );
     const grupos = [...raiz.querySelectorAll('.menu__grupo')].map((g) => g.textContent?.trim());
     expect(grupos).toEqual(['Funis', 'Relacionamento', 'Gestão', 'Sistema']);
     for (const lista of raiz.querySelectorAll('ul[aria-labelledby]')) {
@@ -88,13 +90,13 @@ describe('MenuLateral', () => {
         },
       });
       area.getBoundingClientRect = () => retangulo(100, 400);
-      const administracao = itens().find((item) => item.getAttribute('href') === '/administracao')!;
-      administracao.getBoundingClientRect = () => retangulo(600 - rolagem, 640 - rolagem);
+      const designSystem = itens().find((item) => item.getAttribute('href') === '/design-system')!;
+      designSystem.getBoundingClientRect = () => retangulo(600 - rolagem, 640 - rolagem);
 
-      await TestBed.inject(Router).navigateByUrl('/administracao');
+      await TestBed.inject(Router).navigateByUrl('/design-system');
       await fixture.whenStable();
 
-      expect(administracao.classList).toContain('menu__item--ativo');
+      expect(designSystem.classList).toContain('menu__item--ativo');
       expect(scrollIntoView).not.toHaveBeenCalled();
       // A base do item (640) fica 8px acima da base da área (400): rola 640 - 392 = 248.
       expect(rolagem).toBe(248);
@@ -115,18 +117,17 @@ describe('MenuLateral', () => {
     expect(inicio?.querySelector('app-selo')).toBeNull();
     expect(inicio?.getAttribute('aria-label')).toBeNull();
     expect(inicio?.textContent?.trim()).toBe('Visão geral');
-    // O Financeiro (Onda C) está pronto: sem selo e sem "(em breve)" no nome.
-    const financeiro = itens().find((item) => item.getAttribute('href') === '/financeiro');
-    expect(financeiro?.getAttribute('aria-label')).toBeNull();
-    expect(financeiro?.querySelector('app-selo')).toBeNull();
-    // Os módulos da Fase 1 e os da Onda A (Atendimento, Chat da equipe) estão prontos.
+    // O BI (com o Financeiro dentro) está pronto: sem selo e sem "(em breve)" no nome.
+    const bi = itens().find((item) => item.getAttribute('href') === '/bi');
+    expect(bi?.getAttribute('aria-label')).toBeNull();
+    expect(bi?.querySelector('app-selo')).toBeNull();
+    // Os módulos da Fase 1 e os da Onda A (Atendimento) estão prontos.
     for (const rota of [
       '/funis/marketing',
       '/contatos',
       '/atividades',
       '/configuracoes',
       '/atendimento',
-      '/chat',
     ]) {
       const item = itens().find((link) => link.getAttribute('href') === rota);
       expect(item?.querySelector('app-selo'), rota).toBeNull();
@@ -212,7 +213,7 @@ describe('MenuLateral', () => {
     await fixture.whenStable();
 
     expect(raiz.querySelector('nav')?.classList).toContain('menu--recolhido');
-    const marketing = itens().find((item) => item.getAttribute('href') === '/financeiro')!;
+    const marketing = itens().find((item) => item.getAttribute('href') === '/bi')!;
     expect(marketing.querySelector('.menu__rotulo')?.classList).toContain('visualmente-oculto');
     expect(marketing.querySelector('app-selo')).toBeNull();
 
@@ -220,7 +221,7 @@ describe('MenuLateral', () => {
     expect(dica.getAttribute('aria-hidden')).toBe('true');
     marketing.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
     await fixture.whenStable();
-    expect(dica.textContent?.trim()).toBe('Financeiro');
+    expect(dica.textContent?.trim()).toBe('BI e relatórios');
     expect(dica.classList).toContain('menu__dica--visivel');
 
     marketing.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
@@ -329,29 +330,27 @@ describe('MenuLateral — não lidas do tempo real', () => {
     return { fixture, raiz, item, socket: falso.ultimo() };
   }
 
-  it('Atendimento e Chat da equipe mostram as contagens do evento "nao-lidas" (99+ acima de 99)', async () => {
-    const { fixture, item, socket } = await criarConectado();
+  it('o Atendimento mostra a contagem do evento "nao-lidas" (99+ acima de 99)', async () => {
+    const { fixture, raiz, item, socket } = await criarConectado();
     expect(item('/atendimento').querySelector('.menu__contagem')).toBeNull();
 
-    socket.receber('nao-lidas', { atendimento: 3, chat: 120, notificacoes: 7 });
+    socket.receber('nao-lidas', { atendimento: 120, chat: 4, notificacoes: 7 });
     await fixture.whenStable();
-    expect(item('/atendimento').querySelector('.menu__contagem')?.textContent?.trim()).toBe('3');
-    expect(item('/chat').querySelector('.menu__contagem')?.textContent?.trim()).toBe('99+');
+    expect(item('/atendimento').querySelector('.menu__contagem')?.textContent?.trim()).toBe('99+');
     // O número é visual; o nome acessível do item diz quantas.
     expect(item('/atendimento').querySelector('.menu__contagem')?.getAttribute('aria-hidden')).toBe(
       'true',
     );
-    expect(item('/atendimento').getAttribute('aria-label')).toBe('Atendimento, 3 não lidas');
-    expect(item('/chat').getAttribute('aria-label')).toBe('Chat da equipe, 120 não lidas');
+    expect(item('/atendimento').getAttribute('aria-label')).toBe('Atendimento, 120 não lidas');
+    // O Chat da equipe saiu do menu: a contagem dele vive na barra superior.
+    expect(raiz.querySelector('a.menu__item[href="/chat"]')).toBeNull();
     // Os outros módulos não têm contador.
     expect(item('/contatos').querySelector('.menu__contagem')).toBeNull();
 
-    // Cada evento traz só o que mudou: zerar o chat não mexe no Atendimento.
-    socket.receber('nao-lidas', { chat: 0 });
+    socket.receber('nao-lidas', { atendimento: 0 });
     await fixture.whenStable();
-    expect(item('/chat').querySelector('.menu__contagem')).toBeNull();
-    expect(item('/chat').getAttribute('aria-label')).toBeNull();
-    expect(item('/atendimento').querySelector('.menu__contagem')?.textContent?.trim()).toBe('3');
+    expect(item('/atendimento').querySelector('.menu__contagem')).toBeNull();
+    expect(item('/atendimento').getAttribute('aria-label')).toBeNull();
   });
 
   it('recolhida: a contagem vai para o canto do círculo e entra na dica', async () => {
@@ -374,7 +373,7 @@ describe('MenuLateral — não lidas do tempo real', () => {
     const { fixture, item, socket } = await criarConectado();
     socket.receber('nao-lidas', { atendimento: 5, chat: 2 });
     await fixture.whenStable();
-    expect(item('/chat').querySelector('.menu__contagem')).not.toBeNull();
+    expect(item('/atendimento').querySelector('.menu__contagem')).not.toBeNull();
     TestBed.inject(SessaoService).encerrarLocalmente();
     TestBed.tick();
     await fixture.whenStable();

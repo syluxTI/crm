@@ -33,7 +33,7 @@ describe('App', () => {
     expect(document.documentElement.getAttribute('data-tema')).toMatch(/^(escuro|claro)$/);
   });
 
-  it('título da aba: "<página> · amago"', async () => {
+  it('título da aba: "<página> · Aquiles"', async () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: 'x', title: 'Visão geral', component: PaginaFalsa }]),
@@ -42,7 +42,7 @@ describe('App', () => {
     });
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/x');
-    expect(document.title).toBe('Visão geral · amago');
+    expect(document.title).toBe('Visão geral · Aquiles');
   });
 });
 
@@ -136,20 +136,21 @@ describe('app.routes', () => {
     ['/integracoes/aplicativos', 'app-aplicativos', 'Aplicativos'],
     ['/integracoes/historico', 'app-historico', 'Histórico de recebimentos'],
     ['/integracoes/saida', 'app-webhooks-saida', 'Webhooks de saída'],
-    ['/administracao/auditoria', 'app-auditoria', 'Auditoria'],
-    ['/administracao/logs', 'app-logs-tecnicos', 'Logs técnicos'],
-    ['/administracao/duvidas', 'app-duvidas', 'Dúvidas à IA'],
+    ['/configuracoes/auditoria', 'app-auditoria', 'Auditoria'],
+    ['/configuracoes/logs', 'app-logs-tecnicos', 'Logs técnicos'],
+    ['/configuracoes/duvidas', 'app-duvidas', 'Dúvidas à IA'],
     ['/sem-acesso?pagina=%2Fintegracoes', 'app-sem-acesso', 'Sem acesso'],
-    ['/financeiro/contratos', 'app-contratos', 'Contratos'],
+    ['/bi/financeiro/contratos', 'app-contratos', 'Contratos'],
     ['/disparos', 'app-disparos', 'Disparos'],
     ['/disparos/novo', 'app-disparo-novo', 'Nova campanha'],
     [`/disparos/${UUID}`, 'app-detalhe-disparo', 'Campanha'],
     ['/chatbot', 'app-chatbot', 'Chatbot'],
     ['/chatbot/novo', 'app-novo-fluxo', 'Novo fluxo'],
     [`/chatbot/${UUID}`, 'app-editor-fluxo', 'Fluxo do chatbot'],
-    ['/automacoes', 'app-automacoes', 'Automações'],
-    ['/automacoes/nova', 'app-editor-automacao', 'Nova automação'],
-    [`/automacoes/${UUID}`, 'app-editor-automacao', 'Automação'],
+    ['/chatbot/automacoes', 'app-automacoes', 'Automações'],
+    ['/chatbot/automacoes/nova', 'app-editor-automacao', 'Nova automação'],
+    [`/chatbot/automacoes/${UUID}`, 'app-editor-automacao', 'Automação'],
+    ['/chatbot/prospeccao', 'app-prospeccao', 'Prospecção com IA'],
     ['/contatos/importar', 'app-importar-contatos', 'Importar contatos'],
     ['/trocar-senha', 'app-trocar-senha', 'Trocar senha'],
     ['/redefinir-senha?token=abc', 'app-redefinir-senha', 'Redefinir senha'],
@@ -160,7 +161,7 @@ describe('app.routes', () => {
     it(`${url} abre ${seletor}`, async () => {
       const { raiz } = await abrir(url);
       expect(raiz.querySelector(seletor), url).not.toBeNull();
-      expect(document.title).toBe(`${titulo} · amago`);
+      expect(document.title).toBe(`${titulo} · Aquiles`);
     });
   }
 
@@ -177,7 +178,12 @@ describe('app.routes', () => {
     const casos: readonly [de: string, para: string, papel?: PapelDeTeste][] = [
       ['/configuracoes', '/configuracoes/usuarios'],
       ['/configuracoes', '/configuracoes/perfil', 'COMERCIAL'],
-      ['/administracao', '/administracao/auditoria', 'C_LEVEL'],
+      ['/administracao', '/configuracoes/auditoria', 'C_LEVEL'],
+      ['/administracao/logs', '/configuracoes/logs'],
+      ['/financeiro', '/bi/financeiro/contratos'],
+      ['/financeiro/parcelas', '/bi/financeiro/parcelas'],
+      ['/prospeccao', '/chatbot/prospeccao'],
+      ['/automacoes', '/chatbot/automacoes'],
       ['/administracao/usuarios', '/configuracoes/usuarios'],
       ['/integracoes', '/integracoes/aplicativos'],
       ['/integracoes/entrada', '/integracoes/aplicativos'],

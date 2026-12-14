@@ -15,7 +15,7 @@
       [attr.aria-expanded]="estado.gavetaAberta()"
       (click)="estado.abrirGaveta()"
     ></button>
-    <a class="topo__marca" routerLink="/inicio" aria-label="amago: ir para a visão geral">
+    <a class="topo__marca" routerLink="/inicio" aria-label="Aquiles: ir para a visão geral">
       <app-logo [somenteSimbolo]="somenteSimbolo()" />
     </a>
     <p class="topo__secao">{{ secao() }}</p>
@@ -50,6 +50,9 @@
       ></button>
       <span class="topo__tema"><app-alternador-tema /></span>
       <app-ajuda />
+      @if (podeChat()) {
+        <app-chat-topo />
+      }
       <app-notificacoes />
       <app-menu-conta />
     </div>

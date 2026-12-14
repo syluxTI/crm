@@ -88,7 +88,11 @@ export class MenuLateral {
   private readonly areas = computed(() => this.sessao.permissoes()?.areasVisiveis ?? []);
   /** Um item por funil de setor ativo (os criados depois também), com o que a pessoa acessa. */
   protected readonly secoes = computed(() =>
-    agruparModulos(modulosDaNavegacao(this.areas()).filter((modulo) => this.sessao.pode(modulo))),
+    agruparModulos(
+      modulosDaNavegacao(this.areas()).filter(
+        (modulo) => !modulo.foraDoMenu && this.sessao.pode(modulo),
+      ),
+    ),
   );
   /** Id do módulo da página atual. */
   protected readonly ativo = computed(

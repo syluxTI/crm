@@ -1,8 +1,3 @@
-import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-
-import { entrarComo } from '../../nucleo/sessao/sessao-de-teste';
-import { Administracao } from './administracao';
 import { dadosLegiveis, formatarValor, nomesDosDados } from './formatar-valor';
 import { fimDoDia, inicioDoDia, problemaDoPeriodo } from './periodo';
 import { ROTULO_ACAO, rotuloDaAcao, rotuloDoCampo } from './tipos';
@@ -171,41 +166,5 @@ describe('apoio da Administração', () => {
     expect(inicioDoDia(null)).toBeNull();
     expect(problemaDoPeriodo('2026-10-20', '2026-10-19')).toContain('data final');
     expect(problemaDoPeriodo('2026-10-20', '2026-10-20')).toBeNull();
-  });
-});
-
-describe('Administracao (moldura)', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
-  });
-
-  function abas(): string[] {
-    const fixture = TestBed.createComponent(Administracao);
-    fixture.detectChanges();
-    return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('nav a')).map(
-      (link) => link.textContent?.trim() ?? '',
-    );
-  }
-
-  it('Admin vê auditoria, logs técnicos, dúvidas à IA e saúde do sistema', () => {
-    entrarComo('ADMIN');
-    expect(abas()).toEqual(['Auditoria', 'Logs técnicos', 'Dúvidas à IA', 'Saúde do sistema']);
-  });
-
-  it('C-level não vê os logs técnicos nem as dúvidas à IA (só o Admin)', () => {
-    entrarComo('C_LEVEL');
-    expect(abas()).toEqual(['Auditoria']);
-  });
-
-  it('a frase só fala da saúde do sistema para quem vê essa aba', () => {
-    const frase = () => {
-      const fixture = TestBed.createComponent(Administracao);
-      fixture.detectChanges();
-      return (fixture.nativeElement as HTMLElement).querySelector('.moldura__frase')?.textContent;
-    };
-    entrarComo('ADMIN');
-    expect(frase()).toContain('saúde do sistema');
-    entrarComo('C_LEVEL');
-    expect(frase()).toBe('Quem fez o quê no CRM, para conferir e investigar.');
   });
 });

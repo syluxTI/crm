@@ -81,7 +81,11 @@ type Situacao = 'oculto' | 'conectando' | 'reconectando' | 'conectado' | 'recone
       padding: 0 var(--esp-3);
       border: 1px solid var(--cor-borda);
       border-radius: var(--raio-pilula);
-      background: var(--cor-flutuante);
+      background: var(--vidro-flutuante);
+      backdrop-filter: var(--vidro-blur-forte);
+      -webkit-backdrop-filter: var(--vidro-blur-forte);
+
+      @include m.distorcao;
       color: var(--cor-texto-suave);
       font: var(--fonte-legenda-lg);
       white-space: nowrap;

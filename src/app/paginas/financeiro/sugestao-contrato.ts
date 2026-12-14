@@ -38,7 +38,7 @@ import { ehCarteiraDeCs } from './acesso-financeiro';
         <a
           appBotao
           variante="marca"
-          routerLink="/financeiro/contratos/novo"
+          routerLink="/bi/financeiro/contratos/novo"
           [queryParams]="{ negocio: s.negocioId }"
         >
           Criar contrato

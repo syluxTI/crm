@@ -39,7 +39,7 @@ const OPCOES_PERIODICIDADE: readonly OpcaoSeletor<Periodicidade>[] = PERIODICIDA
 );
 
 /**
- * Novo contrato (`/financeiro/contratos/novo`). Com `?negocio=<id>` (link da notificação “negócio
+ * Novo contrato (`/bi/financeiro/contratos/novo`). Com `?negocio=<id>` (link da notificação “negócio
  * ganho”), o formulário já vem preenchido pela sugestão da API.
  */
 @Component({
@@ -61,7 +61,7 @@ const OPCOES_PERIODICIDADE: readonly OpcaoSeletor<Periodicidade>[] = PERIODICIDA
       appBotao
       variante="contorno"
       tamanho="sm"
-      routerLink="/financeiro/contratos"
+      routerLink="/bi/financeiro/contratos"
       [icone]="icones.voltar"
     >
       Contratos
@@ -89,7 +89,7 @@ const OPCOES_PERIODICIDADE: readonly OpcaoSeletor<Periodicidade>[] = PERIODICIDA
     } @else if (bloqueio(); as motivo) {
       <app-estado-vazio [titulo]="motivo.titulo" [texto]="motivo.texto">
         @if (motivo.contratoLink) {
-          <a appBotao variante="invertido" routerLink="/financeiro/contratos">Ver contratos</a>
+          <a appBotao variante="invertido" routerLink="/bi/financeiro/contratos">Ver contratos</a>
         }
       </app-estado-vazio>
     } @else {
@@ -193,7 +193,7 @@ const OPCOES_PERIODICIDADE: readonly OpcaoSeletor<Periodicidade>[] = PERIODICIDA
             <button appBotao type="submit" variante="marca" [carregando]="salvando()">
               Criar contrato
             </button>
-            <a appBotao variante="contorno" routerLink="/financeiro/contratos">Cancelar</a>
+            <a appBotao variante="contorno" routerLink="/bi/financeiro/contratos">Cancelar</a>
           </div>
         </form>
       </app-cartao>
@@ -359,7 +359,7 @@ export class ContratoNovo {
         quantidadeParcelas: this.gerarParcelas() ? qtd : null,
       });
       this.avisos.sucesso(`Contrato ${criado.codigo} criado.`);
-      await this.roteador.navigate(['/financeiro/contratos', criado.id]);
+      await this.roteador.navigate(['/bi/financeiro/contratos', criado.id]);
     } catch (falha) {
       this.erroGeral.set(textoDoErro(falha));
     } finally {

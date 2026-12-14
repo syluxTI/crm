@@ -66,26 +66,20 @@ const COLUNAS: readonly ColunaTabela[] = [
     Tabela,
   ],
   template: `
-    <header class="cabecalho">
-      <div class="cabecalho__linha">
-        <h1 class="texto-display">Prospecção com IA</h1>
-        @if (podeCriar()) {
-          <button
-            appBotao
-            type="button"
-            variante="destaque"
-            [icone]="icones.novo"
-            (click)="janelaNova.set(true)"
-          >
-            Nova prospecção
-          </button>
-        }
-      </div>
-      <p class="cabecalho__frase">
-        O SDR com IA começa a conversa com contatos da base, no ritmo certo para o número do
-        WhatsApp não ser bloqueado. Quando o contato responde, a IA qualifica e passa para a equipe.
-      </p>
-    </header>
+    <div class="cabecalho">
+      <h2 class="cabecalho__titulo">Prospecções</h2>
+      @if (podeCriar()) {
+        <button
+          appBotao
+          type="button"
+          variante="destaque"
+          [icone]="icones.novo"
+          (click)="janelaNova.set(true)"
+        >
+          Nova prospecção
+        </button>
+      }
+    </div>
 
     <app-filtros-pilula
       rotulo="Situação"
@@ -224,11 +218,6 @@ const COLUNAS: readonly ColunaTabela[] = [
     }
 
     .cabecalho {
-      display: grid;
-      gap: var(--esp-3);
-    }
-
-    .cabecalho__linha {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -236,10 +225,8 @@ const COLUNAS: readonly ColunaTabela[] = [
       gap: var(--esp-3) var(--esp-4);
     }
 
-    .cabecalho__frase {
-      max-width: 60ch;
-      color: var(--cor-texto-suave);
-      font: var(--fonte-lead);
+    .cabecalho__titulo {
+      font: var(--fonte-h2);
     }
 
     .resultado {
@@ -314,7 +301,7 @@ export class Prospeccao {
     return `${total.toLocaleString('pt-BR')} ${total === 1 ? 'prospecção' : 'prospecções'}`;
   });
 
-  protected readonly linkDaProspeccao = (p: ResumoProspeccao) => ['/prospeccao', p.id];
+  protected readonly linkDaProspeccao = (p: ResumoProspeccao) => ['/chatbot/prospeccao', p.id];
 
   protected mudar(mudanca: Partial<ConsultaProspeccoes>): void {
     this.consulta.update((atual) => ({ ...atual, ...mudanca }));
@@ -330,6 +317,6 @@ export class Prospeccao {
 
   protected aoCriar(prospeccao: ResumoProspeccao): void {
     this.janelaNova.set(false);
-    void this.router.navigate(['/prospeccao', prospeccao.id]);
+    void this.router.navigate(['/chatbot/prospeccao', prospeccao.id]);
   }
 }
